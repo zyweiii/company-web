@@ -30,7 +30,7 @@ const media = Object.freeze({
   kitchen: `${assetBase}/youzi-kitchen.webp`,
   yooziLogo: `${assetBase}/youzi-logo.webp`,
   yooziDish: `${assetBase}/youzi-soup-pasta-2200.jpg`,
-  zhiLogo: `${assetBase}/zhi-logo-horizontal.png`,
+  zhiLogo: `${assetBase}/zhi-logo-horizontal-transparent.png`,
   zhiLogoCircle: `${assetBase}/zhi-logo-circle.png`,
   zhiDish: `${assetBase}/zhi-tonkatsu-1-1800.jpg`,
   zhiDishClose: `${assetBase}/zhi-tonkatsu-2-1800.jpg`,
@@ -78,11 +78,11 @@ const editorialCopy = Object.freeze({
         "有籽義麵與芝麻有籽設有品牌官網；有好多籽目前以官方 Facebook 發布品牌資訊。",
       brands: [
         {
-          name: "有籽義麵 Yoozi Pasta",
+          name: "有籽義麵",
           description: "以義式湯麵為主，結合義式風味與台灣湯食文化，另提供甜點、飲品與咖哩。",
           url: "https://yoozipasta.com",
           linkLabel: "前往品牌官網",
-          logoAlt: "有籽義麵 Yoozi Pasta",
+          logoAlt: "有籽義麵品牌標誌",
           imageAlt: "有籽義麵義式湯麵",
         },
         {
