@@ -6,9 +6,9 @@
 
 - 有籽義麵（[yoozipasta.com](https://yoozipasta.com)）
 - 芝麻有籽（[zhimayouzi.com](https://zhimayouzi.com)）
-- 有好多籽（官網規劃中）
+- 有好多籽（品牌已營運，獨立官網與完整素材待補）
 
-網站以繁體中文與台灣用語為主要內容，並預留英文、日文、韓文、越南文及印尼文的擴充空間。畫面採 RWD 設計，支援手機、平板與桌面裝置。
+網站以繁體中文與台灣用語為主要內容，並提供英文、日文、韓文、越南文及印尼文版本。畫面採 RWD 設計，支援手機、平板與桌面裝置。
 
 ## 技術與環境
 
@@ -81,7 +81,7 @@ npm run build
 4. 確認 Render 已讀取根目錄的 `render.yaml`，再套用 Blueprint。
 5. 部署完成後，檢查首頁、內頁直接開啟、手機版導覽及社群分享預覽。
 
-若不使用 Blueprint，也可在 Render 建立 Static Site，手動填入上述 Build Command 與 Publish Directory。
+若不使用 Blueprint，也可在 Render 建立 Static Site，手動填入上述 Build Command 與 Publish Directory；並在 **Redirects/Rewrites** 新增 `/*` → `/index.html`、Action 選擇 **Rewrite**，確保直接開啟內頁不會回傳 404。
 
 ## 上線前待確認
 
@@ -91,6 +91,6 @@ npm run build
 - 各品牌最新門市、營業時間與訂位連結
 - 具授權的餐點、門市及團隊照片
 - 正式網域與 Open Graph 分享圖片
-- 隱私權政策與網站使用條款
+- 隱私權政策內容與實際網站資料處理方式核對
 
 目前頁面內容可先以已公開的品牌資訊及暫用素材完成版型；正式上線前應逐項替換並核對。

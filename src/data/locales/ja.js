@@ -2,14 +2,14 @@ export const jaEditorial = {
   hero: {
     title: "一食一食を、また来たくなる日常に。",
     description:
-      "新竹・竹北・桃園で、有籽義麵 Yoozi Pastaと芝麻有籽を運営しながら、第3ブランド「有好多籽」の準備を進めています。店舗の現場を起点に、料理、サービス、空間の細部まで丁寧に整えます。",
+      "新竹・竹北・桃園で、有籽義麵 Yoozi Pasta、芝麻有籽、有好多籽の3ブランドを運営しています。店舗の現場を起点に、料理、サービス、空間の細部まで丁寧に整えます。",
     primaryCta: "ブランドを見る",
     secondaryCta: "会社情報を見る",
     mediaLabel: "各ブランドの店舗と料理",
     stats: [
-      { value: "2", label: "運営中のブランド" },
+      { value: "3", label: "運営中のブランド" },
       { value: "5", label: "ブランド店舗" },
-      { value: "1", label: "準備中のブランド" },
+      { value: "2", label: "ブランド公式サイト" },
     ],
     imageAlts: {
       person: "有籽義麵 Yoozi Pastaの店舗とスタッフ",
@@ -25,15 +25,15 @@ export const jaEditorial = {
     body:
       "初版では、確認済みのブランド、店舗、連絡先のみを公開しています。正式な会社沿革、組織、運営データは、確認が取れ次第追加し、事実に代えて曖昧な言葉を並べることはしません。",
     facts: [
-      { term: "運営中", description: "有籽義麵 Yoozi Pasta、芝麻有籽" },
-      { term: "準備中", description: "有好多籽" },
+      { term: "運営中", description: "有籽義麵 Yoozi Pasta、芝麻有籽、有好多籽" },
+      { term: "情報追加予定", description: "有好多籽の公式サイト、画像、詳しい紹介" },
       { term: "展開エリア", description: "新竹県、新竹市、桃園市" },
     ],
   },
   brands: {
     title: "3つのブランド、それぞれが一つのことを丁寧に。",
     intro:
-      "スープパスタ、日本式とんかつ、そして現在準備中の新ブランド。それぞれの個性を大切にしながら、どのブランドも店舗の現場を重視しています。",
+      "スープパスタ、日本式とんかつ、そして営業中の有好多籽。それぞれの個性を大切にしながら、どのブランドも店舗の現場を重視しています。",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
@@ -55,11 +55,11 @@ export const jaEditorial = {
       },
       {
         name: "有好多籽",
-        status: "新ブランド準備中",
+        status: "営業中・情報追加予定",
         description:
-          "ブランドコンセプト、メニュー、1号店、開業日は、正式に確定した後にこちらでお知らせします。",
+          "ブランドは営業を開始しています。公式サイト、ブランド画像、詳しい紹介は、確認資料の受領後に追加します。",
         url: null,
-        linkLabel: "正式発表をお待ちください",
+        linkLabel: "ブランド情報を準備中",
       },
     ],
   },
@@ -81,6 +81,7 @@ export const jaEditorial = {
       hsinchuCounty: "新竹県",
       hsinchuCity: "新竹市",
       taoyuan: "桃園市",
+      source: "県市境界データ：台湾内政部国土測絵センター（TWD97）",
     },
   },
   careers: {
@@ -113,8 +114,8 @@ export const jaEditorial = {
       },
       {
         brand: "有好多籽",
-        title: "準備状況はこちらでお知らせします",
-        status: "準備中",
+        title: "営業中・詳しい情報は追加予定です",
+        status: "営業中",
         url: null,
       },
     ],
@@ -136,7 +137,7 @@ export const jaContent = {
   meta: {
     title: "餐飲有限公司｜飲食ブランド・店舗情報",
     description:
-      "餐飲有限公司が運営する有籽義麵 Yoozi Pasta、芝麻有籽、準備中の第3ブランド「有好多籽」の公式サイト、店舗情報、会社の最新状況をご案内します。",
+      "餐飲有限公司が運営する有籽義麵 Yoozi Pasta、芝麻有籽、有好多籽の公式サイト、店舗情報、会社の最新状況をご案内します。有好多籽の公式サイトと詳しい資料は追加予定です。",
   },
   accessibility: {
     skipToContent: "メインコンテンツへ移動",
@@ -146,11 +147,11 @@ export const jaContent = {
     opensNewWindow: "新しいウィンドウで開きます",
   },
   nav: [
-    { id: "about", label: "私たちについて", href: "#about" },
-    { id: "brands", label: "ブランド", href: "#brands" },
-    { id: "operations", label: "店舗運営", href: "#operations" },
-    { id: "careers", label: "採用情報", href: "#careers" },
-    { id: "contact", label: "お問い合わせ", href: "#contact" },
+    { id: "about", label: "私たちについて", href: "/about" },
+    { id: "brands", label: "ブランド", href: "/brands" },
+    { id: "operations", label: "店舗運営", href: "/about" },
+    { id: "careers", label: "採用情報", href: "/careers" },
+    { id: "contact", label: "お問い合わせ", href: "/contact" },
   ],
   operations: {
     id: "operations",
@@ -348,11 +349,6 @@ export const jaContent = {
     privacyPolicy: {
       href: null,
       label: "プライバシーポリシーは確認中です",
-      status: "pending",
-    },
-    termsOfUse: {
-      href: null,
-      label: "ウェブサイト利用規約は確認中です",
       status: "pending",
     },
     disclaimer:

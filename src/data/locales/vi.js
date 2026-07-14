@@ -2,14 +2,14 @@ export const viEditorial = {
   hero: {
     title: "Để mỗi bữa ăn thường ngày đều đáng cho bạn quay lại.",
     description:
-      "Tại Hsinchu, Zhubei và Taoyuan, chúng tôi vận hành 有籽義麵 Yoozi Pasta và 芝麻有籽, đồng thời tiếp tục chuẩn bị cho 有好多籽. Bắt đầu từ thực tế tại cửa hàng, chúng tôi chăm chút từng chi tiết của món ăn, dịch vụ và không gian.",
+      "Tại Hsinchu, Zhubei và Taoyuan, chúng tôi vận hành ba thương hiệu: 有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽. Bắt đầu từ thực tế tại cửa hàng, chúng tôi chăm chút từng chi tiết của món ăn, dịch vụ và không gian.",
     primaryCta: "Khám phá các thương hiệu",
     secondaryCta: "Xem thông tin công ty",
     mediaLabel: "Hình ảnh cửa hàng và món ăn của các thương hiệu",
     stats: [
-      { value: "2", label: "thương hiệu đang hoạt động" },
+      { value: "3", label: "thương hiệu đang hoạt động" },
       { value: "5", label: "địa điểm thương hiệu" },
-      { value: "1", label: "thương hiệu đang chuẩn bị" },
+      { value: "2", label: "website thương hiệu" },
     ],
     imageAlts: {
       person: "Cửa hàng 有籽義麵 Yoozi Pasta và một thành viên trong đội ngũ",
@@ -25,8 +25,8 @@ export const viEditorial = {
     body:
       "Trong phiên bản đầu tiên, website chỉ công bố những thông tin đã được xác nhận về thương hiệu, địa điểm và phương thức liên hệ. Lịch sử công ty, cơ cấu tổ chức và số liệu vận hành sẽ được bổ sung sau khi có thông tin chính thức.",
     facts: [
-      { term: "Đang hoạt động", description: "有籽義麵 Yoozi Pasta và 芝麻有籽" },
-      { term: "Đang chuẩn bị", description: "有好多籽" },
+      { term: "Đang hoạt động", description: "有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽" },
+      { term: "Đang bổ sung", description: "Website, hình ảnh và giới thiệu đầy đủ của 有好多籽" },
       {
         term: "Khu vực phục vụ",
         description: "Huyện Hsinchu, thành phố Hsinchu và thành phố Taoyuan",
@@ -36,7 +36,7 @@ export const viEditorial = {
   brands: {
     title: "Ba thương hiệu, mỗi thương hiệu tập trung làm thật tốt một điều.",
     intro:
-      "Từ mì Ý dùng cùng súp nóng, thịt heo chiên xù kiểu Nhật đến thương hiệu mới đang trong giai đoạn chuẩn bị, mỗi thương hiệu giữ nét riêng nhưng cùng coi trọng trải nghiệm thực tế tại cửa hàng.",
+      "Từ mì Ý dùng cùng súp nóng, thịt heo chiên xù kiểu Nhật đến 有好多籽 đang hoạt động, mỗi thương hiệu giữ nét riêng nhưng cùng coi trọng trải nghiệm thực tế tại cửa hàng.",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
@@ -58,11 +58,11 @@ export const viEditorial = {
       },
       {
         name: "有好多籽",
-        status: "Thương hiệu mới đang trong giai đoạn chuẩn bị",
+        status: "Đang hoạt động · đang bổ sung thông tin",
         description:
-          "Định vị thương hiệu, thực đơn, địa điểm đầu tiên và ngày khai trương sẽ được công bố tại đây sau khi xác nhận.",
+          "Thương hiệu đã hoạt động. Website chính thức, hình ảnh và giới thiệu đầy đủ sẽ được bổ sung sau khi có tài liệu xác nhận.",
         url: null,
-        linkLabel: "Đang chờ thông tin chính thức",
+        linkLabel: "Đang bổ sung thông tin thương hiệu",
       },
     ],
   },
@@ -85,6 +85,7 @@ export const viEditorial = {
       hsinchuCounty: "Huyện Hsinchu",
       hsinchuCity: "Thành phố Hsinchu",
       taoyuan: "Thành phố Taoyuan",
+      source: "Ranh giới hành chính: NLSC, Bộ Nội vụ Đài Loan (TWD97)",
     },
   },
   careers: {
@@ -117,8 +118,8 @@ export const viEditorial = {
       },
       {
         brand: "有好多籽",
-        title: "Tiến độ chuẩn bị sẽ được công bố tại đây",
-        status: "Đang chuẩn bị",
+        title: "Đang hoạt động; thông tin đầy đủ sẽ được bổ sung",
+        status: "Đang hoạt động",
         url: null,
       },
     ],
@@ -140,7 +141,7 @@ export const viContent = {
   meta: {
     title: "餐飲有限公司｜Thông tin thương hiệu và cửa hàng",
     description:
-      "餐飲有限公司 quy tụ 有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽 đang trong giai đoạn chuẩn bị. Xem website chính thức của từng thương hiệu, thông tin cửa hàng và tiến độ mới nhất của công ty.",
+      "餐飲有限公司 vận hành 有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽. Xem website chính thức, thông tin cửa hàng và tiến độ mới nhất; website cùng tư liệu đầy đủ của 有好多籽 sẽ được bổ sung sau.",
   },
   accessibility: {
     skipToContent: "Chuyển đến nội dung chính",
@@ -150,11 +151,11 @@ export const viContent = {
     opensNewWindow: "Mở trong cửa sổ mới",
   },
   nav: [
-    { id: "about", label: "Về chúng tôi", href: "#about" },
-    { id: "brands", label: "Thương hiệu", href: "#brands" },
-    { id: "operations", label: "Vận hành hằng ngày", href: "#operations" },
-    { id: "careers", label: "Tuyển dụng", href: "#careers" },
-    { id: "contact", label: "Liên hệ", href: "#contact" },
+    { id: "about", label: "Về chúng tôi", href: "/about" },
+    { id: "brands", label: "Thương hiệu", href: "/brands" },
+    { id: "operations", label: "Vận hành hằng ngày", href: "/about" },
+    { id: "careers", label: "Tuyển dụng", href: "/careers" },
+    { id: "contact", label: "Liên hệ", href: "/contact" },
   ],
   operations: {
     id: "operations",
@@ -389,11 +390,6 @@ export const viContent = {
     privacyPolicy: {
       href: null,
       label: "Nội dung chính sách quyền riêng tư đang chờ xác nhận",
-      status: "pending",
-    },
-    termsOfUse: {
-      href: null,
-      label: "Điều khoản sử dụng website đang chờ xác nhận",
       status: "pending",
     },
     disclaimer:

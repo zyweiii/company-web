@@ -30,7 +30,7 @@ export const siteContent = {
       meta: {
         title: "餐飲有限公司｜餐飲品牌與門市資訊",
         description:
-          "餐飲有限公司旗下品牌包含有籽義麵、芝麻有籽，以及籌備中的有好多籽。查看品牌官網、門市資訊與公司最新進度。",
+          "餐飲有限公司旗下營運品牌包含有籽義麵、芝麻有籽與有好多籽。查看品牌官網、門市資訊與公司最新進度。",
       },
       accessibility: {
         skipToContent: "跳到主要內容",
@@ -40,22 +40,22 @@ export const siteContent = {
         opensNewWindow: "另開新視窗",
       },
       nav: [
-        { id: "about", label: "關於我們", href: "#about" },
-        { id: "brands", label: "旗下品牌", href: "#brands" },
-        { id: "operations", label: "營運日常", href: "#operations" },
-        { id: "careers", label: "人才招募", href: "#careers" },
-        { id: "contact", label: "聯絡我們", href: "#contact" },
+        { id: "about", label: "關於我們", href: "/about" },
+        { id: "brands", label: "旗下品牌", href: "/brands" },
+        { id: "operations", label: "營運日常", href: "/about" },
+        { id: "careers", label: "人才招募", href: "/careers" },
+        { id: "contact", label: "聯絡我們", href: "/contact" },
       ],
       hero: {
         eyebrow: "三個品牌，一件事：把每一餐好好完成",
         title: "從備料、出餐到招呼客人，餐廳的日常就是我們的工作。",
         description:
-          "餐飲有限公司彙整有籽義麵、芝麻有籽，以及籌備中的有好多籽之品牌與據點資訊。菜單、訂位及各店最新公告，請以品牌官網為準。",
-        primaryAction: { label: "認識旗下品牌", href: "#brands" },
-        secondaryAction: { label: "查看門市資訊", href: "#locations" },
+          "餐飲有限公司彙整有籽義麵、芝麻有籽與有好多籽之品牌與據點資訊。菜單、訂位及各店最新公告，請以品牌官網或品牌正式公告為準。",
+        primaryAction: { label: "認識旗下品牌", href: "/brands" },
+        secondaryAction: { label: "查看門市資訊", href: "/locations" },
         mediaAlt: "餐桌上的餐點與用餐空間；正式集團形象照待補",
         facts: [
-          { value: "3", label: "品牌", note: "其中 1 個籌備中" },
+          { value: "3", label: "營運品牌", note: "有好多籽完整資料待補" },
           { value: "5", label: "據點資訊", note: "營業狀態與時間待確認" },
           { value: "2", label: "品牌官網", note: "可直接前往查詢" },
         ],
@@ -92,9 +92,9 @@ export const siteContent = {
         eyebrow: "旗下品牌",
         title: "每個品牌都有自己的餐桌與客人。",
         intro:
-          "以下為目前已提供的品牌名單。已建立官網的品牌可直接前往查詢；籌備中品牌不預告尚未確認的菜單、據點或日期。",
+          "以下為目前已提供的品牌名單。已建立官網的品牌可直接前往查詢；有好多籽已開始營運，官網、完整介紹與品牌素材將於資料確認後補上。",
         websiteLabel: "前往品牌官網",
-        pendingLabel: "品牌資訊籌備中",
+        pendingLabel: "品牌完整資訊待補",
         items: [
           {
             id: "youzi-pasta",
@@ -124,13 +124,13 @@ export const siteContent = {
             id: "youhaoduozhi",
             name: "有好多籽",
             englishName: "English name pending confirmation",
-            status: "籌備中",
-            statusKey: "in-preparation",
+            status: "營運中・資料待補",
+            statusKey: "operating-info-pending",
             summary:
-              "品牌定位、菜單、首間據點、開幕日期與官方聯絡方式皆尚未公告。確認後將於本網站更新。",
+              "品牌已開始營運；官方網站、品牌圖片、完整介紹與正式聯絡方式將於確認資料到位後更新。",
             website: null,
             mediaKey: "youhaoduozhi",
-            mediaAlt: "有好多籽品牌籌備中占位圖；正式識別與照片待補",
+            mediaAlt: "有好多籽品牌資訊占位圖；正式識別與營運照片待補",
           },
         ],
       },
@@ -294,12 +294,12 @@ export const siteContent = {
             status: "建置中",
           },
           {
-            id: "youhaoduozhi-preparation",
+            id: "youhaoduozhi-information",
             category: "品牌進度",
-            title: "有好多籽籌備中",
-            summary: "品牌定位、首間據點與開幕日期尚未公告，請以未來正式資訊為準。",
+            title: "有好多籽已營運，完整資料待補",
+            summary: "官方網站、品牌圖片、完整介紹與正式聯絡方式將於確認資料到位後更新。",
             date: null,
-            status: "籌備中",
+            status: "營運中",
           },
           {
             id: "recruitment-information",
@@ -339,7 +339,6 @@ export const siteContent = {
         businessRegistrationNumber: { value: null, label: "統一編號待確認" },
         headquartersAddress: { value: null, label: "總公司地址待確認" },
         privacyPolicy: { href: null, label: "隱私權政策內容待確認", status: "pending" },
-        termsOfUse: { href: null, label: "網站使用條款內容待確認", status: "pending" },
         disclaimer:
           "本網站建置期間使用暫定公司名稱、占位圖與內容初稿；品牌與門市即時資訊請以各品牌正式公告為準。",
         copyrightOwner: "餐飲有限公司",
@@ -356,7 +355,7 @@ export const siteContent = {
       meta: {
         title: "餐飲有限公司 | Restaurant Brands and Store Information",
         description:
-          "餐飲有限公司 brings together Yoozi Pasta, Zhimayouzi, and a third brand in development. Find official brand websites, supplied store details, and company updates.",
+          "餐飲有限公司 operates Yoozi Pasta, Zhimayouzi, and 有好多籽. Find official brand websites, supplied store details, and company updates.",
       },
       accessibility: {
         skipToContent: "Skip to main content",
@@ -366,22 +365,22 @@ export const siteContent = {
         opensNewWindow: "Opens in a new window",
       },
       nav: [
-        { id: "about", label: "About", href: "#about" },
-        { id: "brands", label: "Our Brands", href: "#brands" },
-        { id: "operations", label: "Daily Operations", href: "#operations" },
-        { id: "careers", label: "Careers", href: "#careers" },
-        { id: "contact", label: "Contact", href: "#contact" },
+        { id: "about", label: "About", href: "/about" },
+        { id: "brands", label: "Our Brands", href: "/brands" },
+        { id: "operations", label: "Daily Operations", href: "/about" },
+        { id: "careers", label: "Careers", href: "/careers" },
+        { id: "contact", label: "Contact", href: "/contact" },
       ],
       hero: {
         eyebrow: "Three brands, one practical focus: serving each meal well",
         title: "Preparation, cooking, and guest service make up the work of every day.",
         description:
-          "餐飲有限公司 gathers brand and store information for Yoozi Pasta, Zhimayouzi, and a third brand currently in development. Please use each brand website for current menus, reservations, and store notices.",
-        primaryAction: { label: "Explore our brands", href: "#brands" },
-        secondaryAction: { label: "View store information", href: "#locations" },
+          "餐飲有限公司 gathers brand and store information for Yoozi Pasta, Zhimayouzi, and 有好多籽. Please use each brand website or official brand notices for current menus, reservations, and store information.",
+        primaryAction: { label: "Explore our brands", href: "/brands" },
+        secondaryAction: { label: "View store information", href: "/locations" },
         mediaAlt: "Food on a dining table; final group photography is pending",
         facts: [
-          { value: "3", label: "Brands", note: "One is in development" },
+          { value: "3", label: "Operating brands", note: "Full 有好多籽 information is pending" },
           { value: "5", label: "Store listings", note: "Operating status and hours are pending" },
           { value: "2", label: "Brand websites", note: "Available for direct reference" },
         ],
@@ -418,9 +417,9 @@ export const siteContent = {
         eyebrow: "Our Brands",
         title: "Each brand serves its own table and its own guests.",
         intro:
-          "This is the current brand list supplied for the website. Use the official sites where available; no menu, location, or opening date is presented for a brand still in development.",
+          "This is the current brand list supplied for the website. 有好多籽 is operating; its official website, full profile, and approved media will be added once confirmed material is available.",
         websiteLabel: "Visit brand website",
-        pendingLabel: "Brand information in development",
+        pendingLabel: "Full brand information pending",
         items: [
           {
             id: "youzi-pasta",
@@ -450,13 +449,13 @@ export const siteContent = {
             id: "youhaoduozhi",
             name: "有好多籽",
             englishName: "English name pending confirmation",
-            status: "In development",
-            statusKey: "in-preparation",
+            status: "Operating · information pending",
+            statusKey: "operating-info-pending",
             summary:
-              "The brand concept, menu, first location, opening date, and official contact channel have not been announced.",
+              "The brand is operating. Its official website, brand images, full profile, and confirmed contact channel will be added when available.",
             website: null,
             mediaKey: "youhaoduozhi",
-            mediaAlt: "Temporary graphic for the third brand in development",
+            mediaAlt: "Temporary graphic for 有好多籽 while approved brand and operating media are pending",
           },
         ],
       },
@@ -621,12 +620,12 @@ export const siteContent = {
             status: "In development",
           },
           {
-            id: "youhaoduozhi-preparation",
+            id: "youhaoduozhi-information",
             category: "Brand progress",
-            title: "有好多籽 is in development",
-            summary: "Its concept, first location, and opening date have not been announced. Future confirmed information will take precedence.",
+            title: "有好多籽 is operating; full information is pending",
+            summary: "Its official website, brand images, full profile, and confirmed contact channel will be added when available.",
             date: null,
-            status: "In development",
+            status: "Operating",
           },
           {
             id: "recruitment-information",
@@ -666,7 +665,6 @@ export const siteContent = {
         businessRegistrationNumber: { value: null, label: "Business registration number pending" },
         headquartersAddress: { value: null, label: "Headquarters address pending" },
         privacyPolicy: { href: null, label: "Privacy policy content pending", status: "pending" },
-        termsOfUse: { href: null, label: "Website terms pending", status: "pending" },
         disclaimer:
           "This development site uses a temporary company name, placeholder media, and draft copy. Current brand and store information should be checked against each brand's official notices.",
         copyrightOwner: "餐飲有限公司",

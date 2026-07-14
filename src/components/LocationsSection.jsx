@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ArrowIcon, LocationDiagram } from "./Icons";
+import { ArrowIcon } from "./Icons";
+import { TaiwanLocationMap } from "./TaiwanLocationMap";
 
 export function LocationsSection({ content, locations, media, newWindowLabel }) {
   const [filter, setFilter] = useState("all");
@@ -16,7 +17,7 @@ export function LocationsSection({ content, locations, media, newWindowLabel }) 
           <h2>{content.title}</h2>
           <p>{content.intro}</p>
         </div>
-        <LocationDiagram labels={content.mapLabels} />
+        <TaiwanLocationMap labels={content.mapLabels} />
         <img alt={content.kitchenImageAlt} loading="lazy" src={media.kitchen} />
       </div>
 

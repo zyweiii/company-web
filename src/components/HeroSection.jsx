@@ -9,11 +9,11 @@ export function HeroSection({ content, media }) {
         <p>{content.description}</p>
 
         <div className="hero__actions">
-          <a className="button button--primary" href="#brands">
+          <a className="button button--primary" href="/brands">
             <span>{content.primaryCta}</span>
             <ArrowIcon />
           </a>
-          <a className="text-link" href="#about">
+          <a className="text-link" href="/about">
             <span>{content.secondaryCta}</span>
             <ArrowIcon />
           </a>

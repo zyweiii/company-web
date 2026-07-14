@@ -2,14 +2,14 @@ export const idEditorial = {
   hero: {
     title: "Jadikan setiap santapan bagian dari keseharian yang selalu ingin dinikmati kembali.",
     description:
-      "Kami mengelola 有籽義麵 Yoozi Pasta dan 芝麻有籽 Zhimayouzi di Hsinchu, Zhubei, dan Taoyuan, sembari terus mempersiapkan 有好多籽. Berawal dari operasional restoran, kami memperhatikan setiap detail hidangan, pelayanan, dan ruang.",
+      "Kami mengelola tiga merek—有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽—di Hsinchu, Zhubei, dan Taoyuan. Berawal dari operasional restoran, kami memperhatikan setiap detail hidangan, pelayanan, dan ruang.",
     primaryCta: "Kenali merek kami",
     secondaryCta: "Lihat informasi perusahaan",
     mediaLabel: "Suasana restoran dan hidangan dari merek kami",
     stats: [
-      { value: "2", label: "Merek yang beroperasi" },
+      { value: "3", label: "Merek yang beroperasi" },
       { value: "5", label: "Lokasi merek" },
-      { value: "1", label: "Merek dalam persiapan" },
+      { value: "2", label: "Situs resmi merek" },
     ],
     imageAlts: {
       person: "Restoran 有籽義麵 Yoozi Pasta dan anggota tim",
@@ -27,9 +27,9 @@ export const idEditorial = {
     facts: [
       {
         term: "Beroperasi",
-        description: "有籽義麵 Yoozi Pasta dan 芝麻有籽 Zhimayouzi",
+        description: "有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽",
       },
-      { term: "Dalam persiapan", description: "有好多籽" },
+      { term: "Informasi menyusul", description: "Situs, gambar, dan profil lengkap 有好多籽" },
       {
         term: "Wilayah layanan",
         description: "Kabupaten Hsinchu, Kota Hsinchu, dan Kota Taoyuan",
@@ -39,7 +39,7 @@ export const idEditorial = {
   brands: {
     title: "Tiga merek, masing-masing berfokus melakukan satu hal dengan baik.",
     intro:
-      "Dari pasta berkuah dan tonkatsu Jepang hingga merek baru yang sedang dipersiapkan, setiap merek mempertahankan cita rasanya sendiri sekaligus memberi perhatian yang sama pada operasional restoran.",
+      "Dari pasta berkuah dan tonkatsu Jepang hingga 有好多籽 yang telah beroperasi, setiap merek mempertahankan cita rasanya sendiri sekaligus memberi perhatian yang sama pada operasional restoran.",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
@@ -61,11 +61,11 @@ export const idEditorial = {
       },
       {
         name: "有好多籽",
-        status: "Merek baru dalam persiapan",
+        status: "Beroperasi · informasi menyusul",
         description:
-          "Konsep merek, menu, lokasi pertama, dan tanggal pembukaan akan diumumkan di sini setelah dikonfirmasi.",
+          "Merek ini telah beroperasi. Situs resmi, gambar merek, dan profil lengkap akan ditambahkan setelah materi terkonfirmasi tersedia.",
         url: null,
-        linkLabel: "Menunggu informasi resmi",
+        linkLabel: "Informasi merek menyusul",
       },
     ],
   },
@@ -87,6 +87,7 @@ export const idEditorial = {
       hsinchuCounty: "Kabupaten Hsinchu",
       hsinchuCity: "Kota Hsinchu",
       taoyuan: "Kota Taoyuan",
+      source: "Batas wilayah: NLSC, Kementerian Dalam Negeri Taiwan (TWD97)",
     },
   },
   careers: {
@@ -119,8 +120,8 @@ export const idEditorial = {
       },
       {
         brand: "有好多籽",
-        title: "Perkembangan persiapan akan diumumkan di sini",
-        status: "Dalam persiapan",
+        title: "Telah beroperasi; informasi lengkap menyusul",
+        status: "Beroperasi",
         url: null,
       },
     ],
@@ -142,7 +143,7 @@ export const idContent = {
   meta: {
     title: "餐飲有限公司｜Informasi Merek Restoran dan Gerai",
     description:
-      "餐飲有限公司 menaungi 有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽 yang sedang dipersiapkan. Temukan situs resmi merek, informasi gerai, dan perkembangan terbaru perusahaan.",
+      "餐飲有限公司 mengoperasikan 有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽. Temukan situs resmi, informasi gerai, dan perkembangan terbaru; situs serta materi lengkap 有好多籽 akan ditambahkan kemudian.",
   },
   accessibility: {
     skipToContent: "Langsung ke konten utama",
@@ -152,11 +153,11 @@ export const idContent = {
     opensNewWindow: "Dibuka di jendela baru",
   },
   nav: [
-    { id: "about", label: "Tentang Kami", href: "#about" },
-    { id: "brands", label: "Merek Kami", href: "#brands" },
-    { id: "operations", label: "Operasional Harian", href: "#operations" },
-    { id: "careers", label: "Karier", href: "#careers" },
-    { id: "contact", label: "Hubungi Kami", href: "#contact" },
+    { id: "about", label: "Tentang Kami", href: "/about" },
+    { id: "brands", label: "Merek Kami", href: "/brands" },
+    { id: "operations", label: "Operasional Harian", href: "/about" },
+    { id: "careers", label: "Karier", href: "/careers" },
+    { id: "contact", label: "Hubungi Kami", href: "/contact" },
   ],
   operations: {
     id: "operations",
@@ -389,11 +390,6 @@ export const idContent = {
     privacyPolicy: {
       href: null,
       label: "Isi kebijakan privasi menunggu konfirmasi",
-      status: "pending",
-    },
-    termsOfUse: {
-      href: null,
-      label: "Isi ketentuan penggunaan situs menunggu konfirmasi",
       status: "pending",
     },
     disclaimer:

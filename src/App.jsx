@@ -1,41 +1,43 @@
 import { useEffect, useState } from "react";
-import { AboutSection } from "./components/AboutSection";
-import { BrandPortfolio } from "./components/BrandPortfolio";
-import { ContactFooter } from "./components/ContactFooter";
+import { Route, Routes, useLocation } from "react-router";
 import { Header } from "./components/Header";
-import { HeroSection } from "./components/HeroSection";
-import { LocationsSection } from "./components/LocationsSection";
-import { OperationsSection } from "./components/OperationsSection";
-import { PeopleUpdatesSection } from "./components/PeopleUpdatesSection";
+import { RouteEffects } from "./components/Motion";
+import { SiteFooter } from "./components/SiteFooter";
 import { idEditorial } from "./data/locales/id";
 import { jaEditorial } from "./data/locales/ja";
 import { koEditorial } from "./data/locales/ko";
 import { viEditorial } from "./data/locales/vi";
+import { routeContent } from "./data/routeContent";
 import { siteContent } from "./data/siteContent";
+import {
+  AboutPage,
+  BrandDetailPage,
+  BrandsPage,
+  CareersPage,
+  ContactPage,
+  HomePage,
+  LocationsPage,
+  NewsPage,
+  NotFoundPage,
+  PrivacyPage,
+} from "./pages/SitePages";
 
 const assetBase = "/assets/brand-media";
 
 const media = Object.freeze({
-  hero: {
-    person: `${assetBase}/youzi-hero-person-store.webp`,
-    pasta: `${assetBase}/youzi-dish.webp`,
-    tonkatsu: `${assetBase}/zhi-tonkatsu-1-1800.jpg`,
-    zhiLogo: `${assetBase}/zhi-logo-horizontal.png`,
-  },
-  brands: {
-    yooziLogo: `${assetBase}/youzi-logo.webp`,
-    yooziDish: `${assetBase}/youzi-soup-pasta-2200.jpg`,
-    zhiLogo: `${assetBase}/zhi-logo-horizontal.png`,
-    zhiDish: `${assetBase}/zhi-tonkatsu-2-1800.jpg`,
-  },
-  locations: {
-    kitchen: `${assetBase}/youzi-kitchen.webp`,
-  },
-  careers: {
-    person: `${assetBase}/youzi-hero-person-store.webp`,
-    kitchen: `${assetBase}/youzi-kitchen.webp`,
-    store: `${assetBase}/zhi-store.jpeg`,
-  },
+  heroPerson: `${assetBase}/youzi-hero-person-store.webp`,
+  heroPasta: `${assetBase}/youzi-soup-pasta-2200.jpg`,
+  kitchen: `${assetBase}/youzi-kitchen.webp`,
+  yooziLogo: `${assetBase}/youzi-logo.webp`,
+  yooziDish: `${assetBase}/youzi-soup-pasta-2200.jpg`,
+  zhiLogo: `${assetBase}/zhi-logo-horizontal.png`,
+  zhiLogoCircle: `${assetBase}/zhi-logo-circle.png`,
+  zhiDish: `${assetBase}/zhi-tonkatsu-1-1800.jpg`,
+  zhiDishClose: `${assetBase}/zhi-tonkatsu-2-1800.jpg`,
+  zhiStore: `${assetBase}/zhi-store.jpeg`,
+  branchChangchun: `${assetBase}/youzi-branch-changchun.webp`,
+  branchWenxin: `${assetBase}/youzi-branch-wenxin.webp`,
+  branchYangmei: `${assetBase}/youzi-branch-yangmei.webp`,
 });
 
 const editorialCopy = Object.freeze({
@@ -43,14 +45,14 @@ const editorialCopy = Object.freeze({
     hero: {
       title: "把每一餐，做成值得再來一次的日常。",
       description:
-        "我們在新竹、竹北與桃園，經營有籽義麵、芝麻有籽，並持續籌備有好多籽。從門市現場出發，把餐點、服務與空間的每個細節做好。",
+        "我們在新竹、竹北與桃園，經營有籽義麵、芝麻有籽與有好多籽。從門市現場出發，把餐點、服務與空間的每個細節做好。",
       primaryCta: "認識旗下品牌",
       secondaryCta: "查看公司資訊",
       mediaLabel: "旗下品牌實景與餐點",
       stats: [
-        { value: "2", label: "個營運品牌" },
+        { value: "3", label: "個營運品牌" },
         { value: "5", label: "處品牌據點" },
-        { value: "1", label: "個籌備中品牌" },
+        { value: "2", label: "個品牌官網" },
       ],
       imageAlts: {
         person: "有籽義麵門市與工作夥伴",
@@ -65,15 +67,15 @@ const editorialCopy = Object.freeze({
       body:
         "第一版網站先公開已確認的品牌、據點與聯絡方式；正式公司沿革、組織與營運數據，待資料確認後再補上，不用空泛口號取代事實。",
       facts: [
-        { term: "營運中", description: "有籽義麵、芝麻有籽" },
-        { term: "籌備中", description: "有好多籽" },
+        { term: "營運中", description: "有籽義麵、芝麻有籽、有好多籽" },
+        { term: "資料待補", description: "有好多籽官網、品牌影像與完整介紹" },
         { term: "服務區域", description: "新竹縣、新竹市、桃園市" },
       ],
     },
     brands: {
       title: "三個品牌，各自把一件事做好。",
       intro:
-        "從義式湯麵、日式豬排，到正在籌備的新品牌；每個品牌保留自己的味道，也共享對門市現場的重視。",
+        "從義式湯麵、日式豬排，到已開始營運的有好多籽；每個品牌保留自己的味道，也共享對門市現場的重視。",
       brands: [
         {
           name: "有籽義麵 Yoozi Pasta",
@@ -93,10 +95,10 @@ const editorialCopy = Object.freeze({
         },
         {
           name: "有好多籽",
-          status: "新品牌籌備中",
-          description: "品牌定位、菜單、首間據點與開幕日期，確認後將於此公布。",
+          status: "營運中・資料待補",
+          description: "品牌已開始營運；官網、品牌影像與完整介紹待取得確認資料後補上。",
           url: null,
-          linkLabel: "等待正式資訊",
+          linkLabel: "品牌資料待補",
         },
       ],
     },
@@ -113,10 +115,11 @@ const editorialCopy = Object.freeze({
       mapLinkLabel: "在 Google 地圖開啟",
       kitchenImageAlt: "門市廚房備料環境",
       mapLabels: {
-        aria: "桃園、新竹縣與新竹市據點位置示意圖",
+        aria: "以台灣真實縣市界線標示桃園市、新竹縣與新竹市據點區域",
         hsinchuCounty: "新竹縣",
         hsinchuCity: "新竹市",
         taoyuan: "桃園市",
+        source: "縣市界線資料：內政部國土測繪中心（TWD97）",
       },
     },
     careers: {
@@ -135,7 +138,7 @@ const editorialCopy = Object.freeze({
       items: [
         { brand: "有籽義麵", title: "品牌官網與分店資訊", status: "持續更新", url: "https://yoozipasta.com" },
         { brand: "芝麻有籽", title: "菜單、分店與最新消息", status: "持續更新", url: "https://zhimayouzi.com" },
-        { brand: "有好多籽", title: "籌備進度將於此公布", status: "籌備中", url: null },
+        { brand: "有好多籽", title: "品牌已營運，完整資料待補", status: "營運中", url: null },
       ],
     },
     contact: {
@@ -154,14 +157,14 @@ const editorialCopy = Object.freeze({
     hero: {
       title: "Make every meal part of a day worth returning to.",
       description:
-        "Across Hsinchu and Taoyuan, we operate Yoozi Pasta and Zhimayouzi while preparing a third brand. We start with the practical details of food, service, and each restaurant space.",
+        "Across Hsinchu and Taoyuan, we operate Yoozi Pasta, Zhimayouzi, and Youhaoduozhi. We start with the practical details of food, service, and each restaurant space.",
       primaryCta: "Explore our brands",
       secondaryCta: "Company information",
       mediaLabel: "Restaurant and food photography from our brands",
       stats: [
-        { value: "2", label: "Operating brands" },
+        { value: "3", label: "Operating brands" },
         { value: "5", label: "Brand locations" },
-        { value: "1", label: "Brand in development" },
+        { value: "2", label: "Brand websites" },
       ],
       imageAlts: {
         person: "A Yoozi Pasta restaurant and team member",
@@ -176,15 +179,15 @@ const editorialCopy = Object.freeze({
       body:
         "The first release publishes only the brand, location, and contact facts currently available. Company history, organisation, and operating figures will be added when confirmed.",
       facts: [
-        { term: "Operating", description: "Yoozi Pasta and Zhimayouzi" },
-        { term: "In development", description: "Third brand" },
+        { term: "Operating", description: "Yoozi Pasta, Zhimayouzi, and Youhaoduozhi" },
+        { term: "Details pending", description: "Youhaoduozhi website, imagery, and full profile" },
         { term: "Service area", description: "Hsinchu County, Hsinchu City, and Taoyuan" },
       ],
     },
     brands: {
       title: "Three brands, each focused on doing one thing well.",
       intro:
-        "From soup pasta and Japanese tonkatsu to a brand still in development, each concept keeps its own flavour while staying close to the restaurant floor.",
+        "From soup pasta and Japanese tonkatsu to the operating Youhaoduozhi brand, each concept keeps its own flavour while staying close to the restaurant floor.",
       brands: [
         {
           name: "有籽義麵 Yoozi Pasta",
@@ -204,10 +207,10 @@ const editorialCopy = Object.freeze({
         },
         {
           name: "有好多籽",
-          status: "New brand in development",
-          description: "Its concept, menu, first location, and opening date will be published only when confirmed.",
+          status: "Operating · details pending",
+          description: "The brand is operating. Its website, imagery, and full profile will be added after confirmation.",
           url: null,
-          linkLabel: "Awaiting confirmed details",
+          linkLabel: "Brand information pending",
         },
       ],
     },
@@ -224,10 +227,11 @@ const editorialCopy = Object.freeze({
       mapLinkLabel: "Open in Google Maps",
       kitchenImageAlt: "Restaurant kitchen preparation area",
       mapLabels: {
-        aria: "Location diagram for Taoyuan, Hsinchu County, and Hsinchu City",
+        aria: "Taiwan county map marking the actual areas of Taoyuan, Hsinchu County, and Hsinchu City",
         hsinchuCounty: "Hsinchu County",
         hsinchuCity: "Hsinchu City",
         taoyuan: "Taoyuan",
+        source: "County boundaries: NLSC, Ministry of the Interior (TWD97)",
       },
     },
     careers: {
@@ -246,7 +250,7 @@ const editorialCopy = Object.freeze({
       items: [
         { brand: "Yoozi Pasta", title: "Brand website and store information", status: "Ongoing", url: "https://yoozipasta.com" },
         { brand: "Zhimayouzi", title: "Menu, stores, and current notices", status: "Ongoing", url: "https://zhimayouzi.com" },
-        { brand: "New brand", title: "Development updates will appear here", status: "In development", url: null },
+        { brand: "Youhaoduozhi", title: "Operating; full information pending", status: "Operating", url: null },
       ],
     },
     contact: {
@@ -291,19 +295,53 @@ function getCity(address, labels) {
   return labels.taoyuan;
 }
 
+const operatingLabelByLocale = Object.freeze({
+  "zh-TW": "營運中",
+  en: "Operating",
+  ja: "営業中",
+  ko: "운영 중",
+  vi: "Đang hoạt động",
+  id: "Beroperasi",
+});
+
+const mediaPendingLabelByLocale = Object.freeze({
+  "zh-TW": "品牌影像待補",
+  en: "Brand imagery pending",
+  ja: "ブランド画像は追加予定です",
+  ko: "브랜드 이미지 보완 예정",
+  vi: "Hình ảnh thương hiệu đang chờ bổ sung",
+  id: "Gambar merek menyusul",
+});
+
+const knownPageKeys = new Set(["about", "brands", "locations", "news", "careers", "contact", "privacy"]);
+
 export default function App() {
   const [locale, setLocale] = useState(siteContent.defaultLocale);
+  const location = useLocation();
   const t = siteContent.locales[locale];
   const copy = editorialCopy[locale];
+  const route = routeContent[locale];
+  const companyName = siteContent.company.displayName;
+
+  const pageKey = location.pathname === "/"
+    ? "home"
+    : location.pathname.split("/").filter(Boolean)[0] || "home";
+  const pageLabel = knownPageKeys.has(pageKey) ? route.nav[pageKey] : route.notFound.title;
+  const documentTitle = location.pathname === "/"
+    ? `${companyName}｜${route.home.heroTitle}`
+    : `${pageLabel}｜${companyName}`;
 
   useEffect(() => {
     document.documentElement.lang = htmlLangByLocale[locale];
-    document.title = t.meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", t.meta.description);
-  }, [locale, t.meta.description, t.meta.title]);
+    const description = pageKey === "home"
+      ? route.home.heroBody
+      : route.pageIntro[pageKey]?.body ?? route.home.heroBody;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+  }, [locale, pageKey, route]);
 
   const operations = {
     title: operationTitleByLocale[locale],
+    intro: t.operations.intro,
     steps: t.operations.steps,
     note: t.operations.note,
   };
@@ -314,61 +352,117 @@ export default function App() {
     name: `${location.brandName}｜${location.name}`,
   }));
 
-  const careers = {
-    ...copy.careers,
-    roles: t.careers.roles.map((role) => role.title),
+  const [yooziCopy, zhiCopy, youhaoduozhiCopy] = copy.brands.brands;
+  const brands = [
+    {
+      ...yooziCopy,
+      id: "youzi-pasta",
+      status: operatingLabelByLocale[locale],
+      image: media.yooziDish,
+      logo: media.yooziLogo,
+      website: yooziCopy.url,
+      websiteLabel: yooziCopy.linkLabel,
+      mediaLabel: copy.hero.mediaLabel,
+      personAlt: copy.hero.imageAlts.person,
+      socials: route.contact.socials.slice(0, 3),
+    },
+    {
+      ...zhiCopy,
+      id: "zhimayouzi",
+      status: operatingLabelByLocale[locale],
+      image: media.zhiDish,
+      logo: media.zhiLogo,
+      website: zhiCopy.url,
+      websiteLabel: zhiCopy.linkLabel,
+      socials: route.contact.socials.slice(3),
+    },
+    {
+      ...youhaoduozhiCopy,
+      id: "youhaoduozhi",
+      status: youhaoduozhiCopy.status || operatingLabelByLocale[locale],
+      image: null,
+      imageAlt: mediaPendingLabelByLocale[locale],
+      logo: null,
+      website: null,
+      websiteLabel: youhaoduozhiCopy.linkLabel,
+      mediaPendingLabel: mediaPendingLabelByLocale[locale],
+      socials: [],
+    },
+  ];
+
+  const pageMedia = {
+    ...media,
+    kitchenAlt: copy.locationUi.kitchenImageAlt,
+    zhiStoreAlt: copy.careers.imageAlts.store,
+    branchYangmeiAlt: `${locations[2]?.name ?? ""}`,
+    personAlt: copy.careers.imageAlts.person,
   };
 
-  const contact = {
-    ...copy.contact,
-    pendingDetails: t.contact.fields.map((field) => ({
-      label: field.label,
-      value: field.value ?? field.placeholder,
-    })),
-    brandLinks: t.contact.brandLinks.map((link) => ({ label: link.label, url: link.href })),
-  };
-
-  const footer = {
-    backToTop: t.footer.backToTop,
-    legalNavLabel: copy.labels.legalNavLabel,
-    legalLinks: [
-      { label: t.legal.privacyPolicy.label, href: t.legal.privacyPolicy.href },
-      { label: t.legal.termsOfUse.label, href: t.legal.termsOfUse.href },
-    ],
-    registrationPlaceholder: `${t.legal.businessRegistrationNumber.label} · ${t.legal.headquartersAddress.label}`,
-  };
+  const nav = ["about", "brands", "locations", "news", "careers", "contact"].map((id) => ({
+    id,
+    label: route.nav[id],
+    to: `/${id}`,
+  }));
 
   return (
-    <div className="site" data-locale={locale}>
+    <div className="site" data-locale={locale} id="top">
+      <RouteEffects pathname={location.pathname} title={documentTitle} />
       <a className="skip-link" href="#main-content">{t.accessibility.skipToContent}</a>
       <Header
-        companyName={siteContent.company.displayName}
+        companyName={companyName}
         labels={{
           ...copy.labels,
+          home: route.nav.home,
           changeLanguage: t.accessibility.changeLanguage,
           openMenu: t.accessibility.openMenu,
           closeMenu: t.accessibility.closeMenu,
         }}
         locale={locale}
         localeOptions={siteContent.localeOptions}
-        nav={t.nav}
+        nav={nav}
         onLocaleChange={setLocale}
       />
 
       <main id="main-content">
-        <HeroSection content={copy.hero} media={media.hero} />
-        <AboutSection content={copy.about} />
-        <BrandPortfolio content={copy.brands} media={media.brands} newWindowLabel={t.accessibility.opensNewWindow} />
-        <OperationsSection content={operations} />
-        <LocationsSection content={copy.locationUi} locations={locations} media={media.locations} newWindowLabel={t.accessibility.opensNewWindow} />
-        <PeopleUpdatesSection careers={careers} media={media.careers} newWindowLabel={t.accessibility.opensNewWindow} updates={copy.updates} />
+        <Routes>
+          <Route
+            element={<HomePage brands={brands} locale={locale} media={pageMedia} newWindowLabel={t.accessibility.opensNewWindow} route={route} />}
+            path="/"
+          />
+          <Route element={<AboutPage copy={copy} media={pageMedia} operations={operations} route={route} />} path="/about" />
+          <Route element={<BrandsPage brands={brands} locale={locale} newWindowLabel={t.accessibility.opensNewWindow} route={route} />} path="/brands" />
+          {brands.map((brand) => (
+            <Route
+              element={(
+                <BrandDetailPage
+                  brand={brand}
+                  locationContent={copy.locationUi}
+                  locations={locations.filter((item) => item.brandId === brand.id)}
+                  newWindowLabel={t.accessibility.opensNewWindow}
+                  route={route}
+                />
+              )}
+              key={brand.id}
+              path={`/brands/${brand.id}`}
+            />
+          ))}
+          <Route
+            element={<LocationsPage content={copy.locationUi} locations={locations} media={pageMedia} newWindowLabel={t.accessibility.opensNewWindow} route={route} />}
+            path="/locations"
+          />
+          <Route element={<NewsPage media={pageMedia} newWindowLabel={t.accessibility.opensNewWindow} route={route} />} path="/news" />
+          <Route element={<CareersPage careers={t.careers} media={pageMedia} route={route} />} path="/careers" />
+          <Route element={<ContactPage companyName={companyName} newWindowLabel={t.accessibility.opensNewWindow} route={route} />} path="/contact" />
+          <Route element={<PrivacyPage route={route} />} path="/privacy" />
+          <Route element={<NotFoundPage route={route} />} path="*" />
+        </Routes>
       </main>
 
-      <ContactFooter
-        companyName={siteContent.company.displayName}
-        contact={contact}
-        footer={footer}
+      <SiteFooter
+        companyName={companyName}
+        locale={locale}
         newWindowLabel={t.accessibility.opensNewWindow}
+        route={route}
       />
     </div>
   );

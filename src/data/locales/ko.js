@@ -2,14 +2,14 @@ export const koEditorial = {
   hero: {
     title: "매 끼니를, 다시 찾고 싶은 일상으로.",
     description:
-      "신주·주베이·타오위안에서 有籽義麵 Yoozi Pasta와 芝麻有籽를 운영하며, 세 번째 브랜드인 有好多籽를 준비하고 있습니다. 매장 현장에서 출발해 음식과 서비스, 공간의 작은 부분까지 세심하게 다듬습니다.",
+      "신주·주베이·타오위안에서 有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽 세 브랜드를 운영하고 있습니다. 매장 현장에서 출발해 음식과 서비스, 공간의 작은 부분까지 세심하게 다듬습니다.",
     primaryCta: "브랜드 살펴보기",
     secondaryCta: "회사 정보 보기",
     mediaLabel: "브랜드 매장과 메뉴",
     stats: [
-      { value: "2", label: "운영 중인 브랜드" },
+      { value: "3", label: "운영 중인 브랜드" },
       { value: "5", label: "브랜드 매장" },
-      { value: "1", label: "준비 중인 브랜드" },
+      { value: "2", label: "브랜드 공식 웹사이트" },
     ],
     imageAlts: {
       person: "有籽義麵 Yoozi Pasta 매장과 직원",
@@ -25,15 +25,15 @@ export const koEditorial = {
     body:
       "첫 번째 버전에서는 확인된 브랜드와 매장, 연락처만 공개합니다. 정식 회사 연혁과 조직, 운영 수치는 자료가 확인되는 대로 추가하며, 사실을 모호한 문구로 대신하지 않습니다.",
     facts: [
-      { term: "운영 중", description: "有籽義麵 Yoozi Pasta, 芝麻有籽" },
-      { term: "준비 중", description: "有好多籽" },
+      { term: "운영 중", description: "有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽" },
+      { term: "정보 보완 예정", description: "有好多籽 웹사이트, 이미지, 상세 소개" },
       { term: "운영 지역", description: "신주현, 신주시, 타오위안시" },
     ],
   },
   brands: {
     title: "세 개의 브랜드, 저마다 한 가지를 제대로.",
     intro:
-      "수프 파스타와 일식 돈가스, 그리고 준비 중인 새로운 브랜드까지. 각자의 맛은 지키면서도 매장 현장을 중요하게 생각합니다.",
+      "수프 파스타와 일식 돈가스, 그리고 운영 중인 有好多籽까지. 각자의 맛은 지키면서도 매장 현장을 중요하게 생각합니다.",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
@@ -55,11 +55,11 @@ export const koEditorial = {
       },
       {
         name: "有好多籽",
-        status: "새 브랜드 준비 중",
+        status: "운영 중 · 정보 보완 예정",
         description:
-          "브랜드 콘셉트와 메뉴, 첫 매장, 개점일은 정식으로 확정된 후 이곳에서 안내합니다.",
+          "브랜드는 이미 운영 중입니다. 공식 웹사이트와 브랜드 이미지, 상세 소개는 확인 자료를 받은 후 추가합니다.",
         url: null,
-        linkLabel: "정식 안내 준비 중",
+        linkLabel: "브랜드 정보 보완 예정",
       },
     ],
   },
@@ -81,6 +81,7 @@ export const koEditorial = {
       hsinchuCounty: "신주현",
       hsinchuCity: "신주시",
       taoyuan: "타오위안시",
+      source: "현·시 경계 자료: 대만 내정부 국토측량센터(TWD97)",
     },
   },
   careers: {
@@ -113,8 +114,8 @@ export const koEditorial = {
       },
       {
         brand: "有好多籽",
-        title: "준비 현황을 이곳에서 안내합니다",
-        status: "준비 중",
+        title: "운영 중이며 상세 정보는 추가 예정입니다",
+        status: "운영 중",
         url: null,
       },
     ],
@@ -136,7 +137,7 @@ export const koContent = {
   meta: {
     title: "餐飲有限公司｜외식 브랜드 및 매장 정보",
     description:
-      "餐飲有限公司의 有籽義麵 Yoozi Pasta, 芝麻有籽, 준비 중인 세 번째 브랜드 有好多籽의 공식 웹사이트와 매장 정보, 회사의 최신 현황을 확인하세요.",
+      "餐飲有限公司가 운영하는 有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽의 공식 웹사이트와 매장 정보, 회사의 최신 현황을 확인하세요. 有好多籽의 공식 웹사이트와 상세 자료는 추후 추가됩니다.",
   },
   accessibility: {
     skipToContent: "본문으로 바로가기",
@@ -146,11 +147,11 @@ export const koContent = {
     opensNewWindow: "새 창에서 열립니다",
   },
   nav: [
-    { id: "about", label: "회사 소개", href: "#about" },
-    { id: "brands", label: "브랜드", href: "#brands" },
-    { id: "operations", label: "매장 운영", href: "#operations" },
-    { id: "careers", label: "채용", href: "#careers" },
-    { id: "contact", label: "문의", href: "#contact" },
+    { id: "about", label: "회사 소개", href: "/about" },
+    { id: "brands", label: "브랜드", href: "/brands" },
+    { id: "operations", label: "매장 운영", href: "/about" },
+    { id: "careers", label: "채용", href: "/careers" },
+    { id: "contact", label: "문의", href: "/contact" },
   ],
   operations: {
     id: "operations",
@@ -345,11 +346,6 @@ export const koContent = {
     privacyPolicy: {
       href: null,
       label: "개인정보 처리방침 확인 중",
-      status: "pending",
-    },
-    termsOfUse: {
-      href: null,
-      label: "웹사이트 이용약관 확인 중",
       status: "pending",
     },
     disclaimer:

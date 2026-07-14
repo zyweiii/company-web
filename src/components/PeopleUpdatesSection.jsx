@@ -17,7 +17,7 @@ export function PeopleUpdatesSection({ careers, updates, media, newWindowLabel }
             </li>
           ))}
         </ul>
-        <a className="button button--primary" href="#contact">
+        <a className="button button--primary" href="/contact">
           <span>{careers.cta}</span>
           <ArrowIcon />
         </a>

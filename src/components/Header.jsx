@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Link, NavLink } from "react-router";
 import { BrandMark } from "./BrandMark";
 import { MenuIcon } from "./Icons";
 
@@ -50,10 +51,10 @@ export function Header({ companyName, locale, localeOptions, nav, onLocaleChange
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a aria-label={`${companyName} ${labels.home}`} className="wordmark" href="#top" onClick={closeMenus}>
+        <Link aria-label={`${companyName} ${labels.home}`} className="wordmark" onClick={closeMenus} to="/">
           <BrandMark className="wordmark__mark" />
           <span>{companyName}</span>
-        </a>
+        </Link>
 
         <button
           aria-controls={menuId}
@@ -72,9 +73,14 @@ export function Header({ companyName, locale, localeOptions, nav, onLocaleChange
         <nav aria-label={labels.primaryNav} className={`primary-nav${menuOpen ? " is-open" : ""}`} id={menuId}>
           <div className="primary-nav__links">
             {nav.map((item) => (
-              <a href={item.href} key={item.href} onClick={closeMenus}>
+              <NavLink
+                className={({ isActive }) => (isActive ? "is-active" : undefined)}
+                key={item.to}
+                onClick={closeMenus}
+                to={item.to}
+              >
                 {item.label}
-              </a>
+              </NavLink>
             ))}
           </div>
 

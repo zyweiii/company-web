@@ -25,12 +25,8 @@
 /docs/
 
 # Source assets retained locally but not used by the website
-/public/assets/brand-media/youzi-branch-changchun.webp
-/public/assets/brand-media/youzi-branch-wenxin.webp
-/public/assets/brand-media/youzi-branch-yangmei.webp
 /public/assets/brand-media/youzi-soup-pasta.webp
 /public/assets/brand-media/zhi-franchise-art.webp
-/public/assets/brand-media/zhi-logo-circle.png
 /public/assets/brand-media/zhi-tonkatsu-1.webp
 /public/assets/brand-media/zhi-tonkatsu-2.webp
 /public/assets/brand-media/zhi-tonkatsu-3.webp
