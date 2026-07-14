@@ -1,0 +1,39 @@
+# Dependencies and build output
+/node_modules/
+/dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Test and visual-QA output
+/coverage/
+/playwright-report/
+/test-results/
+/qa-artifacts/
+/artifacts/
+/screenshots/
+
+# Internal research and source notes (not part of the public website)
+/docs/
+
+# Source assets retained locally but not used by the website
+/public/assets/brand-media/youzi-branch-changchun.webp
+/public/assets/brand-media/youzi-branch-wenxin.webp
+/public/assets/brand-media/youzi-branch-yangmei.webp
+/public/assets/brand-media/youzi-soup-pasta.webp
+/public/assets/brand-media/zhi-franchise-art.webp
+/public/assets/brand-media/zhi-logo-circle.png
+/public/assets/brand-media/zhi-tonkatsu-1.webp
+/public/assets/brand-media/zhi-tonkatsu-2.webp
+/public/assets/brand-media/zhi-tonkatsu-3.webp
+
+# Accidental URL-shaped download path
+/https:/
