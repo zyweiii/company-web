@@ -12,8 +12,8 @@
   --ink-muted: #5f625d;
   --line: rgba(23, 27, 24, 0.52);
   --line-soft: rgba(23, 27, 24, 0.22);
-  --font-serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
-  --font-sans: "Noto Sans TC", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Serif TC", "Noto Serif JP", "Noto Serif KR", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-sans: "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --page-gutter: clamp(1.5rem, 4vw, 5rem);
   --section-space: clamp(5rem, 9vw, 9rem);
   --content-max: 100rem;
@@ -264,7 +264,7 @@ address {
 }
 
 .primary-nav a,
-.language-switcher button {
+.language-switcher__trigger {
   min-height: 2.75rem;
   padding: 0.55rem 0.15rem;
   border: 0;
@@ -302,20 +302,78 @@ address {
 }
 
 .language-switcher {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+  position: relative;
   white-space: nowrap;
 }
 
-.language-switcher button {
-  min-width: 2.75rem;
+.language-switcher__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 4.5rem;
   cursor: pointer;
 }
 
-.language-switcher button.is-active {
+.language-switcher__trigger svg {
+  width: 0.75rem;
+  height: 0.5rem;
+  transition: transform 180ms ease;
+}
+
+.language-switcher__trigger.is-open svg {
+  transform: rotate(180deg);
+}
+
+.language-switcher__panel {
+  position: absolute;
+  z-index: 120;
+  top: calc(100% + 0.65rem);
+  right: 0;
+  width: 15rem;
+  max-height: calc(100svh - var(--header-height) - 1rem);
+  border: 1px solid var(--line);
+  background: var(--paper-light);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.language-switcher__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.language-switcher__option + .language-switcher__option {
+  border-top: 1px solid var(--line-soft);
+}
+
+.language-switcher__option:hover,
+.language-switcher__option:focus-visible {
+  background: var(--paper-deep);
+}
+
+.language-switcher__option.is-active {
   color: var(--tomato);
   font-weight: 800;
+}
+
+.language-switcher__check {
+  width: 1.2rem;
+  flex: 0 0 auto;
+  text-align: center;
 }
 
 .menu-toggle {
@@ -1250,7 +1308,7 @@ address {
   }
 
   .primary-nav a,
-  .language-switcher button {
+  .language-switcher__trigger {
     font-size: 0.82rem;
   }
 
@@ -1312,7 +1370,7 @@ address {
   }
 }
 
-@media (max-width: 62rem) {
+@media (max-width: 66rem) {
   :root {
     --page-gutter: clamp(1.5rem, 5vw, 3.5rem);
     --section-space: clamp(4.5rem, 10vw, 7rem);
@@ -1371,6 +1429,13 @@ address {
 
   .primary-nav .language-switcher {
     margin: 0 1rem 0 0;
+  }
+
+  .language-switcher__panel {
+    position: fixed;
+    top: calc(var(--header-height) - 0.15rem);
+    right: var(--page-gutter);
+    width: min(15rem, calc(100vw - (var(--page-gutter) * 2)));
   }
 
   .hero {
@@ -1567,6 +1632,11 @@ address {
 
   .site-header .language-switcher {
     font-size: 0.85rem;
+  }
+
+  .language-switcher__trigger {
+    min-width: 3.85rem;
+    gap: 0.4rem;
   }
 
   .menu-toggle {
@@ -1916,7 +1986,6 @@ address {
 
 @media (max-width: 30rem) {
   .primary-nav .language-switcher {
-    gap: 0.2rem;
     margin-right: 0.25rem;
   }
 

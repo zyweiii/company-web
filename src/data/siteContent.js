@@ -1,8 +1,17 @@
+import { idContent } from "./locales/id.js";
+import { jaContent } from "./locales/ja.js";
+import { koContent } from "./locales/ko.js";
+import { viContent } from "./locales/vi.js";
+
 export const siteContent = {
   defaultLocale: "zh-TW",
   localeOptions: [
-    { code: "zh-TW", label: "繁體中文", shortLabel: "繁中" },
-    { code: "en", label: "English", shortLabel: "EN" },
+    { code: "zh-TW", label: "繁體中文", shortLabel: "繁中", htmlLang: "zh-Hant-TW" },
+    { code: "en", label: "English", shortLabel: "EN", htmlLang: "en" },
+    { code: "ja", label: "日本語", shortLabel: "JA", htmlLang: "ja" },
+    { code: "ko", label: "한국어", shortLabel: "KO", htmlLang: "ko" },
+    { code: "vi", label: "Tiếng Việt", shortLabel: "VI", htmlLang: "vi" },
+    { code: "id", label: "Bahasa Indonesia", shortLabel: "ID", htmlLang: "id" },
   ],
   company: {
     displayName: "餐飲有限公司",
@@ -13,6 +22,10 @@ export const siteContent = {
     verificationStatus: "pending",
   },
   locales: {
+    ja: jaContent,
+    ko: koContent,
+    vi: viContent,
+    id: idContent,
     "zh-TW": {
       meta: {
         title: "餐飲有限公司｜餐飲品牌與門市資訊",

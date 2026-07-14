@@ -7,6 +7,10 @@ import { HeroSection } from "./components/HeroSection";
 import { LocationsSection } from "./components/LocationsSection";
 import { OperationsSection } from "./components/OperationsSection";
 import { PeopleUpdatesSection } from "./components/PeopleUpdatesSection";
+import { idEditorial } from "./data/locales/id";
+import { jaEditorial } from "./data/locales/ja";
+import { koEditorial } from "./data/locales/ko";
+import { viEditorial } from "./data/locales/vi";
 import { siteContent } from "./data/siteContent";
 
 const assetBase = "/assets/brand-media";
@@ -257,12 +261,34 @@ const editorialCopy = Object.freeze({
       legalNavLabel: "Website information",
     },
   },
+  ja: jaEditorial,
+  ko: koEditorial,
+  vi: viEditorial,
+  id: idEditorial,
 });
 
-function getCity(address) {
-  if (address.startsWith("新竹縣")) return "新竹縣";
-  if (address.startsWith("新竹市")) return "新竹市";
-  return "桃園市";
+const htmlLangByLocale = Object.freeze({
+  "zh-TW": "zh-Hant-TW",
+  en: "en",
+  ja: "ja",
+  ko: "ko",
+  vi: "vi",
+  id: "id",
+});
+
+const operationTitleByLocale = Object.freeze({
+  "zh-TW": "好吃不是一句口號，是每天照著做的流程。",
+  en: "Good food is a daily process, not a slogan.",
+  ja: "おいしさはスローガンではなく、毎日積み重ねるプロセスです。",
+  ko: "맛은 구호가 아니라 매일 지켜 나가는 과정입니다.",
+  vi: "Món ngon không chỉ là một khẩu hiệu, mà là quy trình được thực hiện mỗi ngày.",
+  id: "Makanan lezat bukan sekadar slogan, melainkan hasil dari proses yang dijalankan setiap hari.",
+});
+
+function getCity(address, labels) {
+  if (address.startsWith("新竹縣")) return labels.hsinchuCounty;
+  if (address.startsWith("新竹市")) return labels.hsinchuCity;
+  return labels.taoyuan;
 }
 
 export default function App() {
@@ -271,20 +297,20 @@ export default function App() {
   const copy = editorialCopy[locale];
 
   useEffect(() => {
-    document.documentElement.lang = locale === "zh-TW" ? "zh-Hant-TW" : "en";
+    document.documentElement.lang = htmlLangByLocale[locale];
     document.title = t.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.meta.description);
   }, [locale, t.meta.description, t.meta.title]);
 
   const operations = {
-    title: locale === "zh-TW" ? "好吃不是一句口號，是每天照著做的流程。" : "Good food is a daily process, not a slogan.",
+    title: operationTitleByLocale[locale],
     steps: t.operations.steps,
     note: t.operations.note,
   };
 
   const locations = t.locations.items.map((location) => ({
     ...location,
-    city: getCity(location.address),
+    city: getCity(location.address, copy.locationUi.mapLabels),
     name: `${location.brandName}｜${location.name}`,
   }));
 
@@ -319,10 +345,12 @@ export default function App() {
         companyName={siteContent.company.displayName}
         labels={{
           ...copy.labels,
+          changeLanguage: t.accessibility.changeLanguage,
           openMenu: t.accessibility.openMenu,
           closeMenu: t.accessibility.closeMenu,
         }}
         locale={locale}
+        localeOptions={siteContent.localeOptions}
         nav={t.nav}
         onLocaleChange={setLocale}
       />
