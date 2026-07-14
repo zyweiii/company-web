@@ -35,15 +35,21 @@ export const officialLinks = Object.freeze({
   youziMenu: "https://yoozipasta.com/menu",
   youziHsinchuFacebook:
     "https://www.facebook.com/p/有籽義麵-義式湯麵專賣店-61556839517593/",
+  youziJuly11Post:
+    "https://www.facebook.com/permalink.php?story_fbid=pfbid031KPAPJ2YjQJUxeARfiyF55SqpUqiZ9UHjCSa6m89DmVzMANkPSHyQCWekC5LJCpcl&id=61556839517593",
   youziWenxinFacebook: "https://www.facebook.com/profile.php?id=61569370244646",
   youziYangmeiFacebook: "https://www.facebook.com/profile.php?id=61581159484491",
   zhimayouziWebsite: "https://zhimayouzi.com/",
   zhimayouziMenu: "https://zhimayouzi.com/menu",
   zhimayouziQuestions: "https://zhimayouzi.com/questions",
   zhimayouziFacebook: "https://www.facebook.com/profile.php?id=100063979874063",
+  zhimayouziJuly11Post:
+    "https://www.facebook.com/permalink.php?story_fbid=pfbid0YXm4e8RmLW3Nt9hqmBs4qqZabsPUdE2jfiQzSRQLGvrmahvfL2ZV2kycPpR19desl&id=100063979874063",
   zhimayouziInstagram: "https://www.instagram.com/zhima_youzi/",
   zhimayouziLine: "https://lin.ee/kAzhhv1",
   youhaoduozhiFacebook: "https://www.facebook.com/profile.php?id=61589190224345",
+  youhaoduozhiJuly11Post:
+    "https://www.facebook.com/permalink.php?story_fbid=pfbid02Ce4fDvWScGVLWkFFvVVXsqTXjiNcox9PkxjT9WGTXZVtym6Xn89786SEcxaYPQjMl&id=61589190224345",
   youhaoduozhiRecruitmentFullTime: "https://www.1111.com.tw/job/132508743/",
   youhaoduozhiRecruitmentPartTime: "https://www.1111.com.tw/job/132508745/",
 });
@@ -252,13 +258,33 @@ export const locations = Object.freeze([
 
 export const updates = Object.freeze([
   {
+    id: "youzi-opening",
+    brandId: "youzi-pasta",
+    locationId: null,
+    type: "notice",
+    date: "2026-07-11",
+    verified: true,
+    source: { kind: "official-facebook", url: officialLinks.youziJuly11Post },
+    media: "/assets/brand-media/youzi-hero-crop.jpg",
+  },
+  {
+    id: "zhimayouzi-weather",
+    brandId: "zhimayouzi",
+    locationId: null,
+    type: "notice",
+    date: "2026-07-11",
+    verified: true,
+    source: { kind: "official-facebook", url: officialLinks.zhimayouziJuly11Post },
+    media: "/assets/brand-media/zhi-tonkatsu-cheese.webp",
+  },
+  {
     id: "normal-opening",
     brandId: "youhaoduozhi",
     locationId: "youhaoduozhi-xinfeng",
     type: "notice",
     date: "2026-07-11",
     verified: true,
-    source: { kind: "official-facebook", url: officialLinks.youhaoduozhiFacebook },
+    source: { kind: "official-facebook", url: officialLinks.youhaoduozhiJuly11Post },
     media: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
   },
   {
@@ -271,16 +297,6 @@ export const updates = Object.freeze([
     source: { kind: "public-recruitment", url: officialLinks.youhaoduozhiRecruitmentFullTime },
     secondarySourceUrl: officialLinks.youhaoduozhiRecruitmentPartTime,
     media: "/assets/brand-media/youhaoduozhi-logo.jpg",
-  },
-  {
-    id: "menu-guide",
-    brandId: "zhimayouzi",
-    locationId: null,
-    type: "evergreen",
-    date: null,
-    verified: true,
-    source: { kind: "official-website", url: officialLinks.zhimayouziMenu },
-    media: "/assets/brand-media/zhi-tonkatsu-cheese.webp",
   },
 ]);
 
@@ -459,12 +475,26 @@ const rawCopyByLocale = {
       "youhaoduozhi-xinfeng": { displayName: "有好多籽｜新豐店" },
     },
     updates: {
+      "youzi-opening": {
+        category: "營業公告",
+        title: "有籽義麵三間門市 7 月 11 日正常營業",
+        summary:
+          "有籽義麵公告竹北文信、新竹長春與楊梅三間門市於 7 月 11 日正常營業；後續如有臨時異動，請以各店最新公告為準。",
+        linkLabel: "查看有籽義麵原始貼文",
+      },
+      "zhimayouzi-weather": {
+        category: "營業公告",
+        title: "芝麻柚子 7 月 11 日颱風營業調整",
+        summary:
+          "因應颱風，竹北店於 7 月 11 日暫停營業一天，桃園店正常營業。此為當日公告；目前營業資訊請以品牌最新貼文為準。",
+        linkLabel: "查看芝麻柚子原始貼文",
+      },
       "normal-opening": {
         category: "營業公告",
-        title: "有好多籽新豐店正常營業公告",
+        title: "有好多籽新豐店 7 月 11 日正常營業",
         summary:
-          "有好多籽官方 Facebook 於 2026 年 7 月 11 日發布新豐店正常營業資訊；後續如有臨時調整，請查看粉絲專頁最新貼文。",
-        linkLabel: "前往有好多籽 Facebook",
+          "有好多籽新豐店公告 7 月 11 日正常營業並接受提前預約；後續如有臨時異動，請以官方 Facebook 最新貼文為準。",
+        linkLabel: "查看有好多籽原始貼文",
       },
       recruitment: {
         category: "人才招募",
@@ -472,13 +502,6 @@ const rawCopyByLocale = {
         summary:
           "公開徵才頁面列有內外場正職與長期兼職；職缺內容與招募狀態可能異動，應徵前請再次查看來源頁面。",
         linkLabel: "查看正職職缺",
-      },
-      "menu-guide": {
-        category: "菜單推薦",
-        title: "從芝麻官網查看最新菜單",
-        summary:
-          "季節限定、精選套餐、基本套餐、單品與外帶便當都可先在官網查看；餐點現點現做，請預留等候時間。",
-        linkLabel: "查看芝麻官方菜單",
       },
     },
   },
@@ -641,12 +664,26 @@ const rawCopyByLocale = {
       "youhaoduozhi-xinfeng": { displayName: "有好多籽 — Xinfeng" },
     },
     updates: {
+      "youzi-opening": {
+        category: "Opening notice",
+        title: "Three Yoozi Pasta restaurants opened as usual on 11 July",
+        summary:
+          "Yoozi Pasta announced regular opening at Zhubei Wenxin, Hsinchu Changchun and Yangmei on 11 July. Check each restaurant’s latest notice for later temporary changes.",
+        linkLabel: "View the original Yoozi Pasta post",
+      },
+      "zhimayouzi-weather": {
+        category: "Opening notice",
+        title: "Zhimayouzi adjusted opening on 11 July due to the typhoon",
+        summary:
+          "The Zhubei restaurant closed for the day while Taoyuan opened as usual. This records the 11 July notice; check the latest brand post for current opening information.",
+        linkLabel: "View the original Zhimayouzi post",
+      },
       "normal-opening": {
         category: "Opening notice",
-        title: "有好多籽 Xinfeng opening as usual",
+        title: "有好多籽 Xinfeng opened as usual on 11 July",
         summary:
-          "The 有好多籽 Facebook page posted regular-opening information for Xinfeng on 11 July 2026. Check its latest posts for later temporary changes.",
-        linkLabel: "Visit 有好多籽 on Facebook",
+          "有好多籽 Xinfeng announced regular opening and accepted advance reservations on 11 July. Check its latest Facebook post for later temporary changes.",
+        linkLabel: "View the original 有好多籽 post",
       },
       recruitment: {
         category: "Recruitment",
@@ -654,13 +691,6 @@ const rawCopyByLocale = {
         summary:
           "Public recruitment pages list full-time and long-term part-time restaurant roles. Details and recruitment status may change, so review the source page before applying.",
         linkLabel: "View full-time opening",
-      },
-      "menu-guide": {
-        category: "Menu guide",
-        title: "Browse the latest Zhimayouzi menu",
-        summary:
-          "See seasonal dishes, selected and classic set meals, à la carte dishes and takeaway bentos on the official site. Food is made to order, so allow time for preparation.",
-        linkLabel: "View the official Zhimayouzi menu",
       },
     },
   },
@@ -823,12 +853,26 @@ const rawCopyByLocale = {
       "youhaoduozhi-xinfeng": { displayName: "有好多籽｜新豐店" },
     },
     updates: {
+      "youzi-opening": {
+        category: "営業案内",
+        title: "有籽義麵の3店舗は7月11日に通常営業",
+        summary:
+          "竹北文信店、新竹長春店、楊梅店は7月11日に通常営業と案内されました。その後の臨時変更は各店舗の最新情報をご確認ください。",
+        linkLabel: "有籽義麵の元投稿を見る",
+      },
+      "zhimayouzi-weather": {
+        category: "営業案内",
+        title: "芝麻柚子 7月11日の台風による営業変更",
+        summary:
+          "竹北店は臨時休業、桃園店は通常営業となりました。これは7月11日の案内です。現在の営業情報は最新投稿をご確認ください。",
+        linkLabel: "芝麻柚子の元投稿を見る",
+      },
       "normal-opening": {
         category: "営業案内",
-        title: "有好多籽新豐店 通常営業のお知らせ",
+        title: "有好多籽新豐店は7月11日に通常営業",
         summary:
-          "公式Facebookで、公開日は通常営業と案内されました。その後の臨時変更は最新のFacebook投稿をご確認ください。",
-        linkLabel: "公式のお知らせを見る",
+          "7月11日は通常営業し、事前予約も受け付けると案内されました。その後の臨時変更は最新のFacebook投稿をご確認ください。",
+        linkLabel: "有好多籽の元投稿を見る",
       },
       recruitment: {
         category: "採用情報",
@@ -836,13 +880,6 @@ const rawCopyByLocale = {
         summary:
           "公開求人ページに正社員と長期アルバイトの募集が掲載されています。内容や受付状況は変わる場合があるため、応募前に掲載元をご確認ください。",
         linkLabel: "正社員求人を見る",
-      },
-      "menu-guide": {
-        category: "メニュー案内",
-        title: "芝麻の公式サイトでメニューを見る",
-        summary:
-          "季節限定、厳選、定番のセット、単品、テイクアウト弁当を公式サイトで確認できます。注文後に調理するため、時間に余裕を持ってご利用ください。",
-        linkLabel: "芝麻の公式メニューを見る",
       },
     },
   },
@@ -1005,12 +1042,26 @@ const rawCopyByLocale = {
       "youhaoduozhi-xinfeng": { displayName: "有好多籽｜신펑점" },
     },
     updates: {
+      "youzi-opening": {
+        category: "영업 안내",
+        title: "有籽義麵 3개 매장 7월 11일 정상 영업",
+        summary:
+          "주베이 원신점, 신주 창춘점, 양메이점은 7월 11일 정상 영업한다고 안내했습니다. 이후 임시 변경은 각 매장의 최신 공지를 확인해 주세요.",
+        linkLabel: "有籽義麵 원문 보기",
+      },
+      "zhimayouzi-weather": {
+        category: "영업 안내",
+        title: "芝麻柚子 7월 11일 태풍으로 인한 영업 조정",
+        summary:
+          "주베이점은 하루 휴업하고 타오위안점은 정상 영업했습니다. 7월 11일 당시 공지이며 현재 영업 정보는 최신 게시물을 확인해 주세요.",
+        linkLabel: "芝麻柚子 원문 보기",
+      },
       "normal-opening": {
         category: "영업 안내",
-        title: "有好多籽 신펑점 정상 영업 안내",
+        title: "有好多籽 신펑점 7월 11일 정상 영업",
         summary:
-          "공식 Facebook은 게시일에 신펑점이 정상 영업한다고 안내했습니다. 이후 임시 변경은 최신 Facebook 게시물을 확인해 주세요.",
-        linkLabel: "공식 안내 보기",
+          "신펑점은 7월 11일 정상 영업하고 사전 예약도 받는다고 안내했습니다. 이후 임시 변경은 최신 Facebook 게시물을 확인해 주세요.",
+        linkLabel: "有好多籽 원문 보기",
       },
       recruitment: {
         category: "채용 정보",
@@ -1018,13 +1069,6 @@ const rawCopyByLocale = {
         summary:
           "공개 채용 페이지에 정규직과 장기 아르바이트가 안내되어 있습니다. 내용과 모집 상태는 바뀔 수 있으므로 지원 전 출처 페이지를 확인해 주세요.",
         linkLabel: "정규직 채용 보기",
-      },
-      "menu-guide": {
-        category: "메뉴 안내",
-        title: "芝麻 공식 웹사이트에서 메뉴 보기",
-        summary:
-          "계절 한정, 엄선, 기본 정식과 단품 메뉴, 포장 도시락을 공식 사이트에서 확인할 수 있습니다. 주문 후 조리하므로 준비 시간을 고려해 주세요.",
-        linkLabel: "芝麻 공식 메뉴 보기",
       },
     },
   },
@@ -1187,12 +1231,26 @@ const rawCopyByLocale = {
       "youhaoduozhi-xinfeng": { displayName: "有好多籽｜Cửa hàng Xinfeng" },
     },
     updates: {
+      "youzi-opening": {
+        category: "Thông báo hoạt động",
+        title: "Ba cửa hàng 有籽義麵 hoạt động bình thường ngày 11 tháng 7",
+        summary:
+          "Các cửa hàng Zhubei Wenxin, Hsinchu Changchun và Yangmei thông báo hoạt động bình thường ngày 11 tháng 7. Hãy xem thông báo mới nhất nếu có thay đổi tạm thời sau đó.",
+        linkLabel: "Xem bài đăng gốc của 有籽義麵",
+      },
+      "zhimayouzi-weather": {
+        category: "Thông báo hoạt động",
+        title: "芝麻柚子 điều chỉnh hoạt động ngày 11 tháng 7 do bão",
+        summary:
+          "Cửa hàng Zhubei nghỉ một ngày, còn cửa hàng Taoyuan hoạt động bình thường. Đây là thông báo ngày 11 tháng 7; hãy xem bài mới nhất để biết thông tin hiện tại.",
+        linkLabel: "Xem bài đăng gốc của 芝麻柚子",
+      },
       "normal-opening": {
         category: "Thông báo hoạt động",
-        title: "有好多籽 Xinfeng thông báo hoạt động bình thường",
+        title: "有好多籽 Xinfeng hoạt động bình thường ngày 11 tháng 7",
         summary:
-          "Facebook chính thức xác nhận cửa hàng Xinfeng hoạt động bình thường vào ngày đăng. Vui lòng xem bài mới nhất nếu có thay đổi tạm thời sau đó.",
-        linkLabel: "Xem thông báo chính thức",
+          "Cửa hàng Xinfeng thông báo hoạt động bình thường và nhận đặt chỗ trước ngày 11 tháng 7. Hãy xem Facebook mới nhất nếu có thay đổi tạm thời sau đó.",
+        linkLabel: "Xem bài đăng gốc của 有好多籽",
       },
       recruitment: {
         category: "Tuyển dụng",
@@ -1200,13 +1258,6 @@ const rawCopyByLocale = {
         summary:
           "Trang tuyển dụng công khai liệt kê vị trí toàn thời gian và bán thời gian dài hạn. Nội dung và trạng thái tuyển dụng có thể thay đổi; vui lòng xem trang nguồn trước khi ứng tuyển.",
         linkLabel: "Xem vị trí toàn thời gian",
-      },
-      "menu-guide": {
-        category: "Gợi ý thực đơn",
-        title: "Xem thực đơn 芝麻 trên website chính thức",
-        summary:
-          "Website có món theo mùa, suất tuyển chọn và cơ bản, món gọi lẻ cùng cơm hộp mang đi. Món ăn được chế biến sau khi gọi, vì vậy hãy dành thời gian chờ.",
-        linkLabel: "Xem thực đơn 芝麻 chính thức",
       },
     },
   },
@@ -1369,12 +1420,26 @@ const rawCopyByLocale = {
       "youhaoduozhi-xinfeng": { displayName: "有好多籽｜Gerai Xinfeng" },
     },
     updates: {
+      "youzi-opening": {
+        category: "Pengumuman operasional",
+        title: "Tiga gerai 有籽義麵 beroperasi normal pada 11 Juli",
+        summary:
+          "Gerai Zhubei Wenxin, Hsinchu Changchun, dan Yangmei mengumumkan operasional normal pada 11 Juli. Periksa pengumuman terbaru untuk perubahan sementara setelahnya.",
+        linkLabel: "Lihat unggahan asli 有籽義麵",
+      },
+      "zhimayouzi-weather": {
+        category: "Pengumuman operasional",
+        title: "芝麻柚子 menyesuaikan operasional 11 Juli karena topan",
+        summary:
+          "Gerai Zhubei tutup satu hari, sedangkan gerai Taoyuan beroperasi normal. Ini adalah pengumuman 11 Juli; periksa unggahan terbaru untuk informasi saat ini.",
+        linkLabel: "Lihat unggahan asli 芝麻柚子",
+      },
       "normal-opening": {
         category: "Pengumuman operasional",
-        title: "有好多籽 Xinfeng beroperasi seperti biasa",
+        title: "有好多籽 Xinfeng beroperasi normal pada 11 Juli",
         summary:
-          "Facebook resmi mengonfirmasi bahwa gerai Xinfeng beroperasi seperti biasa pada tanggal pengumuman. Periksa unggahan terbaru untuk perubahan sementara setelahnya.",
-        linkLabel: "Lihat pengumuman resmi",
+          "Gerai Xinfeng mengumumkan operasional normal dan menerima reservasi awal pada 11 Juli. Periksa Facebook terbaru untuk perubahan sementara setelahnya.",
+        linkLabel: "Lihat unggahan asli 有好多籽",
       },
       recruitment: {
         category: "Rekrutmen",
@@ -1382,13 +1447,6 @@ const rawCopyByLocale = {
         summary:
           "Halaman rekrutmen publik memuat posisi penuh waktu dan paruh waktu jangka panjang. Isi dan status lowongan dapat berubah; periksa halaman sumber sebelum melamar.",
         linkLabel: "Lihat lowongan penuh waktu",
-      },
-      "menu-guide": {
-        category: "Panduan menu",
-        title: "Lihat menu 芝麻 di situs resmi",
-        summary:
-          "Situs resmi memuat menu musiman, paket pilihan dan klasik, menu satuan, serta bento bawa pulang. Hidangan dimasak setelah dipesan, jadi sediakan waktu untuk persiapan.",
-        linkLabel: "Lihat menu resmi 芝麻",
       },
     },
   },

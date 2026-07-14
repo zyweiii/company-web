@@ -9,8 +9,6 @@ const experienceText = Object.freeze({
     heroTitleLines: ["把一碗熱湯、", "一份酥脆，做成", "值得再回味的一餐。"],
     heroBody: "旗下有籽義麵、芝麻有籽與有好多籽，從新竹到桃園，提供義式湯麵、日式豬排與多樣家庭料理。",
     heroLink: "認識旗下品牌",
-    pauseSlideshow: "暫停照片輪播",
-    playSlideshow: "繼續照片輪播",
     showSlide: "切換至照片",
     brandHeading: "今天想吃什麼？",
     brandIntro: "不同的料理、不同的用餐時刻，從三個品牌裡找到今天剛好的選擇。",
@@ -37,8 +35,6 @@ const experienceText = Object.freeze({
     heroTitle: "From a warm bowl and a crisp cutlet to a meal worth returning to.",
     heroBody: "Our brands bring together soup pasta, Japanese tonkatsu and family-friendly dishes for different dining moments.",
     heroLink: "Explore our brands",
-    pauseSlideshow: "Pause slideshow",
-    playSlideshow: "Play slideshow",
     showSlide: "Show slide",
     brandHeading: "What would you like today?",
     brandIntro: "Three distinct menus for different appetites and dining moments.",
@@ -65,8 +61,6 @@ const experienceText = Object.freeze({
     heroTitle: "温かな一杯と揚げたての食感を、また来たくなる一食へ。",
     heroBody: "スープパスタ、とんかつ、家族で楽しめる料理を通して、一回一回の食事を丁寧につくります。",
     heroLink: "ブランドを見る",
-    pauseSlideshow: "スライドショーを一時停止",
-    playSlideshow: "スライドショーを再生",
     showSlide: "スライドを表示",
     brandHeading: "今日は何を食べますか？",
     brandIntro: "料理も過ごし方も異なる3つのブランドから、今日に合う一軒を。",
@@ -93,8 +87,6 @@ const experienceText = Object.freeze({
     heroTitle: "따뜻한 한 그릇과 바삭한 한입을, 다시 찾고 싶은 한 끼로 만듭니다.",
     heroBody: "수프 파스타와 일본식 돈가스, 가족 친화 메뉴까지 매 순간의 식사를 정성껏 준비합니다.",
     heroLink: "브랜드 보기",
-    pauseSlideshow: "슬라이드쇼 일시 정지",
-    playSlideshow: "슬라이드쇼 재생",
     showSlide: "슬라이드 보기",
     brandHeading: "오늘은 무엇을 드시겠어요?",
     brandIntro: "서로 다른 메뉴와 식사 순간에 맞춘 세 브랜드를 만나보세요.",
@@ -121,8 +113,6 @@ const experienceText = Object.freeze({
     heroTitle: "Từ tô súp ấm và miếng thịt giòn đến bữa ăn khiến mọi người muốn quay lại.",
     heroBody: "Chúng tôi chăm chút từng bữa ăn, từ mì Ý trong nước dùng, tonkatsu Nhật đến món ăn thân thiện với gia đình.",
     heroLink: "Khám phá thương hiệu",
-    pauseSlideshow: "Tạm dừng trình chiếu",
-    playSlideshow: "Tiếp tục trình chiếu",
     showSlide: "Hiển thị ảnh",
     brandHeading: "Hôm nay bạn muốn ăn gì?",
     brandIntro: "Ba thương hiệu với thực đơn và khoảnh khắc dùng bữa riêng.",
@@ -149,8 +139,6 @@ const experienceText = Object.freeze({
     heroTitle: "Dari semangkuk hangat dan gigitan renyah menjadi santapan yang ingin dinikmati kembali.",
     heroBody: "Kami menyiapkan setiap santapan dengan cermat, dari pasta berkuah dan tonkatsu hingga menu ramah keluarga.",
     heroLink: "Kenali merek kami",
-    pauseSlideshow: "Jeda tayangan",
-    playSlideshow: "Putar tayangan",
     showSlide: "Tampilkan foto",
     brandHeading: "Mau makan apa hari ini?",
     brandIntro: "Tiga merek dengan menu dan suasana bersantap yang berbeda.",
@@ -284,8 +272,13 @@ function UpdateMeta({ update }) {
   );
 }
 
-function HomeUpdates({ text, updates }) {
-  const [featured, ...rest] = updates;
+function HomeUpdates({ brands, text, updates }) {
+  const balancedUpdates = brands
+    .map((brand) => updates.find((update) => update.brandId === brand.id))
+    .filter(Boolean);
+  const [featured, ...rest] = balancedUpdates.length === brands.length
+    ? balancedUpdates
+    : updates.slice(0, brands.length);
   return (
     <section className="rd-home-updates rd-section">
       <div className="rd-shell">
@@ -339,20 +332,17 @@ function LocationPreview({ brands, locations, text }) {
 
 function GroupHero({ brands, companyName, text }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [manualPaused, setManualPaused] = useState(false);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (manualPaused || reduceMotion) return undefined;
+    if (reduceMotion) return undefined;
 
     const timer = window.setTimeout(() => {
       setActiveIndex((index) => (index + 1) % brands.length);
     }, 5500);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, brands.length, manualPaused]);
-
-  const activeBrand = brands[activeIndex];
+  }, [activeIndex, brands.length]);
 
   return (
     <section className="rd-hero">
@@ -366,10 +356,6 @@ function GroupHero({ brands, companyName, text }) {
             <img alt={index === activeIndex ? brand.mediaAlt : ""} fetchPriority={index === 0 ? "high" : "auto"} src={brand.media.hero} />
           </figure>
         ))}
-        <p className="rd-hero__caption" aria-live={manualPaused ? "polite" : "off"}>
-          <span>{String(activeIndex + 1).padStart(2, "0")}</span>
-          <span>{activeBrand.name}</span>
-        </p>
       </Reveal>
       <Reveal className="rd-hero__copy" delay={140} variant="fade">
         <p className="rd-eyebrow">{companyName}</p>
@@ -381,8 +367,7 @@ function GroupHero({ brands, companyName, text }) {
         <p>{text.heroBody}</p>
         <TextLink to="/brands">{text.heroLink}</TextLink>
         <div className="rd-hero__status">
-          <span aria-hidden="true" className="rd-hero__count">{String(activeIndex + 1).padStart(2, "0")} / {String(brands.length).padStart(2, "0")}</span>
-          <div className="rd-hero__dots">
+          <div aria-label={text.showSlide} className="rd-hero__dots" role="group">
             {brands.map((brand, index) => (
               <button
                 aria-label={`${text.showSlide} ${index + 1}：${brand.name}`}
@@ -396,14 +381,6 @@ function GroupHero({ brands, companyName, text }) {
               </button>
             ))}
           </div>
-          <button
-            aria-label={manualPaused ? text.playSlideshow : text.pauseSlideshow}
-            className={`rd-hero__toggle${manualPaused ? " is-paused" : ""}`}
-            onClick={() => setManualPaused((value) => !value)}
-            type="button"
-          >
-            <span aria-hidden="true" />
-          </button>
         </div>
       </Reveal>
     </section>
@@ -431,7 +408,7 @@ export function HomePage({ content }) {
         </div>
       </section>
 
-      <HomeUpdates text={text} updates={updates} />
+      <HomeUpdates brands={brands} text={text} updates={updates} />
       <LocationPreview brands={brands} locations={locations} text={text} />
     </main>
   );
