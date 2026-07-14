@@ -12,8 +12,8 @@
   --ink-muted: #5f625d;
   --line: rgba(23, 27, 24, 0.52);
   --line-soft: rgba(23, 27, 24, 0.22);
-  --font-serif: "Noto Serif TC", "Noto Serif JP", "Noto Serif KR", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
-  --font-sans: "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Source Han Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-sans: "Noto Sans TC Variable", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-serif: var(--font-sans);
   --page-gutter: clamp(1.5rem, 4vw, 5rem);
   --section-space: clamp(5rem, 9vw, 9rem);
   --content-max: 100rem;
