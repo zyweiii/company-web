@@ -63,7 +63,7 @@ export const idEditorial = {
         name: "有好多籽",
         status: "Beroperasi · informasi menyusul",
         description:
-          "Merek ini telah beroperasi. Situs resmi, gambar merek, dan profil lengkap akan ditambahkan setelah materi terkonfirmasi tersedia.",
+          "Merek ini telah beroperasi dan publikasi terbarunya dapat dilihat di Facebook resmi. Situs, gambar merek, dan profil lengkap akan ditambahkan setelah materi terkonfirmasi tersedia.",
         url: null,
         linkLabel: "Informasi merek menyusul",
       },

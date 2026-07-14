@@ -9,6 +9,8 @@ const externalUrls = {
     "https://www.facebook.com/profile.php?id=61581159484491",
   zhimayouziFacebook:
     "https://www.facebook.com/profile.php?id=100063979874063",
+  youhaoduozhiFacebook:
+    "https://www.facebook.com/profile.php?id=61589190224345",
 };
 
 export const routeContent = {
@@ -32,7 +34,7 @@ export const routeContent = {
       ticker: ["三個品牌皆已營運", "五個已整理據點", "兩個品牌官網"],
       brandsTitle: "三個品牌，各自把一件事做好。",
       brandsBody:
-        "有籽義麵與芝麻有籽已有獨立官網；有好多籽已開始營運，品牌影像與完整資料將在取得後補上。",
+        "有籽義麵與芝麻有籽已有獨立官網；有好多籽已開始營運並提供官方 Facebook，品牌影像與完整資料將在取得後補上。",
       facts: [
         { value: 3, label: "營運品牌" },
         { value: 5, label: "已整理據點" },
@@ -116,11 +118,13 @@ export const routeContent = {
       {
         id: "youhaoduozhi-status",
         brand: "有好多籽",
-        status: "營運中・資料待補",
-        title: "品牌已營運，官方網站與影像資料尚待補齊",
+        status: "官方 Facebook 已提供",
+        title: "官方 Facebook 已上線，網站與影像資料持續補齊",
         summary:
-          "目前沒有可公開的品牌官網與影像素材；取得確認資料後，將補上品牌介紹、據點與官方聯絡入口。",
-        links: [],
+          "品牌已開始營運，可先由官方 Facebook 查看品牌發布內容；獨立官網、品牌影像與完整介紹仍待確認資料後補上。",
+        links: [
+          { label: "有好多籽 Facebook", href: externalUrls.youhaoduozhiFacebook },
+        ],
       },
     ],
     contact: {
@@ -142,10 +146,11 @@ export const routeContent = {
         { label: "芝麻有籽官網", href: externalUrls.zhimayouziWebsite },
       ],
       socials: [
-        { label: "有籽義麵・新竹 Facebook", href: externalUrls.youziHsinchuFacebook },
-        { label: "有籽義麵・竹北文信 Facebook", href: externalUrls.youziWenxinFacebook },
-        { label: "有籽義麵・楊梅 Facebook", href: externalUrls.youziYangmeiFacebook },
-        { label: "芝麻有籽 Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵・新竹 Facebook", href: externalUrls.youziHsinchuFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵・竹北文信 Facebook", href: externalUrls.youziWenxinFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵・楊梅 Facebook", href: externalUrls.youziYangmeiFacebook },
+        { brandId: "zhimayouzi", label: "芝麻有籽 Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youhaoduozhi", label: "有好多籽 Facebook", href: externalUrls.youhaoduozhiFacebook },
       ],
     },
     privacy: {
@@ -204,7 +209,7 @@ export const routeContent = {
       ticker: ["3 operating brands", "5 listed locations", "2 brand websites"],
       brandsTitle: "Three brands, each focused on doing one thing well.",
       brandsBody:
-        "Yoozi Pasta and Zhimayouzi have dedicated websites. Youhaoduozhi is operating, while its official images and full profile are still being prepared for publication.",
+        "Yoozi Pasta and Zhimayouzi have dedicated websites. Youhaoduozhi is operating and now has an official Facebook page; its official images and full profile are still being prepared.",
       facts: [
         { value: 3, label: "Operating brands" },
         { value: 5, label: "Listed locations" },
@@ -288,11 +293,13 @@ export const routeContent = {
       {
         id: "youhaoduozhi-status",
         brand: "Youhaoduozhi (有好多籽)",
-        status: "Operating · information pending",
-        title: "The brand is operating; official web and image material is still pending",
+        status: "Official Facebook available",
+        title: "Official Facebook is available; website and imagery are still pending",
         summary:
-          "There is currently no official website or publishable image library. Its profile, locations, and official contact route will be added after confirmation.",
-        links: [],
+          "The brand is operating, and its official Facebook page is now available for published updates. A dedicated website, official imagery, and a full profile will be added after confirmation.",
+        links: [
+          { label: "Youhaoduozhi Facebook", href: externalUrls.youhaoduozhiFacebook },
+        ],
       },
     ],
     contact: {
@@ -313,10 +320,11 @@ export const routeContent = {
         { label: "Zhimayouzi website", href: externalUrls.zhimayouziWebsite },
       ],
       socials: [
-        { label: "Yoozi Pasta · Hsinchu Facebook", href: externalUrls.youziHsinchuFacebook },
-        { label: "Yoozi Pasta · Zhubei Wenxin Facebook", href: externalUrls.youziWenxinFacebook },
-        { label: "Yoozi Pasta · Yangmei Facebook", href: externalUrls.youziYangmeiFacebook },
-        { label: "Zhimayouzi Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youzi-pasta", label: "Yoozi Pasta · Hsinchu Facebook", href: externalUrls.youziHsinchuFacebook },
+        { brandId: "youzi-pasta", label: "Yoozi Pasta · Zhubei Wenxin Facebook", href: externalUrls.youziWenxinFacebook },
+        { brandId: "youzi-pasta", label: "Yoozi Pasta · Yangmei Facebook", href: externalUrls.youziYangmeiFacebook },
+        { brandId: "zhimayouzi", label: "Zhimayouzi Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youhaoduozhi", label: "Youhaoduozhi Facebook", href: externalUrls.youhaoduozhiFacebook },
       ],
     },
     privacy: {
@@ -375,7 +383,7 @@ export const routeContent = {
       ticker: ["運営中の3ブランド", "掲載中の5店舗", "2つのブランドサイト"],
       brandsTitle: "3つのブランド、それぞれが一つのことを丁寧に。",
       brandsBody:
-        "有籽義麵と芝麻有籽には公式サイトがあります。有好多籽も営業中で、公式写真と詳しいブランド情報は確認後に追加します。",
+        "有籽義麵と芝麻有籽には公式サイトがあります。有好多籽も営業中で、公式Facebookを公開しています。公式写真と詳しいブランド情報は確認後に追加します。",
       facts: [
         { value: 3, label: "運営ブランド" },
         { value: 5, label: "掲載店舗" },
@@ -459,11 +467,13 @@ export const routeContent = {
       {
         id: "youhaoduozhi-status",
         brand: "有好多籽",
-        status: "営業中・情報準備中",
-        title: "ブランドは営業中、公式サイトと写真資料は準備中です",
+        status: "公式Facebook公開中",
+        title: "公式Facebookを公開、公式サイトと写真資料は準備中",
         summary:
-          "現在、公開できる公式サイトとブランド写真はありません。確認後、ブランド紹介、店舗、公式連絡先を追加します。",
-        links: [],
+          "ブランドは営業中です。最新の発信は公式Facebookでご確認いただけます。公式サイト、ブランド写真、詳しい紹介は確認後に追加します。",
+        links: [
+          { label: "有好多籽 Facebook", href: externalUrls.youhaoduozhiFacebook },
+        ],
       },
     ],
     contact: {
@@ -484,10 +494,11 @@ export const routeContent = {
         { label: "芝麻有籽 公式サイト", href: externalUrls.zhimayouziWebsite },
       ],
       socials: [
-        { label: "有籽義麵・新竹 Facebook", href: externalUrls.youziHsinchuFacebook },
-        { label: "有籽義麵・竹北文信 Facebook", href: externalUrls.youziWenxinFacebook },
-        { label: "有籽義麵・楊梅 Facebook", href: externalUrls.youziYangmeiFacebook },
-        { label: "芝麻有籽 Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵・新竹 Facebook", href: externalUrls.youziHsinchuFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵・竹北文信 Facebook", href: externalUrls.youziWenxinFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵・楊梅 Facebook", href: externalUrls.youziYangmeiFacebook },
+        { brandId: "zhimayouzi", label: "芝麻有籽 Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youhaoduozhi", label: "有好多籽 Facebook", href: externalUrls.youhaoduozhiFacebook },
       ],
     },
     privacy: {
@@ -546,7 +557,7 @@ export const routeContent = {
       ticker: ["운영 중인 브랜드 3개", "안내 중인 매장 5곳", "브랜드 웹사이트 2개"],
       brandsTitle: "세 개의 브랜드, 저마다 한 가지를 제대로.",
       brandsBody:
-        "有籽義麵와 芝麻有籽는 별도 웹사이트를 운영합니다. 有好多籽도 영업 중이며, 공식 이미지와 상세 정보는 확인 후 추가합니다.",
+        "有籽義麵와 芝麻有籽는 별도 웹사이트를 운영합니다. 有好多籽도 영업 중이며 공식 Facebook을 운영합니다. 공식 이미지와 상세 정보는 확인 후 추가합니다.",
       facts: [
         { value: 3, label: "운영 브랜드" },
         { value: 5, label: "안내 중인 매장" },
@@ -630,11 +641,13 @@ export const routeContent = {
       {
         id: "youhaoduozhi-status",
         brand: "有好多籽",
-        status: "영업 중 · 정보 준비 중",
-        title: "브랜드는 영업 중이며 공식 웹사이트와 이미지 자료는 준비 중입니다",
+        status: "공식 Facebook 운영 중",
+        title: "공식 Facebook 공개, 웹사이트와 이미지 자료는 보완 예정",
         summary:
-          "현재 공개 가능한 공식 웹사이트와 브랜드 이미지가 없습니다. 확인 후 브랜드 소개, 매장, 공식 연락 채널을 추가합니다.",
-        links: [],
+          "브랜드는 현재 영업 중이며 공식 Facebook에서 게시물을 확인할 수 있습니다. 공식 웹사이트, 브랜드 이미지, 상세 소개는 확인 후 추가합니다.",
+        links: [
+          { label: "有好多籽 Facebook", href: externalUrls.youhaoduozhiFacebook },
+        ],
       },
     ],
     contact: {
@@ -655,10 +668,11 @@ export const routeContent = {
         { label: "芝麻有籽 웹사이트", href: externalUrls.zhimayouziWebsite },
       ],
       socials: [
-        { label: "有籽義麵 · 신주 Facebook", href: externalUrls.youziHsinchuFacebook },
-        { label: "有籽義麵 · 주베이 원신 Facebook", href: externalUrls.youziWenxinFacebook },
-        { label: "有籽義麵 · 양메이 Facebook", href: externalUrls.youziYangmeiFacebook },
-        { label: "芝麻有籽 Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · 신주 Facebook", href: externalUrls.youziHsinchuFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · 주베이 원신 Facebook", href: externalUrls.youziWenxinFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · 양메이 Facebook", href: externalUrls.youziYangmeiFacebook },
+        { brandId: "zhimayouzi", label: "芝麻有籽 Facebook", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youhaoduozhi", label: "有好多籽 Facebook", href: externalUrls.youhaoduozhiFacebook },
       ],
     },
     privacy: {
@@ -717,7 +731,7 @@ export const routeContent = {
       ticker: ["3 thương hiệu đang hoạt động", "5 địa điểm đã cập nhật", "2 website thương hiệu"],
       brandsTitle: "Ba thương hiệu, mỗi thương hiệu làm tốt một điều riêng.",
       brandsBody:
-        "有籽義麵 và 芝麻有籽 có website riêng. 有好多籽 cũng đang hoạt động; hình ảnh chính thức và hồ sơ đầy đủ sẽ được bổ sung sau khi xác nhận.",
+        "有籽義麵 và 芝麻有籽 có website riêng. 有好多籽 cũng đang hoạt động và đã có Facebook chính thức; hình ảnh cùng hồ sơ đầy đủ sẽ được bổ sung sau khi xác nhận.",
       facts: [
         { value: 3, label: "Thương hiệu hoạt động" },
         { value: 5, label: "Địa điểm đã cập nhật" },
@@ -801,11 +815,13 @@ export const routeContent = {
       {
         id: "youhaoduozhi-status",
         brand: "有好多籽",
-        status: "Đang hoạt động · chờ bổ sung thông tin",
-        title: "Thương hiệu đang hoạt động; website và hình ảnh chính thức chưa được bổ sung",
+        status: "Đã có Facebook chính thức",
+        title: "Facebook chính thức đã hoạt động; website và hình ảnh đang được bổ sung",
         summary:
-          "Hiện chưa có website chính thức hoặc bộ hình ảnh có thể công bố. Hồ sơ thương hiệu, địa điểm và kênh liên hệ sẽ được thêm sau khi xác nhận.",
-        links: [],
+          "Thương hiệu đang hoạt động và có thể theo dõi nội dung trên Facebook chính thức. Website riêng, hình ảnh thương hiệu và hồ sơ đầy đủ sẽ được bổ sung sau khi xác nhận.",
+        links: [
+          { label: "Facebook 有好多籽", href: externalUrls.youhaoduozhiFacebook },
+        ],
       },
     ],
     contact: {
@@ -826,10 +842,11 @@ export const routeContent = {
         { label: "Website 芝麻有籽", href: externalUrls.zhimayouziWebsite },
       ],
       socials: [
-        { label: "有籽義麵 · Facebook Tân Trúc", href: externalUrls.youziHsinchuFacebook },
-        { label: "有籽義麵 · Facebook Zhubei Wenxin", href: externalUrls.youziWenxinFacebook },
-        { label: "有籽義麵 · Facebook Dương Mai", href: externalUrls.youziYangmeiFacebook },
-        { label: "Facebook 芝麻有籽", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · Facebook Tân Trúc", href: externalUrls.youziHsinchuFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · Facebook Zhubei Wenxin", href: externalUrls.youziWenxinFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · Facebook Dương Mai", href: externalUrls.youziYangmeiFacebook },
+        { brandId: "zhimayouzi", label: "Facebook 芝麻有籽", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youhaoduozhi", label: "Facebook 有好多籽", href: externalUrls.youhaoduozhiFacebook },
       ],
     },
     privacy: {
@@ -888,7 +905,7 @@ export const routeContent = {
       ticker: ["3 merek beroperasi", "5 lokasi terdaftar", "2 situs web merek"],
       brandsTitle: "Tiga merek, masing-masing berfokus melakukan satu hal dengan baik.",
       brandsBody:
-        "有籽義麵 dan 芝麻有籽 memiliki situs web tersendiri. 有好多籽 juga telah beroperasi; foto resmi dan profil lengkap akan ditambahkan setelah dikonfirmasi.",
+        "有籽義麵 dan 芝麻有籽 memiliki situs web tersendiri. 有好多籽 juga telah beroperasi dan memiliki Facebook resmi; foto serta profil lengkap akan ditambahkan setelah dikonfirmasi.",
       facts: [
         { value: 3, label: "Merek beroperasi" },
         { value: 5, label: "Lokasi terdaftar" },
@@ -972,11 +989,13 @@ export const routeContent = {
       {
         id: "youhaoduozhi-status",
         brand: "有好多籽",
-        status: "Beroperasi · informasi belum lengkap",
-        title: "Merek telah beroperasi; situs web dan materi foto resmi masih belum tersedia",
+        status: "Facebook resmi tersedia",
+        title: "Facebook resmi tersedia; situs web dan materi visual menyusul",
         summary:
-          "Saat ini belum ada situs web resmi atau koleksi foto yang dapat dipublikasikan. Profil, lokasi, dan kanal kontak resmi akan ditambahkan setelah dikonfirmasi.",
-        links: [],
+          "Merek telah beroperasi dan publikasinya dapat dilihat melalui Facebook resmi. Situs khusus, materi visual, dan profil lengkap akan ditambahkan setelah dikonfirmasi.",
+        links: [
+          { label: "Facebook 有好多籽", href: externalUrls.youhaoduozhiFacebook },
+        ],
       },
     ],
     contact: {
@@ -997,10 +1016,11 @@ export const routeContent = {
         { label: "Situs 芝麻有籽", href: externalUrls.zhimayouziWebsite },
       ],
       socials: [
-        { label: "有籽義麵 · Facebook Hsinchu", href: externalUrls.youziHsinchuFacebook },
-        { label: "有籽義麵 · Facebook Zhubei Wenxin", href: externalUrls.youziWenxinFacebook },
-        { label: "有籽義麵 · Facebook Yangmei", href: externalUrls.youziYangmeiFacebook },
-        { label: "Facebook 芝麻有籽", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · Facebook Hsinchu", href: externalUrls.youziHsinchuFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · Facebook Zhubei Wenxin", href: externalUrls.youziWenxinFacebook },
+        { brandId: "youzi-pasta", label: "有籽義麵 · Facebook Yangmei", href: externalUrls.youziYangmeiFacebook },
+        { brandId: "zhimayouzi", label: "Facebook 芝麻有籽", href: externalUrls.zhimayouziFacebook },
+        { brandId: "youhaoduozhi", label: "Facebook 有好多籽", href: externalUrls.youhaoduozhiFacebook },
       ],
     },
     privacy: {

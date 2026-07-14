@@ -96,7 +96,7 @@ const editorialCopy = Object.freeze({
         {
           name: "有好多籽",
           status: "營運中・資料待補",
-          description: "品牌已開始營運；官網、品牌影像與完整介紹待取得確認資料後補上。",
+          description: "品牌已開始營運，最新發布內容可由官方 Facebook 查看；官網、品牌影像與完整介紹待取得確認資料後補上。",
           url: null,
           linkLabel: "品牌資料待補",
         },
@@ -208,7 +208,7 @@ const editorialCopy = Object.freeze({
         {
           name: "有好多籽",
           status: "Operating · details pending",
-          description: "The brand is operating. Its website, imagery, and full profile will be added after confirmation.",
+          description: "The brand is operating, with current posts available on its official Facebook page. Its website, imagery, and full profile will be added after confirmation.",
           url: null,
           linkLabel: "Brand information pending",
         },
@@ -364,7 +364,7 @@ export default function App() {
       websiteLabel: yooziCopy.linkLabel,
       mediaLabel: copy.hero.mediaLabel,
       personAlt: copy.hero.imageAlts.person,
-      socials: route.contact.socials.slice(0, 3),
+      socials: route.contact.socials.filter((social) => social.brandId === "youzi-pasta"),
     },
     {
       ...zhiCopy,
@@ -374,7 +374,7 @@ export default function App() {
       logo: media.zhiLogo,
       website: zhiCopy.url,
       websiteLabel: zhiCopy.linkLabel,
-      socials: route.contact.socials.slice(3),
+      socials: route.contact.socials.filter((social) => social.brandId === "zhimayouzi"),
     },
     {
       ...youhaoduozhiCopy,
@@ -386,7 +386,7 @@ export default function App() {
       website: null,
       websiteLabel: youhaoduozhiCopy.linkLabel,
       mediaPendingLabel: mediaPendingLabelByLocale[locale],
-      socials: [],
+      socials: route.contact.socials.filter((social) => social.brandId === "youhaoduozhi"),
     },
   ];
 

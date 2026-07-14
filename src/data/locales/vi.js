@@ -60,7 +60,7 @@ export const viEditorial = {
         name: "有好多籽",
         status: "Đang hoạt động · đang bổ sung thông tin",
         description:
-          "Thương hiệu đã hoạt động. Website chính thức, hình ảnh và giới thiệu đầy đủ sẽ được bổ sung sau khi có tài liệu xác nhận.",
+          "Thương hiệu đã hoạt động và có thể xem nội dung mới nhất trên Facebook chính thức. Website, hình ảnh và giới thiệu đầy đủ sẽ được bổ sung sau khi có tài liệu xác nhận.",
         url: null,
         linkLabel: "Đang bổ sung thông tin thương hiệu",
       },
