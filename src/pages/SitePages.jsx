@@ -69,7 +69,7 @@ export function PageIntro({ alt, children, image, intro, index }) {
   );
 }
 
-function HomeBrandStage({ brands, heading, intro, locale, newWindowLabel }) {
+function HomeBrandStage({ brands, heading, intro, kicker, locale, newWindowLabel }) {
   const [activeId, setActiveId] = useState(brands[0].id);
   const activeBrand = brands.find((brand) => brand.id === activeId) ?? brands[0];
   const panelId = `home-brand-panel-${activeBrand.id}`;
@@ -77,7 +77,7 @@ function HomeBrandStage({ brands, heading, intro, locale, newWindowLabel }) {
   return (
     <section className="home-brands section-shell">
       <Reveal className="home-brands__heading">
-        <span className="page-kicker">02 / BRANDS</span>
+        <span className="page-kicker">02 / {kicker}</span>
         <h2>{heading}</h2>
         <p>{intro}</p>
       </Reveal>
@@ -151,14 +151,14 @@ function FactsBand({ facts, locale }) {
   );
 }
 
-function HomeNews({ media, news, newWindowLabel, title, viewAllLabel }) {
+function HomeNews({ kicker, media, news, newWindowLabel, title, viewAllLabel }) {
   const [lead, ...rest] = news;
 
   return (
     <section className="home-news section-shell">
       <Reveal className="section-heading-row">
         <div>
-          <span className="page-kicker">04 / NEWS</span>
+          <span className="page-kicker">04 / {kicker}</span>
           <h2>{title}</h2>
         </div>
         <InternalLink to="/news">{viewAllLabel}</InternalLink>
@@ -167,7 +167,7 @@ function HomeNews({ media, news, newWindowLabel, title, viewAllLabel }) {
       <div className="home-news__layout">
         <Reveal as="article" className="home-news__lead" variant="media">
           <figure>
-            <img alt="" src={media.branchWenxin} />
+            <img alt="" src={media.branchWenxinFull} />
           </figure>
           <div>
             <span className="news-status">{lead.status}</span>
@@ -228,7 +228,7 @@ export function HomePage({ brands, locale, media, newWindowLabel, route }) {
             <img alt={brands[0].imageAlt} fetchPriority="high" src={media.heroPasta} />
           </Reveal>
           <Reveal as="figure" className="home-hero__side-photo" delay={140} variant="media">
-            <img alt={brands[0].personAlt} src={media.heroPerson} />
+            <img alt={brands[1].imageAlt} src={media.heroSecondary} />
           </Reveal>
         </div>
       </section>
@@ -245,11 +245,13 @@ export function HomePage({ brands, locale, media, newWindowLabel, route }) {
         brands={brands}
         heading={route.home.brandsTitle}
         intro={route.home.brandsBody}
+        kicker={route.nav.brands}
         locale={locale}
         newWindowLabel={newWindowLabel}
       />
       <FactsBand facts={route.home.facts} locale={locale} />
       <HomeNews
+        kicker={route.nav.news}
         media={media}
         news={route.news}
         newWindowLabel={newWindowLabel}
@@ -275,13 +277,13 @@ export function HomePage({ brands, locale, media, newWindowLabel, route }) {
   );
 }
 
-export function AboutPage({ copy, media, operations, route }) {
+export function AboutPage({ copy, media, route }) {
   return (
     <>
-      <PageIntro alt={media.kitchenAlt} image={media.kitchen} index="01" intro={route.pageIntro.about} />
+      <PageIntro alt={media.branchWenxinAlt} image={media.branchWenxinFull} index="01" intro={route.pageIntro.about} />
       <section className="about-story section-shell">
         <Reveal>
-          <span className="page-kicker">OUR STARTING POINT</span>
+          <span className="page-kicker">{route.nav.brands} / {route.nav.locations}</span>
           <h2>{copy.about.title}</h2>
           <p className="lede">{copy.about.lede}</p>
         </Reveal>
@@ -295,28 +297,8 @@ export function AboutPage({ copy, media, operations, route }) {
         </Reveal>
       </section>
 
-      <section className="operations-editorial">
-        <div className="section-shell">
-          <Reveal className="operations-editorial__heading">
-            <span className="page-kicker">DAILY OPERATIONS</span>
-            <h2>{operations.title}</h2>
-            <p>{operations.intro}</p>
-          </Reveal>
-          <ol className="operations-editorial__steps">
-            {operations.steps.map((step, index) => (
-              <Reveal as="li" delay={index * 90} key={step.id}>
-                <span>{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </Reveal>
-            ))}
-          </ol>
-          <p className="section-note">{operations.note}</p>
-        </div>
-      </section>
-
       <section className="story-images section-shell">
-        <Reveal as="figure" variant="media"><img alt={media.kitchenAlt} loading="lazy" src={media.kitchen} /></Reveal>
+        <Reveal as="figure" variant="media"><img alt={media.yooziDishAlt} loading="lazy" src={media.heroPasta} /></Reveal>
         <Reveal as="figure" delay={120} variant="media"><img alt={media.zhiStoreAlt} loading="lazy" src={media.zhiStore} /></Reveal>
       </section>
     </>
@@ -421,7 +403,7 @@ export function LocationsPage({ content, locations, media, newWindowLabel, route
         </div>
         <Reveal className="locations-workspace__visual" variant="fade">
           <TaiwanLocationMap labels={content.mapLabels} />
-          <figure><img alt={media.branchYangmeiAlt} loading="lazy" src={media.branchYangmei} /></figure>
+          <figure><img alt={media.branchYangmeiAlt} loading="lazy" src={media.branchYangmeiFull} /></figure>
         </Reveal>
       </section>
       <section className="before-visit section-shell">
@@ -437,7 +419,7 @@ export function LocationsPage({ content, locations, media, newWindowLabel, route
 }
 
 export function NewsPage({ media, newWindowLabel, route }) {
-  const newsMedia = [media.branchWenxin, media.zhiStore, null];
+  const newsMedia = [media.branchWenxinFull, media.zhiStore, null];
   return (
     <>
       <PageIntro alt="" image={media.heroPasta} index="04" intro={route.pageIntro.news} />
@@ -466,25 +448,25 @@ export function NewsPage({ media, newWindowLabel, route }) {
   );
 }
 
-export function CareersPage({ careers, media, route }) {
+export function CareersPage({ media, newWindowLabel, route }) {
   return (
     <>
-      <PageIntro alt={media.personAlt} image={media.heroPerson} index="05" intro={route.pageIntro.careers} />
-      <section className="careers-layout section-shell">
-        <Reveal className="careers-layout__heading">
-          <span className="page-kicker">WORK WITH US</span>
-          <h2>{careers.title}</h2>
-          <p>{careers.intro}</p>
-          <p className="section-note">{careers.statusLabel}</p>
-        </Reveal>
-        <ol className="career-roles">
-          {careers.roles.map((role, index) => (
-            <Reveal as="li" delay={index * 80} key={role.id}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <div><h3>{role.title}</h3><p>{role.description}</p><small>{role.locations}</small></div>
-            </Reveal>
+      <PageIntro alt={media.zhiStoreAlt} image={media.zhiStore} index="05" intro={route.pageIntro.careers} />
+      <section className="career-channels section-shell">
+        <Reveal>
+          <span className="page-kicker">{route.nav.careers} / {route.nav.contact}</span>
+          <h2>{route.contact.brandWebsitesLabel}</h2>
+          {route.contact.brandWebsites.map((link) => (
+            <ExternalLink href={link.href} key={link.href} newWindowLabel={newWindowLabel}>{link.label}</ExternalLink>
           ))}
-        </ol>
+        </Reveal>
+        <Reveal delay={100}>
+          <h2>{route.contact.socialTitle}</h2>
+          <p>{route.contact.socialIntro}</p>
+          {route.contact.socials.map((link) => (
+            <ExternalLink href={link.href} key={link.href} newWindowLabel={newWindowLabel}>{link.label}</ExternalLink>
+          ))}
+        </Reveal>
       </section>
       <section className="career-photo-band">
         <Reveal as="figure" variant="media"><img alt={media.kitchenAlt} loading="lazy" src={media.kitchen} /></Reveal>
@@ -494,21 +476,16 @@ export function CareersPage({ careers, media, route }) {
   );
 }
 
-export function ContactPage({ companyName, newWindowLabel, route }) {
+export function ContactPage({ newWindowLabel, route }) {
   return (
     <>
       <PageIntro index="06" intro={route.pageIntro.contact} />
       <section className="contact-layout section-shell">
         <Reveal className="contact-layout__company">
-          <span className="page-kicker">COMPANY CONTACT</span>
-          <dl>
-            {Object.entries(route.contact.fields).map(([key, label]) => (
-              <div key={key}>
-                <dt>{label}</dt>
-                <dd>{key === "companyName" ? `${companyName} · ${route.contact.pendingLabel}` : route.contact.pendingLabel}</dd>
-              </div>
-            ))}
-          </dl>
+          <span className="page-kicker">{route.nav.locations}</span>
+          <h2>{route.nav.locations}</h2>
+          <p>{route.pageIntro.locations.body}</p>
+          <InternalLink to="/locations">{route.nav.locations}</InternalLink>
         </Reveal>
         <div className="contact-layout__links">
           <Reveal>

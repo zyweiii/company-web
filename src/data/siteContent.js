@@ -218,7 +218,7 @@ export const siteContent = {
           {
             id: "zhimayouzi-zhubei",
             brandId: "zhimayouzi",
-            brandName: "芝麻有籽",
+            brandName: "芝麻柚子",
             name: "竹北店",
             address: "新竹縣竹北市光明一路490號",
             phone: "03-558-7360",
@@ -544,7 +544,7 @@ export const siteContent = {
           {
             id: "zhimayouzi-zhubei",
             brandId: "zhimayouzi",
-            brandName: "芝麻有籽 / Zhimayouzi",
+            brandName: "芝麻柚子",
             name: "竹北店 / Zhubei",
             address: "新竹縣竹北市光明一路490號",
             phone: "03-558-7360",

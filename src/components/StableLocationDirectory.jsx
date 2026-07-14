@@ -17,6 +17,7 @@ function LocationRow({ content, location, newWindowLabel, sizing = false }) {
       <address>
         <span>{location.address}</span>
         {sizing ? <a>{location.phone}</a> : <a href={phoneHref}>{location.phone}</a>}
+        <span className="location-list__hours">{location.hours}</span>
       </address>
       {sizing ? (
         <span className="icon-link">

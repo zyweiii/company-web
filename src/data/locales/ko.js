@@ -1,14 +1,14 @@
 export const koEditorial = {
   hero: {
-    title: "매 끼니를, 다시 찾고 싶은 일상으로.",
+    title: "수프 파스타와 정통 일식 돈가스, 세 개의 외식 브랜드.",
     description:
-      "신주·주베이·타오위안에서 有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽 세 브랜드를 운영하고 있습니다. 매장 현장에서 출발해 음식과 서비스, 공간의 작은 부분까지 세심하게 다듬습니다.",
+      "有籽義麵 Yoozi Pasta 3곳, 芝麻有籽 2곳, 有好多籽－新豐店 1곳을 운영합니다. 각 브랜드의 공식 웹사이트, Facebook, 매장 정보를 안내합니다.",
     primaryCta: "브랜드 살펴보기",
     secondaryCta: "회사 정보 보기",
     mediaLabel: "브랜드 매장과 메뉴",
     stats: [
       { value: "3", label: "운영 중인 브랜드" },
-      { value: "5", label: "브랜드 매장" },
+      { value: "6", label: "운영 중인 매장" },
       { value: "2", label: "브랜드 공식 웹사이트" },
     ],
     imageAlts: {
@@ -19,26 +19,26 @@ export const koEditorial = {
     },
   },
   about: {
-    title: "매장에서 시작해, 세 개의 브랜드로.",
+    title: "신주와 타오위안 지역의 세 브랜드, 여섯 매장.",
     lede:
-      "세 개의 이름을 한곳에 나열하는 데 그치지 않고, 각 브랜드에 필요한 정보와 매장 경험을 알기 쉽게 정리했습니다.",
+      "有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽 세 브랜드를 운영합니다.",
     body:
-      "첫 번째 버전에서는 확인된 브랜드와 매장, 연락처만 공개합니다. 정식 회사 연혁과 조직, 운영 수치는 자료가 확인되는 대로 추가하며, 사실을 모호한 문구로 대신하지 않습니다.",
+      "有籽義麵 Yoozi Pasta는 신주현·신주시·타오위안시에 3곳, 芝麻有籽는 신주현과 타오위안시에 2곳, 有好多籽－新豐店은 1곳을 운영합니다.",
     facts: [
-      { term: "운영 중", description: "有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽" },
-      { term: "정보 보완 예정", description: "有好多籽 웹사이트, 이미지, 상세 소개" },
-      { term: "운영 지역", description: "신주현, 신주시, 타오위안시" },
+      { term: "3개 브랜드", description: "有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽" },
+      { term: "6개 매장", description: "有籽義麵 3곳, 芝麻有籽 2곳, 有好多籽－新豐店 1곳" },
+      { term: "매장 지역", description: "신주현, 신주시, 타오위안시" },
     ],
   },
   brands: {
-    title: "세 개의 브랜드, 저마다 한 가지를 제대로.",
+    title: "有籽義麵, 芝麻有籽, 有好多籽.",
     intro:
-      "수프 파스타와 일식 돈가스, 그리고 운영 중인 有好多籽까지. 각자의 맛은 지키면서도 매장 현장을 중요하게 생각합니다.",
+      "有籽義麵은 수프 파스타를, 芝麻有籽는 일식 돈가스를 중심으로 선보입니다. 有好多籽－新豐店 정보는 공식 Facebook에서 확인할 수 있습니다.",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
         description:
-          "파스타를 따뜻한 수프 한 그릇에 담아낸, 신주에서 시작된 일상적인 아이디어입니다.",
+          "이탈리아의 맛과 대만의 수프 문화를 결합한 수프 파스타를 중심으로 디저트, 음료, 카레도 제공합니다. 3개 매장을 운영합니다.",
         url: "https://yoozipasta.com",
         linkLabel: "브랜드 공식 웹사이트",
         logoAlt: "有籽義麵 Yoozi Pasta 로고",
@@ -47,7 +47,7 @@ export const koEditorial = {
       {
         name: "芝麻有籽",
         description:
-          "일식 돈가스를 중심으로 바삭한 식감부터 정식의 곁들임 음식까지 세심하게 준비합니다.",
+          "정통 일식 돈가스를 주문 후 조리하며 정식, 단품, 포장 도시락을 제공합니다. 주베이점은 芝麻柚子, 타오위안점은 芝麻有籽라는 이름으로 운영합니다.",
         url: "https://zhimayouzi.com",
         linkLabel: "브랜드 공식 웹사이트",
         logoAlt: "芝麻有籽 브랜드 아이덴티티",
@@ -55,18 +55,18 @@ export const koEditorial = {
       },
       {
         name: "有好多籽",
-        status: "운영 중 · 정보 보완 예정",
+        status: "운영 중 · 공식 Facebook",
         description:
-          "브랜드는 이미 운영 중이며 최신 게시물은 공식 Facebook에서 확인할 수 있습니다. 공식 웹사이트와 브랜드 이미지, 상세 소개는 확인 자료를 받은 후 추가합니다.",
+          "有好多籽－新豐店은 카레 돈가스, 우동, 한국식 프라이드치킨, 沐吉麻糬燒, 아이스크림을 제공하며 공식 Facebook에서 가족 친화형 레스토랑으로 소개됩니다.",
         url: null,
-        linkLabel: "브랜드 정보 보완 예정",
+        linkLabel: "공식 Facebook 보기",
       },
     ],
   },
   locationUi: {
-    title: "일상에 한 걸음 더 가까이",
+    title: "주소와 전화번호가 공개된 다섯 매장",
     intro:
-      "신주와 타오위안에 다섯 개 매장이 있습니다. 방문 전 브랜드 공식 웹사이트 또는 매장 전화로 최신 영업 정보를 확인해 주세요.",
+      "이 페이지의 지도와 목록에는 有籽義麵 3곳과 芝麻有籽 2곳을 표시합니다. 有好多籽－新豐店 영업 안내는 공식 Facebook에서 확인해 주세요.",
     filterLabel: "브랜드별 매장 보기",
     filters: [
       { value: "all", label: "전체 매장" },
@@ -81,16 +81,19 @@ export const koEditorial = {
       hsinchuCounty: "신주현",
       hsinchuCity: "신주시",
       taoyuan: "타오위안시",
-      source: "현·시 경계 자료: 대만 내정부 국토측량센터(TWD97)",
+      source: "지도 데이터 출처 및 라이선스",
+      sourceAgency: "대만 내정부 국토측량센터",
+      sourceDataset: "직할시·현·시 경계(TWD97 경위도)",
+      sourceLicense: "정부 데이터 개방 라이선스 제1판",
     },
   },
   careers: {
-    title: "좋은 맛을 더 오래, 함께 만들어 갑니다.",
+    title: "채용 정보",
     description:
-      "기본을 충실히 지키고, 바쁜 매장에서 서로의 빈자리를 채울 수 있는 동료를 찾습니다.",
-    cta: "채용 정보 보기",
+      "채용 직무, 근무지, 지원 방법은 각 브랜드 공식 웹사이트 또는 Facebook에 게시된 안내를 확인해 주세요.",
+    cta: "공식 브랜드 정보 보기",
     note:
-      "현재는 직무 분야만 안내합니다. 실제 채용 직무와 근무지, 급여, 지원 방법은 정식 공고 후 확인해 주세요.",
+      "이 페이지에서 각 브랜드의 공식 웹사이트와 Facebook 링크를 확인할 수 있습니다.",
     imageAlts: {
       person: "有籽義麵 Yoozi Pasta 매장 직원",
       kitchen: "외식 매장 주방 근무 환경",
@@ -98,32 +101,32 @@ export const koEditorial = {
     },
   },
   updates: {
-    title: "브랜드 소식",
+    title: "브랜드 공식 정보",
     items: [
       {
         brand: "有籽義麵",
         title: "브랜드 웹사이트 및 매장 정보",
-        status: "계속 업데이트",
+        status: "공식 웹사이트",
         url: "https://yoozipasta.com",
       },
       {
         brand: "芝麻有籽",
         title: "메뉴, 매장 및 최신 소식",
-        status: "계속 업데이트",
+        status: "공식 웹사이트",
         url: "https://zhimayouzi.com",
       },
       {
         brand: "有好多籽",
-        title: "운영 중이며 상세 정보는 추가 예정입니다",
-        status: "운영 중",
-        url: null,
+        title: "有好多籽－新豐店 공식 Facebook",
+        status: "공식 Facebook",
+        url: "https://www.facebook.com/profile.php?id=61589190224345",
       },
     ],
   },
   contact: {
-    title: "제휴·공급·매장 부지 제안",
+    title: "브랜드 및 매장 문의",
     description:
-      "본사 연락처는 회사 정보가 확인된 후 업데이트합니다. 브랜드 이용이나 매장 관련 문의는 각 브랜드 공식 웹사이트 또는 매장 전화로 연락해 주세요.",
+      "메뉴나 영업 관련 문의는 각 브랜드 공식 웹사이트, Facebook 또는 매장 목록에 표시된 전화번호를 이용해 주세요.",
   },
   labels: {
     home: "홈",
@@ -244,7 +247,7 @@ export const koContent = {
       {
         id: "zhimayouzi-zhubei",
         brandId: "zhimayouzi",
-        brandName: "芝麻有籽",
+        brandName: "芝麻柚子",
         name: "竹北店",
         address: "新竹縣竹北市光明一路490號",
         phone: "03-558-7360",

@@ -1,14 +1,14 @@
 export const viEditorial = {
   hero: {
-    title: "Để mỗi bữa ăn thường ngày đều đáng cho bạn quay lại.",
+    title: "Mì Ý trong nước dùng, thịt heo chiên xù kiểu Nhật và ba thương hiệu ẩm thực.",
     description:
-      "Tại Hsinchu, Zhubei và Taoyuan, chúng tôi vận hành ba thương hiệu: 有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽. Bắt đầu từ thực tế tại cửa hàng, chúng tôi chăm chút từng chi tiết của món ăn, dịch vụ và không gian.",
+      "Có ba cửa hàng 有籽義麵 Yoozi Pasta, hai cửa hàng 芝麻有籽 và một cửa hàng 有好多籽－新豐店 đang hoạt động. Website này tổng hợp website chính thức, Facebook và thông tin cửa hàng của từng thương hiệu.",
     primaryCta: "Khám phá các thương hiệu",
     secondaryCta: "Xem thông tin công ty",
     mediaLabel: "Hình ảnh cửa hàng và món ăn của các thương hiệu",
     stats: [
       { value: "3", label: "thương hiệu đang hoạt động" },
-      { value: "5", label: "địa điểm thương hiệu" },
+      { value: "6", label: "cửa hàng đang hoạt động" },
       { value: "2", label: "website thương hiệu" },
     ],
     imageAlts: {
@@ -19,38 +19,38 @@ export const viEditorial = {
     },
   },
   about: {
-    title: "Khởi đầu từ cửa hàng, phát triển thành ba thương hiệu.",
+    title: "Ba thương hiệu, sáu cửa hàng tại khu vực Hsinchu và Taoyuan.",
     lede:
-      "Không chỉ đơn thuần là đặt ba cái tên cạnh nhau. Chúng tôi hệ thống rõ ràng thông tin và kinh nghiệm vận hành thực tế cần thiết cho từng thương hiệu.",
+      "Công ty vận hành ba thương hiệu: 有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽.",
     body:
-      "Trong phiên bản đầu tiên, website chỉ công bố những thông tin đã được xác nhận về thương hiệu, địa điểm và phương thức liên hệ. Lịch sử công ty, cơ cấu tổ chức và số liệu vận hành sẽ được bổ sung sau khi có thông tin chính thức.",
+      "有籽義麵 Yoozi Pasta có ba cửa hàng tại huyện Hsinchu, thành phố Hsinchu và Taoyuan; 芝麻有籽 có hai cửa hàng tại huyện Hsinchu và Taoyuan; 有好多籽－新豐店 đang vận hành một cửa hàng.",
     facts: [
-      { term: "Đang hoạt động", description: "有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽" },
-      { term: "Đang bổ sung", description: "Website, hình ảnh và giới thiệu đầy đủ của 有好多籽" },
+      { term: "3 thương hiệu", description: "有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽" },
+      { term: "6 cửa hàng", description: "3 cửa hàng 有籽義麵, 2 cửa hàng 芝麻有籽 và 有好多籽－新豐店" },
       {
-        term: "Khu vực phục vụ",
+        term: "Khu vực cửa hàng",
         description: "Huyện Hsinchu, thành phố Hsinchu và thành phố Taoyuan",
       },
     ],
   },
   brands: {
-    title: "Ba thương hiệu, mỗi thương hiệu tập trung làm thật tốt một điều.",
+    title: "有籽義麵, 芝麻有籽 và 有好多籽.",
     intro:
-      "Từ mì Ý dùng cùng súp nóng, thịt heo chiên xù kiểu Nhật đến 有好多籽 đang hoạt động, mỗi thương hiệu giữ nét riêng nhưng cùng coi trọng trải nghiệm thực tế tại cửa hàng.",
+      "有籽義麵 tập trung vào mì Ý trong nước dùng, còn 芝麻有籽 phục vụ thịt heo chiên xù kiểu Nhật. Thông tin của 有好多籽－新豐店 được đăng trên Facebook chính thức.",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
         description:
-          "Mì Ý trong một tô súp nóng — một ý tưởng cho bữa ăn hằng ngày khởi nguồn từ Hsinchu.",
+          "Thương hiệu kết hợp hương vị Ý với văn hóa món súp Đài Loan qua mì Ý trong nước dùng, đồng thời phục vụ món tráng miệng, đồ uống và cà ri. Có ba cửa hàng đang hoạt động.",
         url: "https://yoozipasta.com",
         linkLabel: "Đến website thương hiệu",
         logoAlt: "Logo 有籽義麵 Yoozi Pasta",
-        imageAlt: "Mì Ý dùng cùng súp nóng của 有籽義麵 Yoozi Pasta",
+        imageAlt: "Mì Ý nóng trong nước dùng của 有籽義麵 Yoozi Pasta",
       },
       {
         name: "芝麻有籽",
         description:
-          "Lấy thịt heo chiên xù kiểu Nhật làm món chính, chăm chút từ lớp vỏ giòn đến từng món ăn kèm.",
+          "Thịt heo chiên xù kiểu Nhật chính thống được chế biến sau khi khách gọi món; thực đơn gồm suất ăn, món lẻ và cơm hộp mang đi. Cửa hàng Zhubei mang tên 芝麻柚子, còn cửa hàng Taoyuan mang tên 芝麻有籽.",
         url: "https://zhimayouzi.com",
         linkLabel: "Đến website thương hiệu",
         logoAlt: "Bộ nhận diện thương hiệu 芝麻有籽",
@@ -58,18 +58,18 @@ export const viEditorial = {
       },
       {
         name: "有好多籽",
-        status: "Đang hoạt động · đang bổ sung thông tin",
+        status: "Đang hoạt động · Facebook chính thức",
         description:
-          "Thương hiệu đã hoạt động và có thể xem nội dung mới nhất trên Facebook chính thức. Website, hình ảnh và giới thiệu đầy đủ sẽ được bổ sung sau khi có tài liệu xác nhận.",
+          "有好多籽－新豐店 phục vụ thịt heo chiên xù cà ri, mì udon, gà rán kiểu Hàn, 沐吉麻糬燒 và kem; Facebook chính thức giới thiệu đây là nhà hàng thân thiện với gia đình có trẻ em.",
         url: null,
-        linkLabel: "Đang bổ sung thông tin thương hiệu",
+        linkLabel: "Xem Facebook chính thức",
       },
     ],
   },
   locationUi: {
-    title: "Gần hơn với nhịp sống mỗi ngày",
+    title: "Năm cửa hàng có địa chỉ và số điện thoại công khai",
     intro:
-      "Năm địa điểm của các thương hiệu phân bố tại Hsinchu và Taoyuan. Vui lòng kiểm tra website thương hiệu hoặc gọi điện cho cửa hàng trước khi đến.",
+      "Bản đồ và danh sách trên trang này hiển thị ba cửa hàng 有籽義麵 và hai cửa hàng 芝麻有籽. Vui lòng xem Facebook chính thức để biết thông tin hoạt động của 有好多籽－新豐店.",
     filterLabel: "Lọc địa điểm theo thương hiệu",
     filters: [
       { value: "all", label: "Tất cả địa điểm" },
@@ -85,16 +85,19 @@ export const viEditorial = {
       hsinchuCounty: "Huyện Hsinchu",
       hsinchuCity: "Thành phố Hsinchu",
       taoyuan: "Thành phố Taoyuan",
-      source: "Ranh giới hành chính: NLSC, Bộ Nội vụ Đài Loan (TWD97)",
+      source: "Nguồn dữ liệu bản đồ và giấy phép",
+      sourceAgency: "Trung tâm Đo đạc và Bản đồ Đất đai, Bộ Nội vụ Đài Loan",
+      sourceDataset: "Ranh giới thành phố trực thuộc trung ương, huyện và thành phố (tọa độ TWD97)",
+      sourceLicense: "Giấy phép Dữ liệu Mở của Chính phủ, phiên bản 1",
     },
   },
   careers: {
-    title: "Cùng nhau làm món ngon, bền bỉ mỗi ngày.",
+    title: "Thông tin tuyển dụng",
     description:
-      "Chúng tôi tìm kiếm những đồng đội coi trọng nền tảng và sẵn sàng hỗ trợ nhau trong những giờ phục vụ bận rộn.",
-    cta: "Xem thông tin tuyển dụng",
+      "Vui lòng xem website chính thức hoặc Facebook của từng thương hiệu để biết vị trí, nơi làm việc và cách ứng tuyển được công bố.",
+    cta: "Xem kênh chính thức của thương hiệu",
     note:
-      "Hiện tại, website chỉ trình bày các nhóm công việc dự kiến. Vị trí tuyển dụng, nơi làm việc, mức lương và cách ứng tuyển sẽ được công bố sau khi xác nhận.",
+      "Trang này cung cấp liên kết đến website và Facebook chính thức của từng thương hiệu.",
     imageAlts: {
       person: "Một thành viên trong đội ngũ cửa hàng 有籽義麵 Yoozi Pasta",
       kitchen: "Môi trường làm việc trong bếp nhà hàng",
@@ -102,32 +105,32 @@ export const viEditorial = {
     },
   },
   updates: {
-    title: "Tin mới từ các thương hiệu",
+    title: "Thông tin chính thức từ các thương hiệu",
     items: [
       {
         brand: "有籽義麵 Yoozi Pasta",
         title: "Website thương hiệu và thông tin cửa hàng",
-        status: "Cập nhật thường xuyên",
+        status: "Website chính thức",
         url: "https://yoozipasta.com",
       },
       {
         brand: "芝麻有籽",
         title: "Thực đơn, cửa hàng và thông báo mới nhất",
-        status: "Cập nhật thường xuyên",
+        status: "Website chính thức",
         url: "https://zhimayouzi.com",
       },
       {
         brand: "有好多籽",
-        title: "Đang hoạt động; thông tin đầy đủ sẽ được bổ sung",
-        status: "Đang hoạt động",
-        url: null,
+        title: "Facebook chính thức của 有好多籽－新豐店",
+        status: "Facebook chính thức",
+        url: "https://www.facebook.com/profile.php?id=61589190224345",
       },
     ],
   },
   contact: {
-    title: "Đề xuất hợp tác, cung ứng và mặt bằng",
+    title: "Liên hệ thương hiệu và cửa hàng",
     description:
-      "Thông tin liên hệ của trụ sở chính sẽ được cập nhật sau khi dữ liệu công ty được xác nhận. Với câu hỏi về trải nghiệm dùng bữa hoặc cửa hàng, vui lòng liên hệ qua website thương hiệu hoặc số điện thoại cửa hàng.",
+      "Với câu hỏi về thực đơn hoặc giờ hoạt động, vui lòng sử dụng website chính thức, Facebook của từng thương hiệu hoặc số điện thoại trong danh sách cửa hàng.",
   },
   labels: {
     home: "Trang chủ",
@@ -249,7 +252,7 @@ export const viContent = {
       {
         id: "zhimayouzi-zhubei",
         brandId: "zhimayouzi",
-        brandName: "芝麻有籽",
+        brandName: "芝麻柚子",
         name: "竹北店 / Zhubei",
         address: "新竹縣竹北市光明一路490號",
         phone: "03-558-7360",

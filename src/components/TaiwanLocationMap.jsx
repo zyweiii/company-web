@@ -1,5 +1,8 @@
 import { taiwanCountyPaths } from "../data/taiwanCountyPaths";
 
+const mapDataUrl = "https://data.gov.tw/dataset/7442";
+const mapLicenseUrl = "https://data.gov.tw/license";
+
 const targetCountyClass = Object.freeze({
   桃園市: "is-taoyuan",
   新竹縣: "is-hsinchu-county",
@@ -72,7 +75,18 @@ export function TaiwanLocationMap({ labels }) {
           />
         </g>
       </svg>
-      <figcaption>{labels.source}</figcaption>
+      <figcaption>
+        <details className="taiwan-map-attribution">
+          <summary>{labels.source}</summary>
+          <p>
+            <span>{labels.sourceAgency}</span>
+            <span> · </span>
+            <a href={mapDataUrl} rel="noreferrer" target="_blank">{labels.sourceDataset}</a>
+            <span> · </span>
+            <a href={mapLicenseUrl} rel="noreferrer" target="_blank">{labels.sourceLicense}</a>
+          </p>
+        </details>
+      </figcaption>
     </figure>
   );
 }

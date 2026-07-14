@@ -1020,6 +1020,13 @@ address {
   font-weight: 700;
 }
 
+.location-list__hours {
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  line-height: 1.55;
+}
+
 .icon-link {
   width: 2.75rem;
   height: 2.75rem;
@@ -2261,12 +2268,12 @@ main {
 .home-hero__side-photo {
   display: flex;
   align-items: flex-end;
-  background: #e3e9df;
+  background: var(--paper-deep);
 }
 
 .home-hero__side-photo img {
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: center;
 }
 
 .home-ticker {
@@ -3045,7 +3052,8 @@ main {
 
 .locations-workspace__visual {
   display: grid;
-  grid-template-rows: minmax(25rem, 1fr) 17rem;
+  grid-template-rows: minmax(25rem, 1fr) auto;
+  align-self: start;
   min-width: 0;
   background: var(--paper-deep);
 }
@@ -3129,21 +3137,42 @@ main {
 
 .taiwan-map-frame figcaption {
   align-self: end;
+  width: 100%;
   color: var(--ink-muted);
   font-size: 0.68rem;
   line-height: 1.45;
-  text-align: right;
+}
+
+.taiwan-map-attribution summary {
+  width: fit-content;
+  min-height: 2rem;
+  padding-block: 0.35rem;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.taiwan-map-attribution p {
+  max-width: 36rem;
+  margin-top: 0.25rem;
+}
+
+.taiwan-map-attribution a {
+  color: var(--tea);
+  text-decoration-line: underline;
 }
 
 .locations-workspace__visual > figure:not(.taiwan-map-frame) {
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-top: 0.45rem solid var(--paper);
+  background: #d5c9b5;
 }
 
 .locations-workspace__visual > figure:not(.taiwan-map-frame) img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .before-visit {
@@ -3289,6 +3318,45 @@ main {
   overflow: clip;
 }
 
+.career-channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 8vw, 9rem);
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.career-channels > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+}
+
+.career-channels h2 {
+  width: 100%;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+}
+
+.career-channels p {
+  margin-block: 1rem 0.5rem;
+  color: var(--ink-muted);
+}
+
+.career-channels .page-kicker {
+  width: 100%;
+  margin: 0;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.career-channels .text-link {
+  width: 100%;
+  padding-block: 0.55rem;
+}
+
 .career-photo-band figure {
   min-height: 34rem;
   overflow: hidden;
@@ -3314,6 +3382,16 @@ main {
 
 .contact-layout__company dl {
   border-top: 1px solid var(--line);
+}
+
+.contact-layout__company h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+}
+
+.contact-layout__company p {
+  margin-bottom: 1.5rem;
+  color: var(--ink-muted);
 }
 
 .contact-layout__company dl > div {
@@ -3681,14 +3759,14 @@ main {
   }
 
   .locations-workspace__visual {
-    grid-template-columns: 1fr 0.65fr;
-    grid-template-rows: 27rem;
+    grid-template-columns: 1fr;
+    grid-template-rows: 27rem auto;
     margin-top: 0.45rem;
   }
 
   .locations-workspace__visual > figure:not(.taiwan-map-frame) {
-    border-top: 0;
-    border-left: 0.45rem solid var(--paper);
+    border-top: 0.45rem solid var(--paper);
+    border-left: 0;
   }
 
   .before-visit {
@@ -3932,7 +4010,7 @@ main {
 
   .locations-workspace__visual {
     grid-template-columns: 1fr;
-    grid-template-rows: 24rem 18rem;
+    grid-template-rows: 24rem auto;
   }
 
   .locations-workspace__visual > figure:not(.taiwan-map-frame) {
@@ -3987,6 +4065,11 @@ main {
   .career-photo-band {
     grid-template-columns: 1fr;
     min-height: 0;
+  }
+
+  .career-channels {
+    grid-template-columns: 1fr;
+    gap: 3rem;
   }
 
   .career-photo-band figure {

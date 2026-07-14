@@ -1,44 +1,44 @@
 export const jaEditorial = {
   hero: {
-    title: "一食一食を、また来たくなる日常に。",
+    title: "スープパスタ、とんかつ、3つの飲食ブランド。",
     description:
-      "新竹・竹北・桃園で、有籽義麵 Yoozi Pasta、芝麻有籽、有好多籽の3ブランドを運営しています。店舗の現場を起点に、料理、サービス、空間の細部まで丁寧に整えます。",
+      "有籽義麵 Yoozi Pastaは3店舗、芝麻有籽は2店舗、有好多籽－新豐店は1店舗を営業しています。各ブランドの公式サイト、Facebook、店舗情報をご案内します。",
     primaryCta: "ブランドを見る",
     secondaryCta: "会社情報を見る",
     mediaLabel: "各ブランドの店舗と料理",
     stats: [
       { value: "3", label: "運営中のブランド" },
-      { value: "5", label: "ブランド店舗" },
+      { value: "6", label: "営業中の店舗" },
       { value: "2", label: "ブランド公式サイト" },
     ],
     imageAlts: {
       person: "有籽義麵 Yoozi Pastaの店舗とスタッフ",
       pasta: "有籽義麵 Yoozi Pastaの料理と付け合わせ",
-      tonkatsu: "芝麻有籽の日本式とんかつ定食",
+      tonkatsu: "芝麻有籽のとんかつ定食",
       brand: "芝麻有籽のブランドロゴ",
     },
   },
   about: {
-    title: "店舗から始まり、3つのブランドへ。",
+    title: "3ブランド、6店舗を新竹・桃園エリアで展開。",
     lede:
-      "3つの名前を並べるだけではなく、各ブランドに必要な情報と店舗で培った経験を、わかりやすく整理しています。",
+      "有籽義麵 Yoozi Pasta、芝麻有籽、有好多籽の3ブランドを運営しています。",
     body:
-      "初版では、確認済みのブランド、店舗、連絡先のみを公開しています。正式な会社沿革、組織、運営データは、確認が取れ次第追加し、事実に代えて曖昧な言葉を並べることはしません。",
+      "有籽義麵 Yoozi Pastaは新竹県・新竹市・桃園市に3店舗、芝麻有籽は新竹県と桃園市に2店舗、有好多籽－新豐店は1店舗を営業しています。",
     facts: [
-      { term: "運営中", description: "有籽義麵 Yoozi Pasta、芝麻有籽、有好多籽" },
-      { term: "情報追加予定", description: "有好多籽の公式サイト、画像、詳しい紹介" },
-      { term: "展開エリア", description: "新竹県、新竹市、桃園市" },
+      { term: "3ブランド", description: "有籽義麵 Yoozi Pasta、芝麻有籽、有好多籽" },
+      { term: "6店舗", description: "有籽義麵3店舗、芝麻有籽2店舗、有好多籽－新豐店1店舗" },
+      { term: "店舗エリア", description: "新竹県、新竹市、桃園市" },
     ],
   },
   brands: {
-    title: "3つのブランド、それぞれが一つのことを丁寧に。",
+    title: "有籽義麵、芝麻有籽、有好多籽。",
     intro:
-      "スープパスタ、日本式とんかつ、そして営業中の有好多籽。それぞれの個性を大切にしながら、どのブランドも店舗の現場を重視しています。",
+      "有籽義麵はスープパスタを中心に、芝麻有籽はとんかつを中心に提供しています。有好多籽－新豐店の情報は公式Facebookでご確認いただけます。",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
         description:
-          "パスタを温かなスープで味わう、新竹から生まれた日常に寄り添うアイデアです。",
+          "イタリアの味と台湾のスープ文化を組み合わせたスープパスタを中心に、デザート、ドリンク、カレーも提供しています。3店舗を営業しています。",
         url: "https://yoozipasta.com",
         linkLabel: "ブランド公式サイトへ",
         logoAlt: "有籽義麵 Yoozi Pastaのロゴ",
@@ -47,26 +47,26 @@ export const jaEditorial = {
       {
         name: "芝麻有籽",
         description:
-          "日本式とんかつを主役に、サクサクとした食感から定食の付け合わせまで、一つひとつ丁寧に仕上げます。",
+          "正統派のとんかつを注文後に調理し、定食、単品、テイクアウト弁当を提供しています。竹北店は芝麻柚子、桃園店は芝麻有籽の名称で営業しています。",
         url: "https://zhimayouzi.com",
         linkLabel: "ブランド公式サイトへ",
         logoAlt: "芝麻有籽のブランドロゴ",
-        imageAlt: "芝麻有籽の日本式とんかつ",
+        imageAlt: "芝麻有籽のとんかつ",
       },
       {
         name: "有好多籽",
-        status: "営業中・情報追加予定",
+        status: "営業中・公式Facebook",
         description:
-          "ブランドは営業中で、最新情報は公式Facebookでご確認いただけます。公式サイト、ブランド画像、詳しい紹介は、確認資料の受領後に追加します。",
+          "有好多籽－新豐店では、カレーとんかつ、うどん、韓国式フライドチキン、沐吉麻糬燒、アイスクリームを提供し、公式Facebookでは親子向けレストランとして紹介されています。",
         url: null,
-        linkLabel: "ブランド情報を準備中",
+        linkLabel: "公式Facebookを見る",
       },
     ],
   },
   locationUi: {
-    title: "日常の、もう少し近くへ",
+    title: "住所と電話番号を公開している5店舗",
     intro:
-      "新竹と桃園に5店舗を展開しています。ご来店前に、ブランド公式サイトまたは店舗へのお電話で最新の営業情報をご確認ください。",
+      "このページの地図と店舗一覧には、有籽義麵3店舗と芝麻有籽2店舗を掲載しています。有好多籽－新豐店の営業案内は公式Facebookでご確認ください。",
     filterLabel: "ブランドで店舗を絞り込む",
     filters: [
       { value: "all", label: "すべての店舗" },
@@ -81,16 +81,19 @@ export const jaEditorial = {
       hsinchuCounty: "新竹県",
       hsinchuCity: "新竹市",
       taoyuan: "桃園市",
-      source: "県市境界データ：台湾内政部国土測絵センター（TWD97）",
+      source: "地図データの出典とライセンス",
+      sourceAgency: "台湾内政部国土測量センター",
+      sourceDataset: "直轄市・県市境界（TWD97経緯度）",
+      sourceLicense: "政府資料開放ライセンス 第1版",
     },
   },
   careers: {
-    title: "おいしさを、これからも一緒に。",
+    title: "採用情報",
     description:
-      "基本を大切にし、忙しい店舗でも互いに支え合える仲間を求めています。",
-    cta: "採用情報を見る",
+      "募集職種、勤務地、応募方法は、各ブランドの公式サイトまたはFacebookで発表される情報をご確認ください。",
+    cta: "公式ブランド情報を見る",
     note:
-      "現在は職種の方向性のみを掲載しています。実際の募集職種、勤務地、給与、応募方法は、正式発表をお待ちください。",
+      "このページでは、各ブランドの公式サイトとFacebookへのリンクをご案内しています。",
     imageAlts: {
       person: "有籽義麵 Yoozi Pastaの店舗スタッフ",
       kitchen: "飲食店の厨房作業環境",
@@ -98,32 +101,32 @@ export const jaEditorial = {
     },
   },
   updates: {
-    title: "ブランドからのお知らせ",
+    title: "ブランド公式情報",
     items: [
       {
         brand: "有籽義麵",
         title: "ブランド公式サイト・店舗情報",
-        status: "随時更新",
+        status: "公式サイト",
         url: "https://yoozipasta.com",
       },
       {
         brand: "芝麻有籽",
         title: "メニュー・店舗・最新情報",
-        status: "随時更新",
+        status: "公式サイト",
         url: "https://zhimayouzi.com",
       },
       {
         brand: "有好多籽",
-        title: "営業中・詳しい情報は追加予定です",
-        status: "営業中",
-        url: null,
+        title: "有好多籽－新豐店 公式Facebook",
+        status: "公式Facebook",
+        url: "https://www.facebook.com/profile.php?id=61589190224345",
       },
     ],
   },
   contact: {
-    title: "提携・仕入れ・物件のご提案",
+    title: "ブランドと店舗へのお問い合わせ",
     description:
-      "本社の連絡先は、会社情報の確認後に更新します。商品や店舗に関するお問い合わせは、各ブランドの公式サイトまたは店舗電話をご利用ください。",
+      "メニューや営業に関するお問い合わせは、各ブランドの公式サイト、Facebook、または店舗一覧に掲載している電話番号をご利用ください。",
   },
   labels: {
     home: "ホーム",
@@ -243,7 +246,7 @@ export const jaContent = {
       {
         id: "zhimayouzi-zhubei",
         brandId: "zhimayouzi",
-        brandName: "芝麻有籽",
+        brandName: "芝麻柚子",
         name: "竹北店",
         address: "新竹縣竹北市光明一路490號",
         phone: "03-558-7360",

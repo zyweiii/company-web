@@ -3,12 +3,12 @@ import { BrandMark } from "./BrandMark";
 import { ArrowIcon } from "./Icons";
 
 const footerLabels = {
-  "zh-TW": { company: "公司資訊", brands: "品牌入口", privacy: "隱私權政策", pending: "公司正式資料待確認" },
-  en: { company: "Company", brands: "Brand links", privacy: "Privacy policy", pending: "Legal company details pending" },
-  ja: { company: "会社情報", brands: "ブランド", privacy: "プライバシーポリシー", pending: "正式な会社情報は確認中です" },
-  ko: { company: "회사 정보", brands: "브랜드", privacy: "개인정보 처리 안내", pending: "정식 회사 정보 확인 중" },
-  vi: { company: "Thông tin công ty", brands: "Thương hiệu", privacy: "Chính sách quyền riêng tư", pending: "Thông tin pháp lý đang chờ xác nhận" },
-  id: { company: "Informasi perusahaan", brands: "Merek", privacy: "Kebijakan privasi", pending: "Informasi resmi perusahaan menunggu konfirmasi" },
+  "zh-TW": { company: "公司資訊", brands: "品牌入口", privacy: "隱私權政策", summary: "旗下品牌：有籽義麵、芝麻有籽、有好多籽" },
+  en: { company: "Company", brands: "Brand links", privacy: "Privacy policy", summary: "Brands: Yoozi Pasta, Zhimayouzi, and 有好多籽" },
+  ja: { company: "会社情報", brands: "ブランド", privacy: "プライバシーポリシー", summary: "ブランド：有籽義麵、芝麻有籽、有好多籽" },
+  ko: { company: "회사 정보", brands: "브랜드", privacy: "개인정보 처리 안내", summary: "브랜드: 有籽義麵, 芝麻有籽, 有好多籽" },
+  vi: { company: "Thông tin công ty", brands: "Thương hiệu", privacy: "Chính sách quyền riêng tư", summary: "Thương hiệu: 有籽義麵, 芝麻有籽 và 有好多籽" },
+  id: { company: "Informasi perusahaan", brands: "Merek", privacy: "Kebijakan privasi", summary: "Merek: 有籽義麵, 芝麻有籽, dan 有好多籽" },
 };
 
 function FooterExternalLink({ href, label, newWindowLabel }) {
@@ -54,7 +54,7 @@ export function SiteFooter({ companyName, locale, newWindowLabel, route }) {
       </div>
 
       <div className="group-footer__bottom section-shell">
-        <p>© {year} {companyName}. {labels.pending}</p>
+        <p>© {year} {companyName}. {labels.summary}</p>
         <Link to="/privacy">{labels.privacy}</Link>
       </div>
     </footer>

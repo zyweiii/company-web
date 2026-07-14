@@ -1,14 +1,14 @@
 export const idEditorial = {
   hero: {
-    title: "Jadikan setiap santapan bagian dari keseharian yang selalu ingin dinikmati kembali.",
+    title: "Pasta berkuah, tonkatsu Jepang, dan tiga merek restoran.",
     description:
-      "Kami mengelola tiga merek—有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽—di Hsinchu, Zhubei, dan Taoyuan. Berawal dari operasional restoran, kami memperhatikan setiap detail hidangan, pelayanan, dan ruang.",
+      "Tiga gerai 有籽義麵 Yoozi Pasta, dua gerai 芝麻有籽 Zhimayouzi, dan satu 有好多籽－新豐店 sedang beroperasi. Situs ini merangkum situs resmi, Facebook, dan informasi gerai setiap merek.",
     primaryCta: "Kenali merek kami",
     secondaryCta: "Lihat informasi perusahaan",
     mediaLabel: "Suasana restoran dan hidangan dari merek kami",
     stats: [
       { value: "3", label: "Merek yang beroperasi" },
-      { value: "5", label: "Lokasi merek" },
+      { value: "6", label: "Gerai yang beroperasi" },
       { value: "2", label: "Situs resmi merek" },
     ],
     imageAlts: {
@@ -19,32 +19,32 @@ export const idEditorial = {
     },
   },
   about: {
-    title: "Berawal dari restoran, tumbuh menjadi tiga merek.",
+    title: "Tiga merek dan enam gerai di wilayah Hsinchu dan Taoyuan.",
     lede:
-      "Ini bukan sekadar menempatkan tiga nama dalam satu tempat, melainkan menyajikan informasi dan pengalaman operasional setiap merek dengan jelas.",
+      "Perusahaan mengoperasikan 有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽.",
     body:
-      "Rilis pertama situs ini hanya memuat informasi merek, lokasi, dan kontak yang telah dikonfirmasi. Riwayat perusahaan, struktur organisasi, dan data operasional akan ditambahkan setelah informasinya dipastikan, tanpa menggantikan fakta dengan slogan kosong.",
+      "有籽義麵 Yoozi Pasta memiliki tiga gerai di Kabupaten Hsinchu, Kota Hsinchu, dan Taoyuan; 芝麻有籽 memiliki dua gerai di Kabupaten Hsinchu dan Taoyuan; 有好多籽－新豐店 mengoperasikan satu gerai.",
     facts: [
       {
-        term: "Beroperasi",
+        term: "3 merek",
         description: "有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽",
       },
-      { term: "Informasi menyusul", description: "Situs, gambar, dan profil lengkap 有好多籽" },
+      { term: "6 gerai", description: "3 gerai 有籽義麵, 2 gerai 芝麻有籽, dan 有好多籽－新豐店" },
       {
-        term: "Wilayah layanan",
+        term: "Wilayah gerai",
         description: "Kabupaten Hsinchu, Kota Hsinchu, dan Kota Taoyuan",
       },
     ],
   },
   brands: {
-    title: "Tiga merek, masing-masing berfokus melakukan satu hal dengan baik.",
+    title: "有籽義麵, 芝麻有籽, dan 有好多籽.",
     intro:
-      "Dari pasta berkuah dan tonkatsu Jepang hingga 有好多籽 yang telah beroperasi, setiap merek mempertahankan cita rasanya sendiri sekaligus memberi perhatian yang sama pada operasional restoran.",
+      "有籽義麵 berfokus pada pasta berkuah dan 芝麻有籽 menyajikan tonkatsu Jepang. Informasi 有好多籽－新豐店 tersedia melalui Facebook resmi.",
     brands: [
       {
         name: "有籽義麵 Yoozi Pasta",
         description:
-          "Pasta yang disajikan dalam semangkuk sup hangat—kreasi sehari-hari yang lahir di Hsinchu.",
+          "Merek ini memadukan cita rasa Italia dan budaya hidangan berkuah Taiwan melalui pasta berkuah, serta menyajikan hidangan penutup, minuman, dan kari. Tiga gerai sedang beroperasi.",
         url: "https://yoozipasta.com",
         linkLabel: "Kunjungi situs resmi merek",
         logoAlt: "Logo 有籽義麵 Yoozi Pasta",
@@ -53,7 +53,7 @@ export const idEditorial = {
       {
         name: "芝麻有籽 Zhimayouzi",
         description:
-          "Tonkatsu Jepang menjadi sajian utama, dengan perhatian yang sama pada kerenyahan dan setiap hidangan pendamping.",
+          "Tonkatsu Jepang autentik dimasak setelah dipesan, dengan pilihan set, satuan, dan bento bawa pulang. Gerai Zhubei bernama 芝麻柚子, sedangkan gerai Taoyuan bernama 芝麻有籽.",
         url: "https://zhimayouzi.com",
         linkLabel: "Kunjungi situs resmi merek",
         logoAlt: "Identitas merek 芝麻有籽 Zhimayouzi",
@@ -61,18 +61,18 @@ export const idEditorial = {
       },
       {
         name: "有好多籽",
-        status: "Beroperasi · informasi menyusul",
+        status: "Beroperasi · Facebook resmi",
         description:
-          "Merek ini telah beroperasi dan publikasi terbarunya dapat dilihat di Facebook resmi. Situs, gambar merek, dan profil lengkap akan ditambahkan setelah materi terkonfirmasi tersedia.",
+          "有好多籽－新豐店 menyajikan tonkatsu kari, udon, ayam goreng Korea, 沐吉麻糬燒, dan es krim; Facebook resminya memperkenalkan gerai ini sebagai restoran ramah keluarga dan anak.",
         url: null,
-        linkLabel: "Informasi merek menyusul",
+        linkLabel: "Lihat Facebook resmi",
       },
     ],
   },
   locationUi: {
-    title: "Lebih dekat dengan keseharian",
+    title: "Lima gerai dengan alamat dan nomor telepon yang dipublikasikan",
     intro:
-      "Lima lokasi merek tersebar di Hsinchu dan Taoyuan. Sebelum berkunjung, periksa informasi operasional terbaru melalui situs merek atau telepon gerai.",
+      "Peta dan daftar di halaman ini menampilkan tiga gerai 有籽義麵 dan dua gerai 芝麻有籽. Informasi operasional 有好多籽－新豐店 tersedia di Facebook resmi.",
     filterLabel: "Saring lokasi berdasarkan merek",
     filters: [
       { value: "all", label: "Semua lokasi" },
@@ -87,16 +87,19 @@ export const idEditorial = {
       hsinchuCounty: "Kabupaten Hsinchu",
       hsinchuCity: "Kota Hsinchu",
       taoyuan: "Kota Taoyuan",
-      source: "Batas wilayah: NLSC, Kementerian Dalam Negeri Taiwan (TWD97)",
+      source: "Sumber data dan lisensi peta",
+      sourceAgency: "Pusat Survei dan Pemetaan Tanah Nasional, Kementerian Dalam Negeri Taiwan",
+      sourceDataset: "Batas kota khusus, kabupaten, dan kota (koordinat geografis TWD97)",
+      sourceLicense: "Lisensi Data Terbuka Pemerintah versi 1",
     },
   },
   careers: {
-    title: "Mari terus hadirkan hidangan yang lezat.",
+    title: "Informasi karier",
     description:
-      "Kami mencari rekan yang peduli pada dasar-dasar pekerjaan dan siap saling membantu ketika pelayanan sedang sibuk.",
-    cta: "Lihat informasi karier",
+      "Periksa situs resmi atau Facebook masing-masing merek untuk posisi, lokasi kerja, dan cara melamar yang telah diumumkan.",
+    cta: "Lihat kanal resmi merek",
     note:
-      "Saat ini kami hanya menampilkan bidang pekerjaan. Lowongan aktual, lokasi kerja, gaji, dan cara melamar akan diumumkan secara resmi setelah tersedia.",
+      "Halaman ini menyediakan tautan ke situs resmi dan Facebook masing-masing merek.",
     imageAlts: {
       person: "Anggota tim restoran 有籽義麵 Yoozi Pasta",
       kitchen: "Lingkungan kerja dapur restoran",
@@ -104,32 +107,32 @@ export const idEditorial = {
     },
   },
   updates: {
-    title: "Kabar terbaru merek",
+    title: "Informasi resmi merek",
     items: [
       {
         brand: "有籽義麵 Yoozi Pasta",
         title: "Situs merek dan informasi gerai",
-        status: "Terus diperbarui",
+        status: "Situs resmi",
         url: "https://yoozipasta.com",
       },
       {
         brand: "芝麻有籽 Zhimayouzi",
         title: "Menu, gerai, dan pengumuman terbaru",
-        status: "Terus diperbarui",
+        status: "Situs resmi",
         url: "https://zhimayouzi.com",
       },
       {
         brand: "有好多籽",
-        title: "Telah beroperasi; informasi lengkap menyusul",
-        status: "Beroperasi",
-        url: null,
+        title: "Facebook resmi 有好多籽－新豐店",
+        status: "Facebook resmi",
+        url: "https://www.facebook.com/profile.php?id=61589190224345",
       },
     ],
   },
   contact: {
-    title: "Kemitraan, pemasok, dan usulan lokasi",
+    title: "Kontak merek dan gerai",
     description:
-      "Informasi kontak kantor pusat akan diperbarui setelah data perusahaan dikonfirmasi. Untuk pertanyaan mengenai kunjungan atau gerai, silakan gunakan situs merek terkait atau hubungi gerai melalui telepon.",
+      "Untuk pertanyaan tentang menu atau jam operasional, gunakan situs resmi, Facebook masing-masing merek, atau nomor telepon dalam daftar gerai.",
   },
   labels: {
     home: "Beranda",
@@ -251,7 +254,7 @@ export const idContent = {
       {
         id: "zhimayouzi-zhubei",
         brandId: "zhimayouzi",
-        brandName: "芝麻有籽 / Zhimayouzi",
+        brandName: "芝麻柚子",
         name: "竹北店 / Zhubei",
         address: "新竹縣竹北市光明一路490號",
         phone: "03-558-7360",
