@@ -421,6 +421,7 @@ address {
 .brand-link {
   gap: 1.25rem;
   border-bottom: 1px solid currentColor;
+  white-space: nowrap;
 }
 
 .text-link:hover,
