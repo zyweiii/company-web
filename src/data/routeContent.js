@@ -43,7 +43,7 @@ export const routeContent = {
       newsTitle: "菜單、門市與品牌官方資訊",
       closingTitle: "查看門市地址、電話與營業時間",
       closingBody:
-        "據點頁列出五處可核對完整地址與電話的門市；有好多籽－新豐店請由官方 Facebook 查看店務資訊。臨時營業異動以各品牌公告為準。",
+        "據點頁列出六處營運門市的地址、電話與一般營業資訊；臨時營業異動請以各品牌最新公告為準。",
     },
     pageIntro: {
       about: {
@@ -60,7 +60,7 @@ export const routeContent = {
       },
       locations: {
         kicker: "據點資訊",
-        title: "五處門市的地址、電話與營業時間。",
+        title: "六處門市的地址、電話與一般營業資訊。",
         body:
           "據點頁列出有籽義麵三處門市與芝麻有籽兩處門市，可依品牌篩選；有好多籽－新豐店資訊請見官方 Facebook。",
       },
@@ -219,7 +219,7 @@ export const routeContent = {
       newsTitle: "Menus, locations, and official brand information",
       closingTitle: "Find restaurant addresses, telephone numbers, and opening hours",
       closingBody:
-        "The locations page lists five restaurants with verified addresses and telephone numbers. For 有好多籽－新豐店, use the official Facebook page. Temporary opening changes are announced by each brand.",
+        "The locations page lists all six operating restaurants with addresses, phone numbers and regular opening information. Check each brand’s latest notice for temporary changes.",
     },
     pageIntro: {
       about: {
@@ -236,7 +236,7 @@ export const routeContent = {
       },
       locations: {
         kicker: "Locations",
-        title: "Addresses, telephone numbers, and opening hours for five restaurants.",
+        title: "Addresses, phone numbers and regular opening information for six restaurants.",
         body:
           "The directory covers three Yoozi Pasta restaurants and two Zhimayouzi restaurants, with filters by brand. See official Facebook for 有好多籽－新豐店.",
       },
