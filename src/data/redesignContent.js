@@ -7,8 +7,8 @@
  */
 
 export const company = Object.freeze({
-  displayName: "餐飲有限公司",
-  isPlaceholderName: true,
+  displayName: "國宸餐飲",
+  isPlaceholderName: false,
 });
 
 export const locales = Object.freeze([
@@ -319,7 +319,7 @@ export const siteMetrics = Object.freeze({
 const rawCopyByLocale = {
   "zh-TW": {
     meta: {
-      title: "餐飲有限公司｜旗下品牌與門市資訊",
+      title: "國宸餐飲｜旗下品牌與門市資訊",
       description:
         "從有籽義麵、芝麻有籽到有好多籽，查看餐點特色、門市地址、電話、營業時間與品牌最新公告。",
     },
@@ -374,7 +374,7 @@ const rawCopyByLocale = {
         eyebrow: "新竹・桃園餐飲據點",
         title: "今天想吃義式湯麵、日式豬排，還是來一份暖心烏龍麵？",
         body:
-          "餐飲有限公司旗下共有 {brandCount} 個品牌、{locationCount} 間營運門市，分布於新竹市、新竹縣與桃園市。從這裡查看餐點特色、找門市，或前往各品牌官方管道確認最新公告。",
+          "國宸餐飲旗下共有 {brandCount} 個品牌、{locationCount} 間營運門市，分布於新竹市、新竹縣與桃園市。從這裡查看餐點特色、找門市，或前往各品牌官方管道確認最新公告。",
         primaryAction: "認識旗下品牌",
         secondaryAction: "找一間門市",
         brandsHeading: "{brandCount} 種不同的用餐選擇",
@@ -508,7 +508,7 @@ const rawCopyByLocale = {
 
   en: {
     meta: {
-      title: "餐飲有限公司 | Restaurant brands and locations",
+      title: "國宸餐飲 | Restaurant brands and locations",
       description:
         "Explore Yoozi Pasta, Zhimayouzi and 有好多籽, with verified menus, addresses, phone numbers, opening information and brand updates.",
     },
@@ -563,7 +563,7 @@ const rawCopyByLocale = {
         eyebrow: "Restaurants in Hsinchu and Taoyuan",
         title: "Soup pasta, Japanese tonkatsu, or a warm bowl of udon—what sounds good today?",
         body:
-          "餐飲有限公司 operates {brandCount} brands and {locationCount} restaurants across Hsinchu City, Hsinchu County and Taoyuan City. Explore the food, find a nearby location or check each brand’s official channel before you visit.",
+          "國宸餐飲 operates {brandCount} brands and {locationCount} restaurants across Hsinchu City, Hsinchu County and Taoyuan City. Explore the food, find a nearby location or check each brand’s official channel before you visit.",
         primaryAction: "Explore our brands",
         secondaryAction: "Find a location",
         brandsHeading: "{brandCount} different ways to dine",
@@ -697,7 +697,7 @@ const rawCopyByLocale = {
 
   ja: {
     meta: {
-      title: "餐飲有限公司｜飲食ブランド・店舗情報",
+      title: "國宸餐飲｜飲食ブランド・店舗情報",
       description:
         "有籽義麵、芝麻有籽、有好多籽の料理、店舗、営業時間、公式情報をご案内します。",
     },
@@ -752,7 +752,7 @@ const rawCopyByLocale = {
         eyebrow: "新竹・桃園のレストラン",
         title: "スープパスタ、とんかつ、それとも温かいうどん。今日は何を食べますか？",
         body:
-          "餐飲有限公司は{brandCount}ブランド、{locationCount}店舗を新竹市・新竹県・桃園市で運営しています。料理を選び、お近くの店舗を探し、来店前にブランドの公式情報をご確認いただけます。",
+          "國宸餐飲は{brandCount}ブランド、{locationCount}店舗を新竹市・新竹県・桃園市で運営しています。料理を選び、お近くの店舗を探し、来店前にブランドの公式情報をご確認いただけます。",
         primaryAction: "ブランドを見る",
         secondaryAction: "店舗を探す",
         brandsHeading: "{brandCount}ブランドの異なる味わい",
@@ -886,7 +886,7 @@ const rawCopyByLocale = {
 
   ko: {
     meta: {
-      title: "餐飲有限公司｜외식 브랜드 및 매장 정보",
+      title: "國宸餐飲｜외식 브랜드 및 매장 정보",
       description:
         "有籽義麵, 芝麻有籽, 有好多籽의 음식, 매장, 영업시간 및 공식 정보를 확인하세요.",
     },
@@ -941,7 +941,7 @@ const rawCopyByLocale = {
         eyebrow: "신주·타오위안의 레스토랑",
         title: "수프 파스타, 일본식 돈가스, 따뜻한 우동 중 오늘은 무엇이 당기나요?",
         body:
-          "餐飲有限公司는 신주시, 신주현, 타오위안시에서 {brandCount}개 브랜드와 {locationCount}개 매장을 운영합니다. 메뉴를 살펴보고 가까운 매장을 찾거나 방문 전 브랜드 공식 공지를 확인할 수 있습니다.",
+          "國宸餐飲는 신주시, 신주현, 타오위안시에서 {brandCount}개 브랜드와 {locationCount}개 매장을 운영합니다. 메뉴를 살펴보고 가까운 매장을 찾거나 방문 전 브랜드 공식 공지를 확인할 수 있습니다.",
         primaryAction: "브랜드 살펴보기",
         secondaryAction: "매장 찾기",
         brandsHeading: "{brandCount}개 브랜드의 서로 다른 메뉴",
@@ -1075,7 +1075,7 @@ const rawCopyByLocale = {
 
   vi: {
     meta: {
-      title: "餐飲有限公司｜Thương hiệu và cửa hàng",
+      title: "國宸餐飲｜Thương hiệu và cửa hàng",
       description:
         "Khám phá món ăn, cửa hàng, giờ hoạt động và thông tin chính thức của 有籽義麵, 芝麻有籽 và 有好多籽.",
     },
@@ -1130,7 +1130,7 @@ const rawCopyByLocale = {
         eyebrow: "Nhà hàng tại Hsinchu và Taoyuan",
         title: "Mì Ý trong nước dùng, thịt heo chiên xù kiểu Nhật hay một tô udon nóng cho hôm nay?",
         body:
-          "餐飲有限公司 vận hành {brandCount} thương hiệu và {locationCount} cửa hàng tại thành phố Hsinchu, huyện Hsinchu và thành phố Taoyuan. Tại đây bạn có thể xem món ăn, tìm cửa hàng gần nhất và kiểm tra thông báo chính thức trước khi đến.",
+          "國宸餐飲 vận hành {brandCount} thương hiệu và {locationCount} cửa hàng tại thành phố Hsinchu, huyện Hsinchu và thành phố Taoyuan. Tại đây bạn có thể xem món ăn, tìm cửa hàng gần nhất và kiểm tra thông báo chính thức trước khi đến.",
         primaryAction: "Khám phá thương hiệu",
         secondaryAction: "Tìm cửa hàng",
         brandsHeading: "{brandCount} lựa chọn ẩm thực khác nhau",
@@ -1264,7 +1264,7 @@ const rawCopyByLocale = {
 
   id: {
     meta: {
-      title: "餐飲有限公司｜Merek dan gerai restoran",
+      title: "國宸餐飲｜Merek dan gerai restoran",
       description:
         "Jelajahi makanan, gerai, jam operasional, dan informasi resmi 有籽義麵, 芝麻有籽, dan 有好多籽.",
     },
@@ -1319,7 +1319,7 @@ const rawCopyByLocale = {
         eyebrow: "Restoran di Hsinchu dan Taoyuan",
         title: "Pasta berkuah, tonkatsu Jepang, atau semangkuk udon hangat untuk hari ini?",
         body:
-          "餐飲有限公司 mengoperasikan {brandCount} merek dan {locationCount} gerai di Kota Hsinchu, Kabupaten Hsinchu, dan Kota Taoyuan. Lihat pilihan makanan, temukan gerai terdekat, atau periksa pengumuman resmi sebelum berkunjung.",
+          "國宸餐飲 mengoperasikan {brandCount} merek dan {locationCount} gerai di Kota Hsinchu, Kabupaten Hsinchu, dan Kota Taoyuan. Lihat pilihan makanan, temukan gerai terdekat, atau periksa pengumuman resmi sebelum berkunjung.",
         primaryAction: "Kenali merek kami",
         secondaryAction: "Temukan gerai",
         brandsHeading: "{brandCount} pilihan bersantap yang berbeda",

@@ -28,7 +28,7 @@ export const routeContent = {
     home: {
       heroTitle: "義式湯麵、日式豬排，從新竹到桃園的三個餐飲品牌。",
       heroBody:
-        "餐飲有限公司旗下有籽義麵、芝麻有籽與有好多籽，目前共有六處營運門市，分布於新竹市、新竹縣與桃園市。",
+        "國宸餐飲旗下有籽義麵、芝麻有籽與有好多籽，目前共有六處營運門市，分布於新竹市、新竹縣與桃園市。",
       primaryCta: { label: "認識旗下品牌", to: "/brands" },
       secondaryCta: { label: "查看據點資訊", to: "/locations" },
       ticker: ["3 個餐飲品牌", "6 處營運門市", "5 處完整據點資料"],
@@ -157,7 +157,7 @@ export const routeContent = {
     privacy: {
       scopeLabel: "適用於目前網站版本",
       intro:
-        "本說明適用於餐飲有限公司官方網站目前提供的靜態內容、品牌外部連結與門市地圖連結。",
+        "本說明適用於國宸餐飲官方網站目前提供的靜態內容、品牌外部連結與門市地圖連結。",
       sections: [
         {
           title: "本站目前不主動蒐集的資料",
@@ -204,7 +204,7 @@ export const routeContent = {
     home: {
       heroTitle: "Soup pasta and Japanese pork cutlets, served by three brands across Hsinchu and Taoyuan.",
       heroBody:
-        "餐飲有限公司 operates Yoozi Pasta, Zhimayouzi, and 有好多籽, with six restaurants across Hsinchu City, Hsinchu County, and Taoyuan City.",
+        "國宸餐飲 operates Yoozi Pasta, Zhimayouzi, and 有好多籽, with six restaurants across Hsinchu City, Hsinchu County, and Taoyuan City.",
       primaryCta: { label: "Explore our brands", to: "/brands" },
       secondaryCta: { label: "Find a location", to: "/locations" },
       ticker: ["3 restaurant brands", "6 operating restaurants", "5 detailed location listings"],
@@ -332,7 +332,7 @@ export const routeContent = {
     privacy: {
       scopeLabel: "Applies to the current version of this website",
       intro:
-        "This notice applies to the static content, external brand links, and restaurant map links currently provided by the 餐飲有限公司 corporate website.",
+        "This notice applies to the static content, external brand links, and restaurant map links currently provided by the 國宸餐飲 corporate website.",
       sections: [
         {
           title: "Information this website does not actively collect",
@@ -379,7 +379,7 @@ export const routeContent = {
     home: {
       heroTitle: "スープパスタととんかつ。新竹・桃園で展開する3ブランド。",
       heroBody:
-        "餐飲有限公司は、有籽義麵、芝麻有籽、有好多籽の3ブランドを運営し、新竹市・新竹県・桃園市に計6店舗を展開しています。",
+        "國宸餐飲は、有籽義麵、芝麻有籽、有好多籽の3ブランドを運営し、新竹市・新竹県・桃園市に計6店舗を展開しています。",
       primaryCta: { label: "ブランドを見る", to: "/brands" },
       secondaryCta: { label: "店舗を探す", to: "/locations" },
       ticker: ["飲食ブランド 3", "営業店舗 6", "詳細掲載店舗 5"],
@@ -507,7 +507,7 @@ export const routeContent = {
     privacy: {
       scopeLabel: "現在のサイト版に適用",
       intro:
-        "本説明は、餐飲有限公司の公式サイトが現在提供している静的コンテンツ、ブランド外部リンク、店舗地図リンクに適用されます。",
+        "本説明は、國宸餐飲の公式サイトが現在提供している静的コンテンツ、ブランド外部リンク、店舗地図リンクに適用されます。",
       sections: [
         {
           title: "現在、当サイトが積極的に収集しない情報",
@@ -554,7 +554,7 @@ export const routeContent = {
     home: {
       heroTitle: "수프 파스타와 일본식 돈가스, 신주와 타오위안의 세 외식 브랜드.",
       heroBody:
-        "餐飲有限公司는 有籽義麵, 芝麻有籽, 有好多籽 세 브랜드와 신주시, 신주현, 타오위안시에 있는 6개 매장을 운영합니다.",
+        "國宸餐飲는 有籽義麵, 芝麻有籽, 有好多籽 세 브랜드와 신주시, 신주현, 타오위안시에 있는 6개 매장을 운영합니다.",
       primaryCta: { label: "브랜드 살펴보기", to: "/brands" },
       secondaryCta: { label: "매장 찾기", to: "/locations" },
       ticker: ["외식 브랜드 3개", "운영 매장 6곳", "상세 안내 매장 5곳"],
@@ -682,7 +682,7 @@ export const routeContent = {
     privacy: {
       scopeLabel: "현재 웹사이트 버전에 적용",
       intro:
-        "이 안내는 餐飲有限公司 공식 웹사이트가 현재 제공하는 정적 콘텐츠, 외부 브랜드 링크, 매장 지도 링크에 적용됩니다.",
+        "이 안내는 國宸餐飲 공식 웹사이트가 현재 제공하는 정적 콘텐츠, 외부 브랜드 링크, 매장 지도 링크에 적용됩니다.",
       sections: [
         {
           title: "현재 웹사이트가 능동적으로 수집하지 않는 정보",
@@ -729,7 +729,7 @@ export const routeContent = {
     home: {
       heroTitle: "Mì Ý dạng súp và thịt heo chiên kiểu Nhật từ ba thương hiệu tại Tân Trúc và Đào Viên.",
       heroBody:
-        "餐飲有限公司 vận hành ba thương hiệu 有籽義麵, 芝麻有籽 và 有好多籽, với tổng cộng sáu cửa hàng tại thành phố Tân Trúc, huyện Tân Trúc và thành phố Đào Viên.",
+        "國宸餐飲 vận hành ba thương hiệu 有籽義麵, 芝麻有籽 và 有好多籽, với tổng cộng sáu cửa hàng tại thành phố Tân Trúc, huyện Tân Trúc và thành phố Đào Viên.",
       primaryCta: { label: "Khám phá thương hiệu", to: "/brands" },
       secondaryCta: { label: "Tìm địa điểm", to: "/locations" },
       ticker: ["3 thương hiệu ẩm thực", "6 cửa hàng đang hoạt động", "5 cửa hàng có thông tin chi tiết"],
@@ -857,7 +857,7 @@ export const routeContent = {
     privacy: {
       scopeLabel: "Áp dụng cho phiên bản website hiện tại",
       intro:
-        "Thông báo này áp dụng cho nội dung tĩnh, liên kết ngoài đến thương hiệu và liên kết bản đồ cửa hàng hiện có trên website chính thức của 餐飲有限公司.",
+        "Thông báo này áp dụng cho nội dung tĩnh, liên kết ngoài đến thương hiệu và liên kết bản đồ cửa hàng hiện có trên website chính thức của 國宸餐飲.",
       sections: [
         {
           title: "Thông tin website hiện không chủ động thu thập",
@@ -904,7 +904,7 @@ export const routeContent = {
     home: {
       heroTitle: "Pasta berkuah dan tonkatsu Jepang dari tiga merek di Hsinchu dan Taoyuan.",
       heroBody:
-        "餐飲有限公司 mengoperasikan tiga merek—有籽義麵, 芝麻有籽, dan 有好多籽—dengan enam gerai di Kota Hsinchu, Kabupaten Hsinchu, dan Kota Taoyuan.",
+        "國宸餐飲 mengoperasikan tiga merek—有籽義麵, 芝麻有籽, dan 有好多籽—dengan enam gerai di Kota Hsinchu, Kabupaten Hsinchu, dan Kota Taoyuan.",
       primaryCta: { label: "Jelajahi merek", to: "/brands" },
       secondaryCta: { label: "Cari lokasi", to: "/locations" },
       ticker: ["3 merek kuliner", "6 gerai beroperasi", "5 gerai dengan informasi lengkap"],
@@ -1032,7 +1032,7 @@ export const routeContent = {
     privacy: {
       scopeLabel: "Berlaku untuk versi situs saat ini",
       intro:
-        "Pemberitahuan ini berlaku untuk konten statis, tautan eksternal merek, dan tautan peta gerai yang tersedia di situs resmi 餐飲有限公司.",
+        "Pemberitahuan ini berlaku untuk konten statis, tautan eksternal merek, dan tautan peta gerai yang tersedia di situs resmi 國宸餐飲.",
       sections: [
         {
           title: "Informasi yang saat ini tidak dikumpulkan secara aktif",

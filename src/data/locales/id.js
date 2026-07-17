@@ -144,9 +144,9 @@ export const idEditorial = {
 
 export const idContent = {
   meta: {
-    title: "餐飲有限公司｜Informasi Merek Restoran dan Gerai",
+    title: "國宸餐飲｜Informasi Merek Restoran dan Gerai",
     description:
-      "餐飲有限公司 mengoperasikan 有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽. Temukan situs resmi, informasi gerai, dan perkembangan terbaru; situs serta materi lengkap 有好多籽 akan ditambahkan kemudian.",
+      "國宸餐飲 mengoperasikan 有籽義麵 Yoozi Pasta, 芝麻有籽 Zhimayouzi, dan 有好多籽. Temukan situs resmi, informasi gerai, dan perkembangan terbaru; situs serta materi lengkap 有好多籽 akan ditambahkan kemudian.",
   },
   accessibility: {
     skipToContent: "Langsung ke konten utama",
@@ -381,7 +381,7 @@ export const idContent = {
     ],
   },
   legal: {
-    legalName: "餐飲有限公司",
+    legalName: "國宸餐飲",
     businessRegistrationNumber: {
       value: null,
       label: "Nomor registrasi usaha menunggu konfirmasi",
@@ -397,7 +397,7 @@ export const idContent = {
     },
     disclaimer:
       "Selama pengembangan, situs ini menggunakan nama perusahaan sementara, media pengganti, dan draf konten. Informasi terbaru mengenai merek dan gerai harus diperiksa melalui pengumuman resmi masing-masing merek.",
-    copyrightOwner: "餐飲有限公司",
+    copyrightOwner: "國宸餐飲",
   },
   footer: {
     brandHeading: "Merek Kami",

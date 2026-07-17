@@ -213,7 +213,7 @@ export function HomePage({ brands, locale, media, newWindowLabel, route }) {
     <>
       <section className="home-hero section-shell">
         <Reveal className="home-hero__copy">
-          <span className="page-kicker">餐飲有限公司 / TAIWAN</span>
+          <span className="page-kicker">國宸餐飲 / TAIWAN</span>
           <h1>{route.home.heroTitle}</h1>
           <p>{route.home.heroBody}</p>
           <div className="hero-actions">

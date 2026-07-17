@@ -138,9 +138,9 @@ export const koEditorial = {
 
 export const koContent = {
   meta: {
-    title: "餐飲有限公司｜외식 브랜드 및 매장 정보",
+    title: "國宸餐飲｜외식 브랜드 및 매장 정보",
     description:
-      "餐飲有限公司가 운영하는 有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽의 공식 웹사이트와 매장 정보, 회사의 최신 현황을 확인하세요. 有好多籽의 공식 웹사이트와 상세 자료는 추후 추가됩니다.",
+      "國宸餐飲가 운영하는 有籽義麵 Yoozi Pasta, 芝麻有籽, 有好多籽의 공식 웹사이트와 매장 정보, 회사의 최신 현황을 확인하세요. 有好多籽의 공식 웹사이트와 상세 자료는 추후 추가됩니다.",
   },
   accessibility: {
     skipToContent: "본문으로 바로가기",
@@ -343,7 +343,7 @@ export const koContent = {
     ],
   },
   legal: {
-    legalName: "餐飲有限公司",
+    legalName: "國宸餐飲",
     businessRegistrationNumber: { value: null, label: "사업자 등록번호 확인 중" },
     headquartersAddress: { value: null, label: "본사 주소 확인 중" },
     privacyPolicy: {
@@ -353,7 +353,7 @@ export const koContent = {
     },
     disclaimer:
       "이 웹사이트는 제작 기간 동안 임시 회사명과 대체 이미지, 초안 문구를 사용합니다. 브랜드와 매장의 최신 정보는 각 브랜드의 공식 안내를 확인해 주세요.",
-    copyrightOwner: "餐飲有限公司",
+    copyrightOwner: "國宸餐飲",
   },
   footer: {
     brandHeading: "브랜드",

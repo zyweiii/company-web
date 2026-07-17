@@ -14,8 +14,8 @@ export const siteContent = {
     { code: "id", label: "Bahasa Indonesia", shortLabel: "ID", htmlLang: "id" },
   ],
   company: {
-    displayName: "餐飲有限公司",
-    legalName: "餐飲有限公司",
+    displayName: "國宸餐飲",
+    legalName: "國宸餐飲",
     establishedAt: null,
     businessRegistrationNumber: null,
     headquartersAddress: null,
@@ -28,9 +28,9 @@ export const siteContent = {
     id: idContent,
     "zh-TW": {
       meta: {
-        title: "餐飲有限公司｜餐飲品牌與門市資訊",
+        title: "國宸餐飲｜餐飲品牌與門市資訊",
         description:
-          "餐飲有限公司旗下營運品牌包含有籽義麵、芝麻有籽與有好多籽。查看品牌官網、門市資訊與公司最新進度。",
+          "國宸餐飲旗下營運品牌包含有籽義麵、芝麻有籽與有好多籽。查看品牌官網、門市資訊與公司最新進度。",
       },
       accessibility: {
         skipToContent: "跳到主要內容",
@@ -50,7 +50,7 @@ export const siteContent = {
         eyebrow: "三個品牌，一件事：把每一餐好好完成",
         title: "從備料、出餐到招呼客人，餐廳的日常就是我們的工作。",
         description:
-          "餐飲有限公司彙整有籽義麵、芝麻有籽與有好多籽之品牌與據點資訊。菜單、訂位及各店最新公告，請以品牌官網或品牌正式公告為準。",
+          "國宸餐飲彙整有籽義麵、芝麻有籽與有好多籽之品牌與據點資訊。菜單、訂位及各店最新公告，請以品牌官網或品牌正式公告為準。",
         primaryAction: { label: "認識旗下品牌", href: "/brands" },
         secondaryAction: { label: "查看門市資訊", href: "/locations" },
         mediaAlt: "餐桌上的餐點與用餐空間；正式集團形象照待補",
@@ -62,10 +62,10 @@ export const siteContent = {
       },
       about: {
         id: "about",
-        eyebrow: "關於餐飲有限公司",
+        eyebrow: "關於國宸餐飲",
         title: "先把品牌、門市與聯絡資訊說清楚。",
         paragraphs: [
-          "餐飲有限公司為本網站建置期間使用的暫定公司名稱。正式公司名稱、成立年份、統一編號與總公司地址，均待確認後更新。",
+          "國宸餐飲為旗下品牌的營運公司；成立年份、統一編號與總公司地址，將於資料確認後更新。",
           "目前網站先集中整理旗下品牌入口、已提供的門市資料、營運內容初稿與人才資訊，讓顧客、合作夥伴與求職者能找到正確的下一步。",
         ],
         commitments: [
@@ -288,7 +288,7 @@ export const siteContent = {
           {
             id: "corporate-site",
             category: "公司網站",
-            title: "餐飲有限公司官方網站建置中",
+            title: "國宸餐飲官方網站建置中",
             summary: "公司正式資料、品牌授權素材與聯絡窗口確認後將逐步更新。",
             date: null,
             status: "建置中",
@@ -335,13 +335,13 @@ export const siteContent = {
         ],
       },
       legal: {
-        legalName: "餐飲有限公司",
+        legalName: "國宸餐飲",
         businessRegistrationNumber: { value: null, label: "統一編號待確認" },
         headquartersAddress: { value: null, label: "總公司地址待確認" },
         privacyPolicy: { href: null, label: "隱私權政策內容待確認", status: "pending" },
         disclaimer:
-          "本網站建置期間使用暫定公司名稱、占位圖與內容初稿；品牌與門市即時資訊請以各品牌正式公告為準。",
-        copyrightOwner: "餐飲有限公司",
+          "本網站部分公司資料與內容仍待確認；品牌與門市即時資訊請以各品牌正式公告為準。",
+        copyrightOwner: "國宸餐飲",
       },
       footer: {
         brandHeading: "旗下品牌",
@@ -353,9 +353,9 @@ export const siteContent = {
 
     en: {
       meta: {
-        title: "餐飲有限公司 | Restaurant Brands and Store Information",
+        title: "國宸餐飲 | Restaurant Brands and Store Information",
         description:
-          "餐飲有限公司 operates Yoozi Pasta, Zhimayouzi, and 有好多籽. Find official brand websites, supplied store details, and company updates.",
+          "國宸餐飲 operates Yoozi Pasta, Zhimayouzi, and 有好多籽. Find official brand websites, supplied store details, and company updates.",
       },
       accessibility: {
         skipToContent: "Skip to main content",
@@ -375,7 +375,7 @@ export const siteContent = {
         eyebrow: "Three brands, one practical focus: serving each meal well",
         title: "Preparation, cooking, and guest service make up the work of every day.",
         description:
-          "餐飲有限公司 gathers brand and store information for Yoozi Pasta, Zhimayouzi, and 有好多籽. Please use each brand website or official brand notices for current menus, reservations, and store information.",
+          "國宸餐飲 gathers brand and store information for Yoozi Pasta, Zhimayouzi, and 有好多籽. Please use each brand website or official brand notices for current menus, reservations, and store information.",
         primaryAction: { label: "Explore our brands", href: "/brands" },
         secondaryAction: { label: "View store information", href: "/locations" },
         mediaAlt: "Food on a dining table; final group photography is pending",
@@ -387,10 +387,10 @@ export const siteContent = {
       },
       about: {
         id: "about",
-        eyebrow: "About 餐飲有限公司",
+        eyebrow: "About 國宸餐飲",
         title: "Clear brand, store, and contact information comes first.",
         paragraphs: [
-          "餐飲有限公司 is a temporary company name used while this website is being developed. The final company name, founding year, business registration number, and headquarters address have not yet been confirmed.",
+          "國宸餐飲 is the operating company behind the group’s restaurant brands. Its founding year, business registration number, and headquarters address will be added after verification.",
           "For now, this site provides direct routes to each brand, the store details supplied for publication, a draft view of daily operations, and transparent career information.",
         ],
         commitments: [
@@ -614,7 +614,7 @@ export const siteContent = {
           {
             id: "corporate-site",
             category: "Company website",
-            title: "餐飲有限公司 website in development",
+            title: "國宸餐飲 website in development",
             summary: "Confirmed company facts, approved brand media, and contact channels will be added as they become available.",
             date: null,
             status: "In development",
@@ -661,13 +661,13 @@ export const siteContent = {
         ],
       },
       legal: {
-        legalName: "餐飲有限公司",
+        legalName: "國宸餐飲",
         businessRegistrationNumber: { value: null, label: "Business registration number pending" },
         headquartersAddress: { value: null, label: "Headquarters address pending" },
         privacyPolicy: { href: null, label: "Privacy policy content pending", status: "pending" },
         disclaimer:
-          "This development site uses a temporary company name, placeholder media, and draft copy. Current brand and store information should be checked against each brand's official notices.",
-        copyrightOwner: "餐飲有限公司",
+          "Some company details and content on this site are still being verified. Current brand and store information should be checked against each brand's official notices.",
+        copyrightOwner: "國宸餐飲",
       },
       footer: {
         brandHeading: "Brands",

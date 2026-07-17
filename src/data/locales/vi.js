@@ -142,9 +142,9 @@ export const viEditorial = {
 
 export const viContent = {
   meta: {
-    title: "餐飲有限公司｜Thông tin thương hiệu và cửa hàng",
+    title: "國宸餐飲｜Thông tin thương hiệu và cửa hàng",
     description:
-      "餐飲有限公司 vận hành 有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽. Xem website chính thức, thông tin cửa hàng và tiến độ mới nhất; website cùng tư liệu đầy đủ của 有好多籽 sẽ được bổ sung sau.",
+      "國宸餐飲 vận hành 有籽義麵 Yoozi Pasta, 芝麻有籽 và 有好多籽. Xem website chính thức, thông tin cửa hàng và tiến độ mới nhất; website cùng tư liệu đầy đủ của 有好多籽 sẽ được bổ sung sau.",
   },
   accessibility: {
     skipToContent: "Chuyển đến nội dung chính",
@@ -381,7 +381,7 @@ export const viContent = {
     ],
   },
   legal: {
-    legalName: "餐飲有限公司",
+    legalName: "國宸餐飲",
     businessRegistrationNumber: {
       value: null,
       label: "Mã số đăng ký kinh doanh đang chờ xác nhận",
@@ -397,7 +397,7 @@ export const viContent = {
     },
     disclaimer:
       "Trong thời gian xây dựng, website sử dụng tên công ty tạm thời, hình ảnh giữ chỗ và nội dung bản thảo. Thông tin mới nhất về thương hiệu và cửa hàng cần được đối chiếu với thông báo chính thức của từng thương hiệu.",
-    copyrightOwner: "餐飲有限公司",
+    copyrightOwner: "國宸餐飲",
   },
   footer: {
     brandHeading: "Thương hiệu",
