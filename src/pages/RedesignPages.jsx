@@ -17,6 +17,7 @@ const experienceText = Object.freeze({
     officialMenu: "官方菜單",
     recentHeading: "品牌動態",
     recentIntro: "從新店營業資訊、菜單更新到人才招募，整理旗下品牌近期消息。",
+    liveFeedNote: "以下內容由 Facebook 官方動態嵌入自動更新；載入後，瀏覽器會直接連線至 Meta。",
     viewAllUpdates: "查看全部動態",
     locationEyebrow: "新竹・桃園",
     locationHeading: "找到今天想吃的那一間。",
@@ -43,6 +44,7 @@ const experienceText = Object.freeze({
     officialMenu: "Official menu",
     recentHeading: "What is happening in our restaurants",
     recentIntro: "Store openings, menu updates and recruitment news from our restaurant brands.",
+    liveFeedNote: "These official Facebook timelines update automatically. Loading them connects your browser directly to Meta.",
     viewAllUpdates: "View all updates",
     locationEyebrow: "Hsinchu · Taoyuan",
     locationHeading: "Find the restaurant for today.",
@@ -69,6 +71,7 @@ const experienceText = Object.freeze({
     officialMenu: "公式メニュー",
     recentHeading: "お店からのお知らせ",
     recentIntro: "新店舗の営業、メニュー更新、採用情報など、各ブランドの最新情報をお届けします。",
+    liveFeedNote: "以下のFacebook公式タイムラインは自動更新されます。読み込み時にブラウザーからMetaへ直接接続します。",
     viewAllUpdates: "すべてのお知らせ",
     locationEyebrow: "新竹・桃園",
     locationHeading: "今日行きたい一軒を見つける。",
@@ -95,6 +98,7 @@ const experienceText = Object.freeze({
     officialMenu: "공식 메뉴",
     recentHeading: "매장의 최근 소식",
     recentIntro: "신규 매장 영업, 메뉴 업데이트, 채용 등 브랜드의 최근 소식을 전합니다.",
+    liveFeedNote: "아래 공식 Facebook 타임라인은 자동으로 갱신됩니다. 로드하면 브라우저가 Meta에 직접 연결됩니다.",
     viewAllUpdates: "전체 소식 보기",
     locationEyebrow: "신주・타오위안",
     locationHeading: "오늘 가고 싶은 매장을 찾아보세요.",
@@ -121,6 +125,7 @@ const experienceText = Object.freeze({
     officialMenu: "Thực đơn chính thức",
     recentHeading: "Chuyện mới ở cửa hàng",
     recentIntro: "Tin mới về cửa hàng, cập nhật thực đơn và tuyển dụng từ các thương hiệu của chúng tôi.",
+    liveFeedNote: "Các dòng thời gian Facebook chính thức bên dưới tự động cập nhật. Khi tải, trình duyệt kết nối trực tiếp tới Meta.",
     viewAllUpdates: "Xem tất cả thông tin",
     locationEyebrow: "Hsinchu・Taoyuan",
     locationHeading: "Tìm cửa hàng phù hợp cho hôm nay.",
@@ -147,6 +152,7 @@ const experienceText = Object.freeze({
     officialMenu: "Menu resmi",
     recentHeading: "Kabar terbaru dari gerai",
     recentIntro: "Kabar terbaru tentang gerai, pembaruan menu, dan rekrutmen dari merek kami.",
+    liveFeedNote: "Linimasa Facebook resmi berikut diperbarui otomatis. Saat dimuat, browser terhubung langsung ke Meta.",
     viewAllUpdates: "Lihat semua informasi",
     locationEyebrow: "Hsinchu・Taoyuan",
     locationHeading: "Temukan gerai untuk hari ini.",
@@ -163,41 +169,134 @@ const experienceText = Object.freeze({
   },
 });
 
+const careerSourceText = Object.freeze({
+  "zh-TW": {
+    syncEyebrow: "即時職缺",
+    syncHeading: "家岑譽餐飲體系目前開放職缺",
+    syncBody:
+      "以下職缺由 1111 人力銀行官方同步頁即時提供；職稱、地點、待遇與更新日期以人力平台內容為準。",
+    openAll: "前往 1111 查看全部職缺",
+    otherHeading: "其他徵才平台",
+    employerLabel: "刊登公司",
+    brandsLabel: "相關品牌",
+    openPlatform: "查看平台職缺",
+    relationNote:
+      "104 上的相關品牌職缺目前由「永緹商行」刊登；此處只依公開徵才頁呈現招募關聯，不作公司法律關係判定。",
+    embeddedLanguage: "職缺同步內容由 1111 人力銀行提供，以原始中文顯示。",
+    iframeTitle: "家岑譽餐飲有限公司在 1111 人力銀行的即時職缺",
+  },
+  en: {
+    syncEyebrow: "Live openings",
+    syncHeading: "Current openings across the Jia Cen Yu restaurant group",
+    syncBody:
+      "The listings below are provided live through 1111 Job Bank's official job-sync page. Titles, locations, pay and update dates are controlled by the platform.",
+    openAll: "View all jobs on 1111",
+    otherHeading: "Other recruitment platforms",
+    employerLabel: "Listed by",
+    brandsLabel: "Related brands",
+    openPlatform: "View platform listings",
+    relationNote:
+      "Related brand openings on 104 are currently listed by 永緹商行. This page reports the public recruitment connection and does not assert a legal relationship between companies.",
+    embeddedLanguage: "The live 1111 listings are displayed in their original Chinese.",
+    iframeTitle: "Live 1111 Job Bank openings for 家岑譽餐飲有限公司",
+  },
+  ja: {
+    syncEyebrow: "募集中の求人",
+    syncHeading: "家岑譽餐飲グループの現在の求人",
+    syncBody:
+      "以下は1111人力銀行の公式求人同期ページからリアルタイムで表示されます。職種、勤務地、給与、更新日は求人サイトの情報をご確認ください。",
+    openAll: "1111ですべての求人を見る",
+    otherHeading: "その他の求人サイト",
+    employerLabel: "掲載企業",
+    brandsLabel: "関連ブランド",
+    openPlatform: "求人を見る",
+    relationNote:
+      "104の関連ブランド求人は現在「永緹商行」名義で掲載されています。ここでは公開求人上の関連のみを示し、企業間の法的関係を断定しません。",
+    embeddedLanguage: "1111の同期求人は原文の中国語で表示されます。",
+    iframeTitle: "家岑譽餐飲有限公司の1111人力銀行リアルタイム求人",
+  },
+  ko: {
+    syncEyebrow: "실시간 채용",
+    syncHeading: "家岑譽餐飲 계열의 현재 채용 공고",
+    syncBody:
+      "아래 공고는 1111 인력은행의 공식 채용 동기화 페이지에서 실시간으로 제공됩니다. 직무, 지역, 급여와 갱신일은 해당 플랫폼 정보를 기준으로 합니다.",
+    openAll: "1111에서 전체 채용 보기",
+    otherHeading: "다른 채용 플랫폼",
+    employerLabel: "등록 회사",
+    brandsLabel: "관련 브랜드",
+    openPlatform: "플랫폼 채용 보기",
+    relationNote:
+      "104의 관련 브랜드 채용은 현재 「永緹商行」 명의로 등록되어 있습니다. 이 페이지는 공개 채용상의 연관성만 안내하며 회사 간 법적 관계를 단정하지 않습니다.",
+    embeddedLanguage: "1111의 실시간 채용 내용은 원문 중국어로 표시됩니다.",
+    iframeTitle: "家岑譽餐飲有限公司의 1111 인력은행 실시간 채용",
+  },
+  vi: {
+    syncEyebrow: "Vị trí đang tuyển",
+    syncHeading: "Các vị trí hiện mở trong hệ thống nhà hàng 家岑譽餐飲",
+    syncBody:
+      "Danh sách bên dưới được cập nhật trực tiếp qua trang đồng bộ việc làm chính thức của 1111. Chức danh, địa điểm, lương và ngày cập nhật do nền tảng quản lý.",
+    openAll: "Xem tất cả việc làm trên 1111",
+    otherHeading: "Nền tảng tuyển dụng khác",
+    employerLabel: "Đơn vị đăng tuyển",
+    brandsLabel: "Thương hiệu liên quan",
+    openPlatform: "Xem việc làm",
+    relationNote:
+      "Các vị trí thương hiệu liên quan trên 104 hiện do 永緹商行 đăng. Trang này chỉ trình bày mối liên hệ tuyển dụng công khai và không khẳng định quan hệ pháp lý giữa các công ty.",
+    embeddedLanguage: "Danh sách trực tiếp từ 1111 được hiển thị bằng tiếng Trung gốc.",
+    iframeTitle: "Việc làm trực tiếp của 家岑譽餐飲有限公司 trên 1111",
+  },
+  id: {
+    syncEyebrow: "Lowongan aktif",
+    syncHeading: "Lowongan terkini di jaringan restoran 家岑譽餐飲",
+    syncBody:
+      "Daftar berikut diperbarui langsung melalui halaman sinkronisasi resmi 1111 Job Bank. Jabatan, lokasi, gaji, dan tanggal pembaruan mengikuti informasi platform.",
+    openAll: "Lihat semua lowongan di 1111",
+    otherHeading: "Platform rekrutmen lain",
+    employerLabel: "Perusahaan pemasang",
+    brandsLabel: "Merek terkait",
+    openPlatform: "Lihat lowongan",
+    relationNote:
+      "Lowongan merek terkait di 104 saat ini dipasang oleh 永緹商行. Halaman ini hanya menunjukkan hubungan rekrutmen publik dan tidak menyatakan hubungan hukum antarbadan usaha.",
+    embeddedLanguage: "Daftar langsung dari 1111 ditampilkan dalam bahasa Tionghoa aslinya.",
+    iframeTitle: "Lowongan langsung 家岑譽餐飲有限公司 di 1111 Job Bank",
+  },
+});
+
 const privacyDetails = Object.freeze({
   "zh-TW": [
     { title: "本站目前提供的功能", body: "本站提供公司、品牌、門市及公開消息資訊，不設會員系統、聯絡表單、線上訂位、購物車或付款功能。" },
     { title: "主機與技術紀錄", body: "網站由 Render 提供靜態網頁服務。為傳送頁面、維持服務與資安防護，主機服務可能處理 IP 位址、瀏覽器類型、請求時間與錯誤紀錄等必要技術資料。" },
-    { title: "外部連結", body: "點選品牌官網、Facebook、Instagram、LINE、Google 地圖或徵才網站後，將由該外部服務依其隱私權政策處理資料；本站不會在頁面中直接嵌入社群貼文或追蹤元件。" },
+    { title: "外部連結與即時內容", body: "首頁與最新消息頁會載入 Facebook 官方動態，人才招募頁會載入 1111 人力銀行官方職缺同步頁；瀏覽器因此會直接連線至 Meta 與 1111，並依各服務的隱私權政策處理資料。" },
     { title: "內容更新", body: "本說明會依網站功能與實際使用服務調整。若未來新增表單、分析工具、訂位或付款功能，將先更新相應的資料處理說明。" },
   ],
   en: [
     { title: "Current site features", body: "This site provides company, brand, location and public update information. It has no accounts, contact forms, online booking, shopping cart or payment features." },
     { title: "Hosting and technical logs", body: "The site is served as a static website by Render. Its hosting service may process IP addresses, browser type, request time and error logs required to deliver and protect the service." },
-    { title: "External links", body: "Brand websites, social channels, Google Maps and recruitment pages apply their own privacy policies after you follow a link. This site does not embed social posts or tracking widgets." },
+    { title: "External links and live content", body: "The home and news pages load official Facebook timelines, while the careers page loads 1111 Job Bank’s official live-listings frame. Your browser therefore connects directly to Meta and 1111 under each service’s privacy policy." },
     { title: "Updates to this notice", body: "This notice will be updated when site features or services change. Any future forms, analytics, booking or payment features will be described before they are introduced." },
   ],
   ja: [
     { title: "現在のサイト機能", body: "会社、ブランド、店舗、公開情報を掲載しています。会員機能、問い合わせフォーム、オンライン予約、カート、決済機能はありません。" },
     { title: "ホスティングと技術記録", body: "Renderの静的サイトとして提供しています。配信と安全管理に必要なIPアドレス、ブラウザー種別、アクセス時刻、エラー記録が処理される場合があります。" },
-    { title: "外部リンク", body: "ブランドサイト、SNS、Googleマップ、求人サイトでは、リンク先サービスのプライバシーポリシーが適用されます。本サイトはSNS投稿や追跡ウィジェットを埋め込みません。" },
+    { title: "外部リンクとライブコンテンツ", body: "ホームとお知らせページはFacebook公式タイムラインを、採用ページは1111人力銀行の公式求人同期ページを読み込みます。ブラウザーからMetaと1111へ直接接続し、各サービスのプライバシーポリシーが適用されます。" },
     { title: "本説明の更新", body: "機能や利用サービスの変更に合わせて更新します。フォーム、アクセス解析、予約、決済を追加する場合は、事前に該当するデータ処理を説明します。" },
   ],
   ko: [
     { title: "현재 제공 기능", body: "회사, 브랜드, 매장 및 공개 소식을 안내하며 회원, 문의 양식, 온라인 예약, 장바구니 또는 결제 기능은 제공하지 않습니다." },
     { title: "호스팅과 기술 기록", body: "Render 정적 웹사이트로 제공됩니다. 서비스 전송과 보안을 위해 IP 주소, 브라우저 유형, 요청 시간, 오류 기록 등 필요한 기술 정보가 처리될 수 있습니다." },
-    { title: "외부 링크", body: "브랜드 웹사이트, 소셜 채널, Google 지도 및 채용 페이지에서는 각 서비스의 개인정보 처리방침이 적용됩니다. 이 사이트는 소셜 게시물이나 추적 위젯을 삽입하지 않습니다." },
+    { title: "외부 링크 및 실시간 콘텐츠", body: "홈과 소식 페이지는 공식 Facebook 타임라인을, 채용 페이지는 1111 인력은행의 공식 실시간 채용 프레임을 불러옵니다. 브라우저가 Meta와 1111에 직접 연결되며 각 서비스의 개인정보 처리방침이 적용됩니다." },
     { title: "안내 업데이트", body: "사이트 기능이나 사용 서비스가 바뀌면 이 안내도 갱신됩니다. 양식, 분석, 예약 또는 결제를 추가하기 전에 관련 데이터 처리 내용을 안내합니다." },
   ],
   vi: [
     { title: "Chức năng hiện có", body: "Website cung cấp thông tin công ty, thương hiệu, cửa hàng và tin công khai; không có tài khoản, biểu mẫu liên hệ, đặt chỗ trực tuyến, giỏ hàng hoặc thanh toán." },
     { title: "Lưu trữ và nhật ký kỹ thuật", body: "Website tĩnh được cung cấp qua Render. Dịch vụ lưu trữ có thể xử lý địa chỉ IP, loại trình duyệt, thời gian yêu cầu và nhật ký lỗi cần thiết để phân phối và bảo vệ dịch vụ." },
-    { title: "Liên kết bên ngoài", body: "Website thương hiệu, mạng xã hội, Google Maps và trang tuyển dụng áp dụng chính sách quyền riêng tư riêng. Website này không nhúng bài đăng mạng xã hội hoặc tiện ích theo dõi." },
+    { title: "Liên kết ngoài và nội dung trực tiếp", body: "Trang chủ và tin tức tải dòng thời gian Facebook chính thức, còn trang tuyển dụng tải khung việc làm chính thức của 1111. Trình duyệt kết nối trực tiếp tới Meta và 1111 theo chính sách riêng của từng dịch vụ." },
     { title: "Cập nhật thông báo", body: "Thông báo sẽ được cập nhật khi chức năng hoặc dịch vụ thay đổi. Biểu mẫu, phân tích, đặt chỗ hoặc thanh toán trong tương lai sẽ được mô tả trước khi triển khai." },
   ],
   id: [
     { title: "Fitur yang tersedia", body: "Situs ini menyediakan informasi perusahaan, merek, gerai, dan kabar publik; tidak menyediakan akun, formulir kontak, reservasi online, keranjang belanja, atau pembayaran." },
     { title: "Hosting dan catatan teknis", body: "Situs statis ini dilayani melalui Render. Layanan hosting dapat memproses alamat IP, jenis browser, waktu permintaan, dan catatan kesalahan yang diperlukan untuk mengirim dan melindungi layanan." },
-    { title: "Tautan eksternal", body: "Situs merek, kanal sosial, Google Maps, dan halaman rekrutmen menerapkan kebijakan privasi masing-masing. Situs ini tidak menyematkan unggahan sosial atau widget pelacakan." },
+    { title: "Tautan eksternal dan konten aktif", body: "Beranda dan kabar memuat linimasa resmi Facebook, sedangkan halaman karier memuat bingkai lowongan resmi 1111. Browser terhubung langsung ke Meta dan 1111 sesuai kebijakan privasi masing-masing layanan." },
     { title: "Pembaruan pemberitahuan", body: "Pemberitahuan ini akan diperbarui jika fitur atau layanan berubah. Formulir, analitik, reservasi, atau pembayaran di masa mendatang akan dijelaskan sebelum digunakan." },
   ],
 });
@@ -272,42 +371,62 @@ function UpdateMeta({ update }) {
   );
 }
 
-function HomeUpdates({ brands, text, updates }) {
-  const balancedUpdates = brands
-    .map((brand) => updates.find((update) => update.brandId === brand.id))
-    .filter(Boolean);
-  const [featured, ...rest] = balancedUpdates.length === brands.length
-    ? balancedUpdates
-    : updates.slice(0, brands.length);
+function getFacebookPluginUrl(pageUrl) {
+  const params = new URLSearchParams({
+    adapt_container_width: "true",
+    height: "650",
+    hide_cover: "false",
+    href: pageUrl,
+    show_facepile: "false",
+    small_header: "true",
+    tabs: "timeline",
+    width: "500",
+  });
+  return `https://www.facebook.com/plugins/page.php?${params.toString()}`;
+}
+
+function getFacebookFeeds(brands, locations) {
+  return brands.flatMap((brand) => {
+    const facebookLinks = brand.socialLinks.filter((socialLink) => socialLink.platform === "facebook");
+    return facebookLinks.map((socialLink) => {
+      const linkedLocations = locations.filter((location) => location.facebook === socialLink.url);
+      const label = facebookLinks.length > 1 && linkedLocations.length === 1
+        ? linkedLocations[0].displayName
+        : brand.name;
+      return {
+        id: `${brand.id}-${socialLink.id}`,
+        label,
+        pluginUrl: getFacebookPluginUrl(socialLink.url),
+        url: socialLink.url,
+      };
+    });
+  });
+}
+
+function FacebookLiveFeeds({ brands, locations, officialFacebookLabel, text }) {
+  const feeds = getFacebookFeeds(brands, locations);
+
   return (
-    <section className="rd-home-updates rd-section">
+    <section className="rd-social-feeds rd-section">
       <div className="rd-shell">
         <Reveal>
           <SectionHeading intro={text.recentIntro}>{text.recentHeading}</SectionHeading>
+          <p className="rd-social-feeds__note">{text.liveFeedNote}</p>
         </Reveal>
-        <div className="rd-updates-layout">
-          <Reveal as="article" className="rd-featured-update" variant="media">
-            <a href={featured.source.url} rel="noreferrer" target="_blank">
-              <img alt={featured.title} loading="lazy" src={featured.media} />
-            </a>
-            <div>
-              <UpdateMeta update={featured} />
-              <h3>{featured.title}</h3>
-              <p>{featured.summary}</p>
-              <TextLink external to={featured.source.url}>{featured.linkLabel}</TextLink>
-            </div>
-          </Reveal>
-          <div className="rd-update-rows">
-            {rest.map((update, index) => (
-              <Reveal as="article" className="rd-update-row" delay={index * 80} key={update.id}>
-                <UpdateMeta update={update} />
-                <h3>{update.title}</h3>
-                <p>{update.summary}</p>
-                <TextLink external to={update.source.url}>{update.linkLabel}</TextLink>
-              </Reveal>
-            ))}
-            <TextLink className="rd-update-rows__all" to="/news">{text.viewAllUpdates}</TextLink>
-          </div>
+        <div aria-label={text.recentHeading} className="rd-social-feeds__rail">
+          {feeds.map((feed, index) => (
+            <Reveal as="article" className="rd-social-feed-card" delay={index * 70} key={feed.id} variant="media">
+              <h3>{feed.label}</h3>
+              <iframe
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                src={feed.pluginUrl}
+                title={`${officialFacebookLabel}：${feed.label}`}
+              />
+              <TextLink external to={feed.url}>{officialFacebookLabel}</TextLink>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -353,7 +472,23 @@ function GroupHero({ brands, companyName, text }) {
             className={`rd-hero__slide rd-hero__slide--${brand.id}${index === activeIndex ? " is-active" : ""}`}
             key={brand.id}
           >
-            <img alt={index === activeIndex ? brand.mediaAlt : ""} fetchPriority={index === 0 ? "high" : "auto"} src={brand.media.hero} />
+            <img
+              alt=""
+              aria-hidden="true"
+              className="rd-hero__slide-backdrop"
+              decoding="async"
+              fetchPriority={index === 0 ? "high" : "auto"}
+              loading={index === 0 ? "eager" : "lazy"}
+              src={brand.media.hero}
+            />
+            <img
+              alt={index === activeIndex ? brand.mediaAlt : ""}
+              className="rd-hero__slide-image"
+              decoding="async"
+              fetchPriority={index === 0 ? "high" : "auto"}
+              loading={index === 0 ? "eager" : "lazy"}
+              src={brand.media.hero}
+            />
           </figure>
         ))}
       </Reveal>
@@ -388,7 +523,7 @@ function GroupHero({ brands, companyName, text }) {
 }
 
 export function HomePage({ content }) {
-  const { brands, locale, locations, updates } = content;
+  const { brands, copy, locale, locations } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
 
   return (
@@ -408,7 +543,12 @@ export function HomePage({ content }) {
         </div>
       </section>
 
-      <HomeUpdates brands={brands} text={text} updates={updates} />
+      <FacebookLiveFeeds
+        brands={brands}
+        locations={locations}
+        officialFacebookLabel={copy.ui.officialFacebook}
+        text={text}
+      />
       <LocationPreview brands={brands} locations={locations} text={text} />
     </main>
   );
@@ -619,46 +759,45 @@ export function LocationsPage({ content }) {
 }
 
 export function NewsPage({ content }) {
-  const { copy, locale, updates } = content;
+  const { brands, copy, locale, locations } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
-  const [featured, ...rest] = updates;
+
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="rd-news-hero">
         <Reveal className="rd-news-hero__image" variant="media">
-          <img alt={featured.title} fetchPriority="high" src={featured.media} />
+          <img alt={brands[0].mediaAlt} fetchPriority="high" src={brands[0].media.feature ?? brands[0].media.hero} />
         </Reveal>
         <Reveal className="rd-news-hero__copy" variant="right">
           <p className="rd-eyebrow">{copy.pages.news.eyebrow}</p>
-          <UpdateMeta update={featured} />
-          <h1>{featured.title}</h1>
-          <p>{featured.summary}</p>
-          <TextLink external to={featured.source.url}>{featured.linkLabel}</TextLink>
+          <h1>{copy.pages.news.title}</h1>
+          <p>{copy.pages.news.body}</p>
         </Reveal>
       </section>
 
-      <section className="rd-news-list rd-section">
-        <div className="rd-shell">
-          <SectionHeading intro={copy.pages.news.body}>{text.recentHeading}</SectionHeading>
-          {rest.map((update) => (
-            <Reveal as="article" className="rd-news-list__item" key={update.id}>
-              <UpdateMeta update={update} />
-              <h2>{update.title}</h2>
-              <p>{update.summary}</p>
-              <TextLink external to={update.source.url}>{update.linkLabel}</TextLink>
-              {update.secondarySourceUrl ? <TextLink external to={update.secondarySourceUrl}>{update.type === "recruitment" ? text.partTimeOpening : copy.ui.latestInformation}</TextLink> : null}
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <FacebookLiveFeeds
+        brands={brands}
+        locations={locations}
+        officialFacebookLabel={copy.ui.officialFacebook}
+        text={text}
+      />
     </main>
   );
 }
 
 export function CareersPage({ content }) {
-  const { brands, copy, locale, updates } = content;
-  const text = experienceText[locale] ?? experienceText["zh-TW"];
+  const { brands, copy, locale, recruitmentSources, updates } = content;
+  const sourceText = careerSourceText[locale] ?? careerSourceText["zh-TW"];
   const recruitment = updates.find((item) => item.type === "recruitment");
+  const liveSource = recruitmentSources.find((source) => source.embedUrl);
+  const otherSources = recruitmentSources.filter((source) => !source.embedUrl);
+  const getSourceBrands = (source) =>
+    source.brandIds
+      .map((brandId) => brands.find((brand) => brand.id === brandId)?.name)
+      .filter(Boolean)
+      .join("、");
+  const youhaoduozhi = brands.find((brand) => brand.id === "youhaoduozhi");
+
   return (
     <main id="main-content" tabIndex={-1}>
       <InteriorHero
@@ -671,18 +810,75 @@ export function CareersPage({ content }) {
         <p>{copy.pages.careers.body}</p>
       </InteriorHero>
       <section className="rd-career-source rd-section">
-        <div className="rd-shell rd-career-source__layout">
-          <Reveal>
-            <UpdateMeta update={recruitment} />
-            <h2>{recruitment.title}</h2>
-            <p>{recruitment.summary}</p>
-            <p className="rd-source-note">{copy.ui.jobChangeNotice}</p>
-          </Reveal>
-          <Reveal className="rd-career-source__links" variant="right">
-            <TextLink external to={recruitment.source.url}>{recruitment.linkLabel}</TextLink>
-            {recruitment.secondarySourceUrl ? <TextLink external to={recruitment.secondarySourceUrl}>{text.partTimeOpening}</TextLink> : null}
-            <TextLink external to={brands[2].socialLinks[0].url}>{copy.ui.officialFacebook}</TextLink>
-          </Reveal>
+        <div className="rd-shell">
+          <div className="rd-career-source__layout">
+            <Reveal>
+              <UpdateMeta update={recruitment} />
+              <h2>{recruitment.title}</h2>
+              <p>{recruitment.summary}</p>
+              <p className="rd-source-note">{copy.ui.jobChangeNotice}</p>
+            </Reveal>
+            <Reveal className="rd-career-source__links" variant="right">
+              {recruitmentSources.map((source) => (
+                <TextLink external key={source.id} to={source.url}>{source.platform}</TextLink>
+              ))}
+              {youhaoduozhi?.socialLinks[0] ? (
+                <TextLink external to={youhaoduozhi.socialLinks[0].url}>
+                  {youhaoduozhi.name}・{copy.ui.officialFacebook}
+                </TextLink>
+              ) : null}
+            </Reveal>
+          </div>
+
+          {liveSource ? (
+            <Reveal as="section" className="rd-career-live" variant="media">
+              <div className="rd-career-live__heading">
+                <div>
+                  <p className="rd-eyebrow">{sourceText.syncEyebrow}</p>
+                  <h2>{sourceText.syncHeading}</h2>
+                  <p>{sourceText.syncBody}</p>
+                </div>
+                <TextLink external to={liveSource.url}>{sourceText.openAll}</TextLink>
+              </div>
+              <div className="rd-career-live__frame">
+                <iframe
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  src={liveSource.embedUrl}
+                  title={sourceText.iframeTitle}
+                />
+              </div>
+              <p className="rd-source-note">{sourceText.embeddedLanguage}</p>
+            </Reveal>
+          ) : null}
+
+          <section className="rd-career-platforms">
+            <Reveal>
+              <h2>{sourceText.otherHeading}</h2>
+              <p className="rd-source-note">{sourceText.relationNote}</p>
+            </Reveal>
+            <div className="rd-career-platforms__rows">
+              {otherSources.map((source, index) => (
+                <Reveal as="article" className="rd-career-platform-row" delay={index * 80} key={source.id}>
+                  <div>
+                    <p>{source.platform}</p>
+                    <h3>{source.employer}</h3>
+                  </div>
+                  <dl>
+                    <div>
+                      <dt>{sourceText.employerLabel}</dt>
+                      <dd>{source.employer}</dd>
+                    </div>
+                    <div>
+                      <dt>{sourceText.brandsLabel}</dt>
+                      <dd>{getSourceBrands(source)}</dd>
+                    </div>
+                  </dl>
+                  <TextLink external to={source.url}>{sourceText.openPlatform}</TextLink>
+                </Reveal>
+              ))}
+            </div>
+          </section>
         </div>
       </section>
     </main>

@@ -52,6 +52,13 @@ export const officialLinks = Object.freeze({
     "https://www.facebook.com/permalink.php?story_fbid=pfbid02Ce4fDvWScGVLWkFFvVVXsqTXjiNcox9PkxjT9WGTXZVtym6Xn89786SEcxaYPQjMl&id=61589190224345",
   youhaoduozhiRecruitmentFullTime: "https://www.1111.com.tw/job/132508743/",
   youhaoduozhiRecruitmentPartTime: "https://www.1111.com.tw/job/132508745/",
+  jiaCenYu1111: "https://www.1111.com.tw/corp/73450642",
+  jiaCenYu1111Embed:
+    "https://www.1111.com.tw/mnd/cooperative/employeeList.asp?nNo=73450642",
+  yongTi104:
+    "https://www.104.com.tw/company/1a2x6bnmkh?jobsource=joblist_list",
+  jiaCenYuYes123:
+    "https://www.yes123.com.tw/wk_index/comp_info.asp?p_id=n20240709160251_5535089",
 });
 
 export const brands = Object.freeze([
@@ -116,6 +123,33 @@ export const brands = Object.freeze([
       store: null,
       availability: "ready",
     },
+  },
+]);
+
+export const recruitmentSources = Object.freeze([
+  {
+    id: "1111",
+    platform: "1111 人力銀行",
+    employer: "家岑譽餐飲有限公司",
+    url: officialLinks.jiaCenYu1111,
+    embedUrl: officialLinks.jiaCenYu1111Embed,
+    brandIds: ["youzi-pasta", "zhimayouzi"],
+  },
+  {
+    id: "104",
+    platform: "104 人力銀行",
+    employer: "永緹商行",
+    url: officialLinks.yongTi104,
+    embedUrl: null,
+    brandIds: ["youzi-pasta", "zhimayouzi", "youhaoduozhi"],
+  },
+  {
+    id: "yes123",
+    platform: "yes123 求職網",
+    employer: "家岑譽餐飲有限公司",
+    url: officialLinks.jiaCenYuYes123,
+    embedUrl: null,
+    brandIds: ["youzi-pasta", "zhimayouzi"],
   },
 ]);
 
@@ -289,14 +323,13 @@ export const updates = Object.freeze([
   },
   {
     id: "recruitment",
-    brandId: "youhaoduozhi",
-    locationId: "youhaoduozhi-xinfeng",
+    brandId: null,
+    locationId: null,
     type: "recruitment",
-    date: "2026-04-23",
+    date: "2026-07-31",
     verified: true,
-    source: { kind: "public-recruitment", url: officialLinks.youhaoduozhiRecruitmentFullTime },
-    secondarySourceUrl: officialLinks.youhaoduozhiRecruitmentPartTime,
-    media: "/assets/brand-media/youhaoduozhi-logo.jpg",
+    source: { kind: "official-recruitment", url: officialLinks.jiaCenYu1111 },
+    media: "/assets/brand-media/youzi-kitchen.webp",
   },
 ]);
 
@@ -406,14 +439,14 @@ const rawCopyByLocale = {
         eyebrow: "最新消息",
         title: "營業公告、菜單推薦與招募資訊。",
         body:
-          "這裡整理已核對的營業、菜單與公開招募資訊；臨時休息、售完品項與招募狀態仍可能調整，請以各則內容所附來源為準。",
+          "以下直接顯示各品牌 Facebook 官方動態並自動更新；臨時休息、售完品項與招募狀態仍可能調整，請以貼文與門市公告為準。",
         action: "查看最新消息",
       },
       careers: {
         eyebrow: "人才招募",
         title: "想加入門市團隊？先看品牌最新招募公告。",
         body:
-          "目前可由公開徵才頁面查看有好多籽新豐店的內外場正職與長期兼職。職缺、班別、待遇與招募狀態可能隨門市需求調整，應徵前請再次查看來源頁面。",
+          "1111 的家岑譽餐飲有限公司職缺同步頁會即時顯示有籽義麵、芝麻有籽與芝麻柚子的公開職缺；另提供 104、yes123 與有好多籽官方 Facebook 入口。",
         action: "查看招募消息",
       },
       contact: {
@@ -427,7 +460,7 @@ const rawCopyByLocale = {
         eyebrow: "隱私權說明",
         title: "本網站目前提供品牌與門市資訊，不設會員或表單。",
         body:
-          "本站目前沒有會員、聯絡表單、線上訂位或付款功能，也未嵌入社群貼文。網站主機可能為維持服務與安全留下標準技術紀錄；前往品牌官網、Facebook 或地圖後，則依各外部服務的隱私權政策辦理。",
+          "本站目前沒有會員、聯絡表單、線上訂位或付款功能。首頁與最新消息頁會載入 Facebook 官方動態，人才招募頁會載入 1111 官方職缺同步內容；瀏覽器因此會直接連線至 Meta 與 1111。",
         action: "回到首頁",
       },
       notFound: {
@@ -498,10 +531,10 @@ const rawCopyByLocale = {
       },
       recruitment: {
         category: "人才招募",
-        title: "有好多籽新豐店招募內外場夥伴",
+        title: "家岑譽餐飲體系招募門市夥伴",
         summary:
-          "公開徵才頁面列有內外場正職與長期兼職；職缺內容與招募狀態可能異動，應徵前請再次查看來源頁面。",
-        linkLabel: "查看正職職缺",
+          "1111 官方職缺同步頁目前列出有籽義麵、芝麻有籽與芝麻柚子的正職及兼職；有好多籽則可查看 104 與官方 Facebook，應徵前請確認最新內容。",
+        linkLabel: "查看家岑譽全部職缺",
       },
     },
   },
@@ -595,14 +628,14 @@ const rawCopyByLocale = {
         eyebrow: "Updates",
         title: "Opening notices, menu picks and recruitment.",
         body:
-          "Each item is checked against an official or public source. Temporary closures, sold-out dishes and recruitment status can still change, so review the source linked with each item.",
+          "Official Facebook timelines from each brand appear below and update automatically. Temporary closures, sold-out dishes and recruitment status may still change; follow the post and restaurant notice.",
         action: "View updates",
       },
       careers: {
         eyebrow: "Careers",
         title: "Interested in joining a restaurant team? Start with the latest brand notice.",
         body:
-          "Public recruitment pages currently list full-time and long-term part-time roles at 有好多籽 Xinfeng. Roles, shifts, pay and recruitment status may change, so review the source page before applying.",
+          "The official 1111 job-sync page for 家岑譽餐飲有限公司 shows current openings for Yoozi Pasta, Zhimayouzi and 芝麻柚子. Links to 104, yes123 and 有好多籽’s official Facebook are also provided.",
         action: "View recruitment updates",
       },
       contact: {
@@ -616,7 +649,7 @@ const rawCopyByLocale = {
         eyebrow: "Privacy",
         title: "This website currently provides brand and location information without accounts or forms.",
         body:
-          "This site currently has no member accounts, contact form, online booking or payment, and does not embed social posts. The host may keep standard technical logs for service and security. Once you follow a link to a brand website, Facebook or maps, that service’s privacy policy applies.",
+          "This site has no accounts, contact form, online booking or payment. The home and news pages load official Facebook timelines, while the careers page loads 1111 Job Bank’s live listings, so your browser connects directly to Meta and 1111.",
         action: "Back to home",
       },
       notFound: {
@@ -687,10 +720,10 @@ const rawCopyByLocale = {
       },
       recruitment: {
         category: "Recruitment",
-        title: "Front- and back-of-house recruitment at 有好多籽 Xinfeng",
+        title: "Restaurant recruitment across the 家岑譽餐飲 group",
         summary:
-          "Public recruitment pages list full-time and long-term part-time restaurant roles. Details and recruitment status may change, so review the source page before applying.",
-        linkLabel: "View full-time opening",
+          "1111’s official live listings currently include full- and part-time roles for Yoozi Pasta, Zhimayouzi and 芝麻柚子. For 有好多籽, use 104 or its official Facebook and confirm the latest details before applying.",
+        linkLabel: "View all 家岑譽 openings",
       },
     },
   },
@@ -784,14 +817,14 @@ const rawCopyByLocale = {
         eyebrow: "最新情報",
         title: "営業案内、メニュー、採用情報。",
         body:
-          "公式または公開されている出典で確認できた情報を掲載しています。臨時休業、売り切れ、募集状況は変わる場合があるため、各項目の掲載元をご確認ください。",
+          "各ブランドのFacebook公式タイムラインをそのまま表示し、自動更新します。臨時休業、売り切れ、募集状況は変わる場合があるため、投稿と店舗案内をご確認ください。",
         action: "最新情報を見る",
       },
       careers: {
         eyebrow: "採用情報",
         title: "店舗で働きたい方は、最新の募集情報をご確認ください。",
         body:
-          "公開求人ページでは、有好多籽新豐店の正社員と長期アルバイトを案内しています。職種、シフト、待遇、募集状況は変わる場合があるため、応募前に掲載元をご確認ください。",
+          "家岑譽餐飲有限公司の1111公式求人同期ページでは、有籽義麵、芝麻有籽、芝麻柚子の求人を確認できます。104、yes123、有好多籽の公式Facebookも案内しています。",
         action: "採用情報を見る",
       },
       contact: {
@@ -805,7 +838,7 @@ const rawCopyByLocale = {
         eyebrow: "プライバシー",
         title: "現在のサイトはブランド・店舗情報を提供し、会員機能やフォームは設けていません。",
         body:
-          "現在、会員登録、問い合わせフォーム、オンライン予約、決済、SNS投稿の埋め込みはありません。ホスティングサービスが運用・安全管理のため標準的な技術記録を保存する場合があります。外部サイトでは各サービスのプライバシーポリシーが適用されます。",
+          "会員登録、問い合わせフォーム、オンライン予約、決済機能はありません。ホームとお知らせページはFacebook公式タイムラインを、採用ページは1111公式求人を読み込むため、ブラウザーからMetaと1111へ直接接続します。",
         action: "ホームへ戻る",
       },
       notFound: {
@@ -876,10 +909,10 @@ const rawCopyByLocale = {
       },
       recruitment: {
         category: "採用情報",
-        title: "有好多籽新豐店 ホール・キッチンスタッフ募集",
+        title: "家岑譽餐飲グループ 店舗スタッフ募集",
         summary:
-          "公開求人ページに正社員と長期アルバイトの募集が掲載されています。内容や受付状況は変わる場合があるため、応募前に掲載元をご確認ください。",
-        linkLabel: "正社員求人を見る",
+          "1111の公式同期ページでは、有籽義麵、芝麻有籽、芝麻柚子の正社員・アルバイト求人を確認できます。有好多籽は104または公式Facebookで最新情報をご確認ください。",
+        linkLabel: "家岑譽の求人一覧を見る",
       },
     },
   },
@@ -973,14 +1006,14 @@ const rawCopyByLocale = {
         eyebrow: "최신 소식",
         title: "영업 안내, 메뉴 추천, 채용 소식.",
         body:
-          "공식 또는 공개 출처로 확인한 정보만 안내합니다. 임시 휴무, 품절 메뉴, 채용 상태는 바뀔 수 있으므로 각 항목의 출처를 확인해 주세요.",
+          "각 브랜드의 공식 Facebook 타임라인을 직접 표시하며 자동으로 갱신됩니다. 임시 휴무, 품절 메뉴와 채용 상태는 바뀔 수 있으므로 게시물과 매장 공지를 확인해 주세요.",
         action: "최신 소식 보기",
       },
       careers: {
         eyebrow: "채용",
         title: "매장 팀에서 일하고 싶다면 최신 채용 공지를 확인해 주세요.",
         body:
-          "공개 채용 페이지에서 有好多籽 신펑점의 정규직과 장기 아르바이트 공고를 확인할 수 있습니다. 직무, 근무 시간, 보수, 모집 상태는 바뀔 수 있으므로 지원 전 출처 페이지를 확인해 주세요.",
+          "家岑譽餐飲有限公司의 1111 공식 채용 동기화 페이지에서 有籽義麵, 芝麻有籽, 芝麻柚子의 현재 공고를 확인할 수 있습니다. 104, yes123과 有好多籽 공식 Facebook 링크도 제공합니다.",
         action: "채용 소식 보기",
       },
       contact: {
@@ -994,7 +1027,7 @@ const rawCopyByLocale = {
         eyebrow: "개인정보 안내",
         title: "현재 이 사이트는 회원 기능이나 양식 없이 브랜드와 매장 정보를 제공합니다.",
         body:
-          "회원 가입, 문의 양식, 온라인 예약, 결제, 소셜 게시물 삽입 기능이 없습니다. 호스팅 서비스가 운영과 보안을 위해 표준 기술 기록을 보관할 수 있습니다. 외부 사이트에서는 해당 서비스의 개인정보 처리방침이 적용됩니다.",
+          "회원 가입, 문의 양식, 온라인 예약 또는 결제 기능이 없습니다. 홈과 소식 페이지는 공식 Facebook 타임라인을, 채용 페이지는 1111 공식 채용 목록을 불러오므로 브라우저가 Meta와 1111에 직접 연결됩니다.",
         action: "홈으로 돌아가기",
       },
       notFound: {
@@ -1065,10 +1098,10 @@ const rawCopyByLocale = {
       },
       recruitment: {
         category: "채용 정보",
-        title: "有好多籽 신펑점 홀·주방 직원 모집",
+        title: "家岑譽餐飲 계열 매장 직원 채용",
         summary:
-          "공개 채용 페이지에 정규직과 장기 아르바이트가 안내되어 있습니다. 내용과 모집 상태는 바뀔 수 있으므로 지원 전 출처 페이지를 확인해 주세요.",
-        linkLabel: "정규직 채용 보기",
+          "1111 공식 동기화 페이지에서 有籽義麵, 芝麻有籽, 芝麻柚子의 정규직과 시간제 공고를 확인할 수 있습니다. 有好多籽는 104 또는 공식 Facebook에서 최신 내용을 확인해 주세요.",
+        linkLabel: "家岑譽 전체 채용 보기",
       },
     },
   },
@@ -1162,14 +1195,14 @@ const rawCopyByLocale = {
         eyebrow: "Thông tin mới",
         title: "Thông báo hoạt động, gợi ý thực đơn và tuyển dụng.",
         body:
-          "Mỗi nội dung được kiểm tra bằng nguồn chính thức hoặc nguồn công khai. Ngày nghỉ tạm thời, món đã bán hết và trạng thái tuyển dụng vẫn có thể thay đổi; vui lòng xem nguồn của từng nội dung.",
+          "Dòng thời gian Facebook chính thức của từng thương hiệu được hiển thị trực tiếp và tự động cập nhật. Ngày nghỉ, món hết và trạng thái tuyển dụng vẫn có thể thay đổi; vui lòng xem bài đăng và thông báo cửa hàng.",
         action: "Xem thông tin mới",
       },
       careers: {
         eyebrow: "Tuyển dụng",
         title: "Muốn gia nhập đội ngũ cửa hàng? Hãy xem thông báo tuyển dụng mới nhất.",
         body:
-          "Các trang tuyển dụng công khai hiện liệt kê vị trí toàn thời gian và bán thời gian dài hạn tại 有好多籽 Xinfeng. Vị trí, ca làm, mức lương và trạng thái tuyển dụng có thể thay đổi; vui lòng kiểm tra trang nguồn trước khi ứng tuyển.",
+          "Trang đồng bộ chính thức của 1111 dành cho 家岑譽餐飲有限公司 hiển thị vị trí tại 有籽義麵, 芝麻有籽 và 芝麻柚子. Trang cũng liên kết 104, yes123 và Facebook chính thức của 有好多籽.",
         action: "Xem thông tin tuyển dụng",
       },
       contact: {
@@ -1183,7 +1216,7 @@ const rawCopyByLocale = {
         eyebrow: "Quyền riêng tư",
         title: "Website hiện cung cấp thông tin thương hiệu và cửa hàng, không có tài khoản hoặc biểu mẫu.",
         body:
-          "Website hiện không có tài khoản thành viên, biểu mẫu liên hệ, đặt chỗ trực tuyến, thanh toán hoặc bài đăng mạng xã hội nhúng. Dịch vụ lưu trữ có thể giữ nhật ký kỹ thuật tiêu chuẩn để vận hành và bảo mật. Khi mở website ngoài, chính sách quyền riêng tư của dịch vụ đó sẽ áp dụng.",
+          "Website không có tài khoản, biểu mẫu liên hệ, đặt chỗ hay thanh toán. Trang chủ và tin tức tải dòng thời gian Facebook chính thức; trang tuyển dụng tải việc làm 1111, nên trình duyệt kết nối trực tiếp tới Meta và 1111.",
         action: "Về trang chủ",
       },
       notFound: {
@@ -1254,10 +1287,10 @@ const rawCopyByLocale = {
       },
       recruitment: {
         category: "Tuyển dụng",
-        title: "有好多籽 Xinfeng tuyển nhân viên phục vụ và bếp",
+        title: "Tuyển nhân viên cửa hàng trong hệ thống 家岑譽餐飲",
         summary:
-          "Trang tuyển dụng công khai liệt kê vị trí toàn thời gian và bán thời gian dài hạn. Nội dung và trạng thái tuyển dụng có thể thay đổi; vui lòng xem trang nguồn trước khi ứng tuyển.",
-        linkLabel: "Xem vị trí toàn thời gian",
+          "Trang đồng bộ chính thức của 1111 hiện có vị trí toàn thời gian và bán thời gian tại 有籽義麵, 芝麻有籽 và 芝麻柚子. Với 有好多籽, hãy xem 104 hoặc Facebook chính thức trước khi ứng tuyển.",
+        linkLabel: "Xem tất cả việc làm 家岑譽",
       },
     },
   },
@@ -1351,14 +1384,14 @@ const rawCopyByLocale = {
         eyebrow: "Informasi terbaru",
         title: "Pengumuman operasional, pilihan menu, dan rekrutmen.",
         body:
-          "Setiap informasi diperiksa melalui sumber resmi atau sumber publik. Hari tutup sementara, menu habis, dan status rekrutmen masih dapat berubah; periksa sumber pada setiap informasi.",
+          "Linimasa Facebook resmi setiap merek ditampilkan langsung dan diperbarui otomatis. Penutupan sementara, menu habis, dan status rekrutmen dapat berubah; periksa unggahan dan pemberitahuan gerai.",
         action: "Lihat informasi terbaru",
       },
       careers: {
         eyebrow: "Karier",
         title: "Ingin bergabung dengan tim gerai? Mulailah dari pengumuman rekrutmen terbaru.",
         body:
-          "Halaman rekrutmen publik saat ini memuat posisi penuh waktu dan paruh waktu jangka panjang di 有好多籽 Xinfeng. Posisi, jadwal, gaji, dan status rekrutmen dapat berubah; periksa halaman sumber sebelum melamar.",
+          "Halaman sinkronisasi resmi 1111 untuk 家岑譽餐飲有限公司 menampilkan lowongan aktif di 有籽義麵, 芝麻有籽, dan 芝麻柚子. Tautan 104, yes123, dan Facebook resmi 有好多籽 juga tersedia.",
         action: "Lihat informasi rekrutmen",
       },
       contact: {
@@ -1372,7 +1405,7 @@ const rawCopyByLocale = {
         eyebrow: "Privasi",
         title: "Situs ini saat ini menyajikan informasi merek dan gerai tanpa akun atau formulir.",
         body:
-          "Saat ini tidak ada akun anggota, formulir kontak, reservasi online, pembayaran, atau sematan media sosial. Layanan hosting dapat menyimpan catatan teknis standar untuk operasi dan keamanan. Setelah membuka situs eksternal, kebijakan privasi layanan tersebut berlaku.",
+          "Situs ini tidak memiliki akun, formulir kontak, reservasi, atau pembayaran. Beranda dan kabar memuat linimasa resmi Facebook; halaman karier memuat lowongan resmi 1111, sehingga browser terhubung langsung ke Meta dan 1111.",
         action: "Kembali ke beranda",
       },
       notFound: {
@@ -1443,10 +1476,10 @@ const rawCopyByLocale = {
       },
       recruitment: {
         category: "Rekrutmen",
-        title: "有好多籽 Xinfeng merekrut staf layanan dan dapur",
+        title: "Rekrutmen staf gerai di jaringan 家岑譽餐飲",
         summary:
-          "Halaman rekrutmen publik memuat posisi penuh waktu dan paruh waktu jangka panjang. Isi dan status lowongan dapat berubah; periksa halaman sumber sebelum melamar.",
-        linkLabel: "Lihat lowongan penuh waktu",
+          "Halaman sinkronisasi resmi 1111 saat ini memuat posisi penuh waktu dan paruh waktu di 有籽義麵, 芝麻有籽, dan 芝麻柚子. Untuk 有好多籽, periksa 104 atau Facebook resminya sebelum melamar.",
+        linkLabel: "Lihat semua lowongan 家岑譽",
       },
     },
   },

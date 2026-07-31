@@ -10,6 +10,7 @@ import {
   getLocalizedNavigation,
   getLocalizedUpdates,
   locales,
+  recruitmentSources,
   siteMetrics,
 } from "./data/redesignContent";
 import {
@@ -42,7 +43,16 @@ function App() {
   const locations = getLocalizedLocations(locale);
   const updates = getLocalizedUpdates(locale);
   const content = useMemo(
-    () => ({ brands, company, copy, locale, locations, metrics: siteMetrics, updates }),
+    () => ({
+      brands,
+      company,
+      copy,
+      locale,
+      locations,
+      metrics: siteMetrics,
+      recruitmentSources,
+      updates,
+    }),
     [brands, copy, locale, locations, updates],
   );
 
