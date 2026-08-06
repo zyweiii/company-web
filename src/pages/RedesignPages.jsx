@@ -10,6 +10,7 @@ const experienceText = Object.freeze({
     heroBody: "有籽義麵 × 芝麻有籽 × 有好多籽",
     heroLink: "看看品牌",
     heroStoreLink: "找最近的店",
+    heroPromise: "有籽的堅持，家常的美味",
     brandHeading: "一桌，三種好味道。",
     brandIntro: "從一個人的熱湯，到一家人的酥脆分享，選一個今天最想靠近的味道。",
     brandDetail: "認識品牌",
@@ -310,19 +311,28 @@ function Arrow({ className = "" }) {
   );
 }
 
-function TextLink({ children, className = "", external = false, to }) {
+function LocationPin() {
+  return (
+    <svg aria-hidden="true" className="rd-location-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.7 7-12A7 7 0 0 0 5 9c0 6.3 7 12 7 12Z" />
+      <circle cx="12" cy="9" r="2.4" />
+    </svg>
+  );
+}
+
+function TextLink({ children, className = "", external = false, leadingIcon = null, to }) {
   const classes = `rd-text-link${className ? ` ${className}` : ""}`;
   if (external) {
     return (
       <a className={classes} href={to} rel="noreferrer" target="_blank">
-        <span>{children}</span><Arrow />
+        {leadingIcon}<span>{children}</span><Arrow />
       </a>
     );
   }
 
   return (
     <Link className={classes} to={to}>
-      <span>{children}</span><Arrow />
+      {leadingIcon}<span>{children}</span><Arrow />
     </Link>
   );
 }
@@ -434,14 +444,39 @@ function FacebookLiveFeeds({ brands, locations, officialFacebookLabel, text }) {
   );
 }
 
-const heroStreamOrders = Object.freeze([
-  Object.freeze([0, 1, 2]),
-  Object.freeze([2, 1, 0]),
-  Object.freeze([1, 2, 0]),
-  Object.freeze([0, 2, 1]),
-  Object.freeze([1, 0, 2]),
-  Object.freeze([2, 0, 1]),
+const heroStreams = Object.freeze([
+  Object.freeze({ id: "zhima-left", brandId: "zhimayouzi" }),
+  Object.freeze({ id: "pasta-center", brandId: "youzi-pasta" }),
+  Object.freeze({ id: "many-top", brandId: "youhaoduozhi" }),
+  Object.freeze({ id: "zhima-right", brandId: "zhimayouzi" }),
+  Object.freeze({ id: "many-right", brandId: "youhaoduozhi" }),
+  Object.freeze({ id: "many-bottom", brandId: "youhaoduozhi" }),
+  Object.freeze({ id: "pasta-bottom", brandId: "youzi-pasta" }),
 ]);
+
+const heroWave = (
+  <div aria-hidden="true" className="rd-hero__wave">
+    <svg preserveAspectRatio="none" viewBox="0 0 1600 260">
+      <path d="M0 66C221 168 427 77 662 119c261 48 470-44 938 45v96H0Z" />
+    </svg>
+  </div>
+);
+
+function HeroBrandLine({ value }) {
+  const names = value.split(" × ");
+  if (names.length === 1) return <p className="rd-hero__brand-list">{value}</p>;
+
+  return (
+    <p aria-label={value} className="rd-hero__brand-list">
+      {names.map((name, index) => (
+        <span aria-hidden="true" key={name}>
+          {index > 0 ? <i>×</i> : null}
+          {name}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 function GroupHero({ brands, text }) {
   const pastaBrand = brands.find((brand) => brand.id === "youzi-pasta");
@@ -450,33 +485,34 @@ function GroupHero({ brands, text }) {
   return (
     <section className="rd-hero">
       <div aria-hidden="true" className="rd-hero__streams">
-        {heroStreamOrders.map((order, index) => {
-          const movingText = order
-            .map((brandIndex) => brands[brandIndex]?.name.replace("（芝麻柚子）", ""))
-            .filter(Boolean)
-            .join(" × ");
+        {heroStreams.map((stream, index) => {
+          const movingText = brands
+            .find((brand) => brand.id === stream.brandId)
+            ?.name.replace("（芝麻柚子）", "");
+          if (!movingText) return null;
           return (
-            <div className={`rd-hero__stream rd-hero__stream--${index + 1}`} key={order.join("-")}>
+            <div className={`rd-hero__stream rd-hero__stream--${index + 1}`} key={stream.id}>
               <div className="rd-hero__stream-track">
-                <span>{movingText} ×&nbsp;</span>
-                <span>{movingText} ×&nbsp;</span>
-                <span>{movingText} ×&nbsp;</span>
+                <span>{movingText}<i>×</i></span>
+                <span>{movingText}<i>×</i></span>
+                <span>{movingText}<i>×</i></span>
               </div>
             </div>
           );
         })}
       </div>
+      {heroWave}
       <div className="rd-hero__food-stage">
         {pastaBrand ? (
           <figure className="rd-hero__dish rd-hero__dish--pasta">
             <img
               alt={pastaBrand.mediaAlt}
               decoding="async"
-              fetchPriority="high"
               loading="eager"
               src={pastaBrand.media.homeHero ?? pastaBrand.media.hero}
+              width={pastaBrand.media.homeHeroWidth}
+              height={pastaBrand.media.homeHeroHeight}
             />
-            <figcaption>{pastaBrand.name}</figcaption>
           </figure>
         ) : null}
         {tonkatsuBrand ? (
@@ -487,8 +523,9 @@ function GroupHero({ brands, text }) {
               fetchPriority="high"
               loading="eager"
               src={tonkatsuBrand.media.homeHero ?? tonkatsuBrand.media.hero}
+              width={tonkatsuBrand.media.homeHeroWidth}
+              height={tonkatsuBrand.media.homeHeroHeight}
             />
-            <figcaption>{tonkatsuBrand.name}</figcaption>
           </figure>
         ) : null}
       </div>
@@ -498,12 +535,19 @@ function GroupHero({ brands, text }) {
             ? text.heroTitleLines.map((line) => <span key={line}>{line}</span>)
             : text.heroTitle}
         </h1>
-        <p>{text.heroBody}</p>
+        <HeroBrandLine value={text.heroBody} />
         <div className="rd-hero__actions">
           <TextLink to="/brands">{text.heroLink}</TextLink>
-          <TextLink className="rd-text-link--ghost" to="/locations">{text.heroStoreLink ?? text.findStore}</TextLink>
+          <TextLink className="rd-text-link--ghost" leadingIcon={<LocationPin />} to="/locations">
+            {text.heroStoreLink ?? text.findStore}
+          </TextLink>
         </div>
       </Reveal>
+      <div className="rd-hero__bridge">
+        <span aria-hidden="true" className="rd-hero__burst rd-hero__burst--left"><i /><i /><i /></span>
+        <p>{text.heroPromise ?? text.brandHeading}</p>
+        <span aria-hidden="true" className="rd-hero__burst rd-hero__burst--right"><i /><i /><i /></span>
+      </div>
     </section>
   );
 }

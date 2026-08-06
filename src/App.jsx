@@ -103,6 +103,7 @@ function App() {
         localeOptions={locales}
         nav={nav}
         onLocaleChange={setLocale}
+        overlay={location.pathname === "/"}
         ui={copy.ui}
       />
       <Routes>

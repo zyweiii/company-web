@@ -20,7 +20,23 @@ function ChevronIcon() {
   );
 }
 
-export function RedesignHeader({ companyName, locale, localeOptions, nav, onLocaleChange, ui }) {
+function LocationIcon() {
+  return (
+    <svg aria-hidden="true" className="location-icon" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.7 7-12A7 7 0 0 0 5 9c0 6.3 7 12 7 12Z" />
+      <circle cx="12" cy="9" r="2.4" />
+    </svg>
+  );
+}
+
+const overlayNavigationOrder = Object.freeze(["about", "brands", "locations", "news", "careers"]);
+const overlayNavigationLabels = Object.freeze({
+  about: "品牌故事",
+  brands: "菜單介紹",
+  careers: "加入我們",
+});
+
+export function RedesignHeader({ companyName, locale, localeOptions, nav, onLocaleChange, overlay = false, ui }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [compactNav, setCompactNav] = useState(false);
@@ -30,6 +46,11 @@ export function RedesignHeader({ companyName, locale, localeOptions, nav, onLoca
   const languageTriggerRef = useRef(null);
   const menuToggleRef = useRef(null);
   const currentLocale = localeOptions.find((item) => item.code === locale) ?? localeOptions[0];
+  const visibleNavigation = overlay
+    ? overlayNavigationOrder
+        .map((id) => nav.find((item) => item.id === id))
+        .filter(Boolean)
+    : nav.filter((item) => item.id !== "home");
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 1200px)");
@@ -79,7 +100,7 @@ export function RedesignHeader({ companyName, locale, localeOptions, nav, onLoca
   };
 
   return (
-    <header className="rd-header">
+    <header className={`rd-header${overlay ? " rd-header--overlay" : ""}`}>
       <div className="rd-header__inner">
         <Link aria-label={`${companyName} ${nav[0]?.label ?? "首頁"}`} className="rd-wordmark" onClick={closeAll} to="/">
           <BrandMark className="rd-wordmark__mark" />
@@ -94,14 +115,14 @@ export function RedesignHeader({ companyName, locale, localeOptions, nav, onLoca
           inert={compactNav && !menuOpen ? true : undefined}
         >
           <div className="rd-nav__links">
-            {nav.filter((item) => item.id !== "home").map((item) => (
+            {visibleNavigation.map((item) => (
               <NavLink
                 className={({ isActive }) => (isActive ? "is-active" : undefined)}
                 key={item.id}
                 onClick={closeAll}
                 to={item.href}
               >
-                {item.label}
+                {overlay && locale === "zh-TW" ? overlayNavigationLabels[item.id] ?? item.label : item.label}
               </NavLink>
             ))}
           </div>
@@ -148,7 +169,8 @@ export function RedesignHeader({ companyName, locale, localeOptions, nav, onLoca
           </div>
 
           <Link className="rd-header__cta" onClick={closeAll} to="/locations">
-            {locale === "zh-TW" ? "找門市" : ui.openMap}
+            {overlay ? <LocationIcon /> : null}
+            <span>{locale === "zh-TW" ? (overlay ? "找最近的店" : "找門市") : ui.openMap}</span>
           </Link>
         </nav>
 
