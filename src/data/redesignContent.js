@@ -76,10 +76,11 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/youzi-logo.webp",
-      hero: "/assets/brand-media/zhi-hot-pot.jpg",
-      feature: "/assets/brand-media/zhi-dessert.jpg",
-      card: "/assets/brand-media/zhi-crispy-set.jpg",
-      store: "/assets/brand-media/zhi-hero-table.jpg",
+      homeHero: "/assets/brand-media/hero-youzi-tomato-pasta.jpg",
+      hero: "/assets/brand-media/youzi-shared-yellow-table.jpg",
+      feature: "/assets/brand-media/youzi-shared-yellow-table.jpg",
+      card: "/assets/brand-media/youzi-tomato-pasta-angle.jpg",
+      store: "/assets/brand-media/hero-youzi-tomato-pasta.jpg",
       availability: "ready",
     },
   },
@@ -98,6 +99,7 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/zhi-logo-horizontal-transparent.png",
+      homeHero: "/assets/brand-media/hero-zhima-fried-set.jpg",
       hero: "/assets/brand-media/zhi-hero-table.jpg",
       feature: "/assets/brand-media/zhi-sandwiches.jpg",
       card: "/assets/brand-media/zhi-frying-detail.jpg",

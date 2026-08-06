@@ -1,16 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { CountUp, Reveal } from "../components/Motion";
 import { RedesignMap } from "../components/RedesignMap";
 
 const experienceText = Object.freeze({
   "zh-TW": {
-    heroTitle: "好好吃飯，就是今天最好的安排。",
-    heroTitleLines: ["好好吃飯，", "就是今天最好的安排。"],
-    heroBody: "有籽義麵・芝麻有籽・有好多籽",
-    heroLink: "看看今天吃什麼",
-    heroStoreLink: "找門市",
-    showSlide: "切換至照片",
+    heroTitle: "想吃義麵，還是現炸豬排？",
+    heroTitleLines: ["想吃義麵，", "還是現炸豬排？"],
+    heroBody: "有籽義麵 × 芝麻有籽 × 有好多籽",
+    heroLink: "看看品牌",
+    heroStoreLink: "找最近的店",
     brandHeading: "一桌，三種好味道。",
     brandIntro: "從一個人的熱湯，到一家人的酥脆分享，選一個今天最想靠近的味道。",
     brandDetail: "認識品牌",
@@ -43,7 +42,6 @@ const experienceText = Object.freeze({
     heroTitle: "From a warm bowl and a crisp cutlet to a meal worth returning to.",
     heroBody: "Our brands bring together soup pasta, Japanese tonkatsu and family-friendly dishes for different dining moments.",
     heroLink: "Explore our brands",
-    showSlide: "Show slide",
     brandHeading: "What would you like today?",
     brandIntro: "Three distinct menus for different appetites and dining moments.",
     brandDetail: "Brand story",
@@ -70,7 +68,6 @@ const experienceText = Object.freeze({
     heroTitle: "温かな一杯と揚げたての食感を、また来たくなる一食へ。",
     heroBody: "スープパスタ、とんかつ、家族で楽しめる料理を通して、一回一回の食事を丁寧につくります。",
     heroLink: "ブランドを見る",
-    showSlide: "スライドを表示",
     brandHeading: "今日は何を食べますか？",
     brandIntro: "料理も過ごし方も異なる3つのブランドから、今日に合う一軒を。",
     brandDetail: "ブランド紹介",
@@ -97,7 +94,6 @@ const experienceText = Object.freeze({
     heroTitle: "따뜻한 한 그릇과 바삭한 한입을, 다시 찾고 싶은 한 끼로 만듭니다.",
     heroBody: "수프 파스타와 일본식 돈가스, 가족 친화 메뉴까지 매 순간의 식사를 정성껏 준비합니다.",
     heroLink: "브랜드 보기",
-    showSlide: "슬라이드 보기",
     brandHeading: "오늘은 무엇을 드시겠어요?",
     brandIntro: "서로 다른 메뉴와 식사 순간에 맞춘 세 브랜드를 만나보세요.",
     brandDetail: "브랜드 소개",
@@ -124,7 +120,6 @@ const experienceText = Object.freeze({
     heroTitle: "Từ tô súp ấm và miếng thịt giòn đến bữa ăn khiến mọi người muốn quay lại.",
     heroBody: "Chúng tôi chăm chút từng bữa ăn, từ mì Ý trong nước dùng, tonkatsu Nhật đến món ăn thân thiện với gia đình.",
     heroLink: "Khám phá thương hiệu",
-    showSlide: "Hiển thị ảnh",
     brandHeading: "Hôm nay bạn muốn ăn gì?",
     brandIntro: "Ba thương hiệu với thực đơn và khoảnh khắc dùng bữa riêng.",
     brandDetail: "Giới thiệu thương hiệu",
@@ -151,7 +146,6 @@ const experienceText = Object.freeze({
     heroTitle: "Dari semangkuk hangat dan gigitan renyah menjadi santapan yang ingin dinikmati kembali.",
     heroBody: "Kami menyiapkan setiap santapan dengan cermat, dari pasta berkuah dan tonkatsu hingga menu ramah keluarga.",
     heroLink: "Kenali merek kami",
-    showSlide: "Tampilkan foto",
     brandHeading: "Mau makan apa hari ini?",
     brandIntro: "Tiga merek dengan menu dan suasana bersantap yang berbeda.",
     brandDetail: "Tentang merek",
@@ -440,54 +434,64 @@ function FacebookLiveFeeds({ brands, locations, officialFacebookLabel, text }) {
   );
 }
 
-function GroupHero({ brands, companyName, text }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+const heroStreamOrders = Object.freeze([
+  Object.freeze([0, 1, 2]),
+  Object.freeze([2, 1, 0]),
+  Object.freeze([1, 2, 0]),
+  Object.freeze([0, 2, 1]),
+  Object.freeze([1, 0, 2]),
+  Object.freeze([2, 0, 1]),
+]);
 
-  useEffect(() => {
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return undefined;
-
-    const timer = window.setTimeout(() => {
-      setActiveIndex((index) => {
-        const randomOffset = Math.floor(Math.random() * Math.max(1, brands.length - 1)) + 1;
-        return (index + randomOffset) % brands.length;
-      });
-    }, 5500);
-
-    return () => window.clearTimeout(timer);
-  }, [activeIndex, brands.length]);
+function GroupHero({ brands, text }) {
+  const pastaBrand = brands.find((brand) => brand.id === "youzi-pasta");
+  const tonkatsuBrand = brands.find((brand) => brand.id === "zhimayouzi");
 
   return (
     <section className="rd-hero">
-      <div aria-hidden="true" className="rd-hero__kinetic">
-        {["forward", "reverse", "slow"].map((lane, laneIndex) => {
-          const orderedBrands = [...brands.slice(laneIndex), ...brands.slice(0, laneIndex)];
-          const movingText = orderedBrands.map((brand) => brand.name.replace("（芝麻柚子）", "")).join(" × ");
+      <div aria-hidden="true" className="rd-hero__streams">
+        {heroStreamOrders.map((order, index) => {
+          const movingText = order
+            .map((brandIndex) => brands[brandIndex]?.name.replace("（芝麻柚子）", ""))
+            .filter(Boolean)
+            .join(" × ");
           return (
-            <div className={`rd-hero__kinetic-lane rd-hero__kinetic-lane--${lane}`} key={lane}>
-              <span>{movingText} ×&nbsp;</span>
-              <span>{movingText} ×&nbsp;</span>
+            <div className={`rd-hero__stream rd-hero__stream--${index + 1}`} key={order.join("-")}>
+              <div className="rd-hero__stream-track">
+                <span>{movingText} ×&nbsp;</span>
+                <span>{movingText} ×&nbsp;</span>
+                <span>{movingText} ×&nbsp;</span>
+              </div>
             </div>
           );
         })}
       </div>
-      <Reveal className="rd-hero__gallery" variant="media">
-        {brands.map((brand, index) => (
-          <figure
-            aria-hidden={index !== activeIndex}
-            className={`rd-hero__frame rd-hero__frame--${index + 1}${index === activeIndex ? " is-active" : ""}`}
-            key={brand.id}
-          >
+      <div className="rd-hero__food-stage">
+        {pastaBrand ? (
+          <figure className="rd-hero__dish rd-hero__dish--pasta">
             <img
-              alt={index === activeIndex ? brand.mediaAlt : ""}
+              alt={pastaBrand.mediaAlt}
               decoding="async"
-              fetchPriority={index === 0 ? "high" : "auto"}
+              fetchPriority="high"
               loading="eager"
-              src={brand.media.hero}
+              src={pastaBrand.media.homeHero ?? pastaBrand.media.hero}
             />
+            <figcaption>{pastaBrand.name}</figcaption>
           </figure>
-        ))}
-      </Reveal>
+        ) : null}
+        {tonkatsuBrand ? (
+          <figure className="rd-hero__dish rd-hero__dish--tonkatsu">
+            <img
+              alt={tonkatsuBrand.mediaAlt}
+              decoding="async"
+              fetchPriority="high"
+              loading="eager"
+              src={tonkatsuBrand.media.homeHero ?? tonkatsuBrand.media.hero}
+            />
+            <figcaption>{tonkatsuBrand.name}</figcaption>
+          </figure>
+        ) : null}
+      </div>
       <Reveal className="rd-hero__copy" delay={140} variant="fade">
         <h1>
           {text.heroTitleLines
@@ -499,25 +503,7 @@ function GroupHero({ brands, companyName, text }) {
           <TextLink to="/brands">{text.heroLink}</TextLink>
           <TextLink className="rd-text-link--ghost" to="/locations">{text.heroStoreLink ?? text.findStore}</TextLink>
         </div>
-        <div className="rd-hero__status">
-          <div aria-label={text.showSlide} className="rd-hero__dots" role="group">
-            {brands.map((brand, index) => (
-              <button
-                aria-label={`${text.showSlide} ${index + 1}：${brand.name}`}
-                aria-pressed={index === activeIndex}
-                className={index === activeIndex ? "is-active" : undefined}
-                key={brand.id}
-                onClick={() => setActiveIndex(index)}
-                type="button"
-              >
-                <span aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        </div>
       </Reveal>
-      <p aria-hidden="true" className="rd-hero__brandline">{companyName} · FOOD &amp; TABLE</p>
-      <div aria-hidden="true" className="rd-hero__edge" />
     </section>
   );
 }
@@ -614,7 +600,7 @@ export function HomePage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <GroupHero brands={brands} companyName={content.company.displayName} text={text} />
+      <GroupHero brands={brands} text={text} />
 
       <section className="rd-brand-choice rd-section">
         <div className="rd-shell">
