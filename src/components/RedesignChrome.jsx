@@ -146,6 +146,10 @@ export function RedesignHeader({ companyName, locale, localeOptions, nav, onLoca
               </div>
             ) : null}
           </div>
+
+          <Link className="rd-header__cta" onClick={closeAll} to="/locations">
+            {locale === "zh-TW" ? "找門市" : ui.openMap}
+          </Link>
         </nav>
 
         <button
@@ -183,6 +187,8 @@ export function RedesignFooter({ brands, companyName, copy, nav }) {
           <Link to="/privacy">{copy.nav.privacy}</Link>
         </nav>
       </div>
+
+      <p className="rd-shell rd-footer__statement">吃頓好的，日子就有滋有味。</p>
 
       <div className="rd-shell rd-footer__brands" aria-label={copy.nav.brands}>
         {brands.map((brand) => (

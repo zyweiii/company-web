@@ -5,14 +5,15 @@ import { RedesignMap } from "../components/RedesignMap";
 
 const experienceText = Object.freeze({
   "zh-TW": {
-    heroTitle: "把一碗熱湯、一份酥脆，做成值得再回味的一餐。",
-    heroTitleLines: ["把一碗熱湯、", "一份酥脆，做成", "值得再回味的一餐。"],
-    heroBody: "旗下有籽義麵、芝麻有籽與有好多籽，從新竹到桃園，提供義式湯麵、日式豬排與多樣家庭料理。",
-    heroLink: "認識旗下品牌",
+    heroTitle: "好好吃飯，就是今天最好的安排。",
+    heroTitleLines: ["好好吃飯，", "就是今天最好的安排。"],
+    heroBody: "有籽義麵・芝麻有籽・有好多籽",
+    heroLink: "看看今天吃什麼",
+    heroStoreLink: "找門市",
     showSlide: "切換至照片",
-    brandHeading: "今天想吃什麼？",
-    brandIntro: "不同的料理、不同的用餐時刻，從三個品牌裡找到今天剛好的選擇。",
-    brandDetail: "看品牌介紹",
+    brandHeading: "一桌，三種好味道。",
+    brandIntro: "從一個人的熱湯，到一家人的酥脆分享，選一個今天最想靠近的味道。",
+    brandDetail: "認識品牌",
     findStore: "找門市",
     officialMenu: "官方菜單",
     recentHeading: "品牌動態",
@@ -31,6 +32,12 @@ const experienceText = Object.freeze({
     storeDirectory: "門市一覽",
     officialChannels: "品牌官方管道",
     mapSource: "台灣縣市輪廓採用政府開放資料",
+    missionHeading: "我們相信，好吃來自每一次不省略。",
+    missionBody: "現點製作、真材實料、把溫度送到桌邊。從一人食到一家人分享，都有剛剛好的選擇。",
+    missionLink: "關於國宸餐飲",
+    locationHeadingNew: "下一餐，從哪一間開始？",
+    updatesHeadingNew: "餐桌上的近況",
+    updatesBodyNew: "新菜色、門市消息與招募動態，都從這裡開始。",
   },
   en: {
     heroTitle: "From a warm bowl and a crisp cutlet to a meal worth returning to.",
@@ -433,22 +440,6 @@ function FacebookLiveFeeds({ brands, locations, officialFacebookLabel, text }) {
   );
 }
 
-function LocationPreview({ brands, locations, text }) {
-  return (
-    <section className="rd-location-preview rd-section">
-      <div className="rd-shell rd-location-preview__layout">
-        <Reveal className="rd-location-preview__map" variant="left">
-          <RedesignMap brands={brands} compact locations={locations} />
-        </Reveal>
-        <Reveal className="rd-location-preview__copy" variant="right">
-          <SectionHeading eyebrow={text.locationEyebrow} intro={text.locationBody}>{text.locationHeading}</SectionHeading>
-          <TextLink to="/locations">{text.viewLocations}</TextLink>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 function GroupHero({ brands, companyName, text }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -457,7 +448,10 @@ function GroupHero({ brands, companyName, text }) {
     if (reduceMotion) return undefined;
 
     const timer = window.setTimeout(() => {
-      setActiveIndex((index) => (index + 1) % brands.length);
+      setActiveIndex((index) => {
+        const randomOffset = Math.floor(Math.random() * Math.max(1, brands.length - 1)) + 1;
+        return (index + randomOffset) % brands.length;
+      });
     }, 5500);
 
     return () => window.clearTimeout(timer);
@@ -465,42 +459,46 @@ function GroupHero({ brands, companyName, text }) {
 
   return (
     <section className="rd-hero">
-      <Reveal className="rd-hero__slider" variant="media">
+      <div aria-hidden="true" className="rd-hero__kinetic">
+        {["forward", "reverse", "slow"].map((lane, laneIndex) => {
+          const orderedBrands = [...brands.slice(laneIndex), ...brands.slice(0, laneIndex)];
+          const movingText = orderedBrands.map((brand) => brand.name.replace("（芝麻柚子）", "")).join(" × ");
+          return (
+            <div className={`rd-hero__kinetic-lane rd-hero__kinetic-lane--${lane}`} key={lane}>
+              <span>{movingText} ×&nbsp;</span>
+              <span>{movingText} ×&nbsp;</span>
+            </div>
+          );
+        })}
+      </div>
+      <Reveal className="rd-hero__gallery" variant="media">
         {brands.map((brand, index) => (
           <figure
             aria-hidden={index !== activeIndex}
-            className={`rd-hero__slide rd-hero__slide--${brand.id}${index === activeIndex ? " is-active" : ""}`}
+            className={`rd-hero__frame rd-hero__frame--${index + 1}${index === activeIndex ? " is-active" : ""}`}
             key={brand.id}
           >
             <img
-              alt=""
-              aria-hidden="true"
-              className="rd-hero__slide-backdrop"
-              decoding="async"
-              fetchPriority={index === 0 ? "high" : "auto"}
-              loading={index === 0 ? "eager" : "lazy"}
-              src={brand.media.hero}
-            />
-            <img
               alt={index === activeIndex ? brand.mediaAlt : ""}
-              className="rd-hero__slide-image"
               decoding="async"
               fetchPriority={index === 0 ? "high" : "auto"}
-              loading={index === 0 ? "eager" : "lazy"}
+              loading="eager"
               src={brand.media.hero}
             />
           </figure>
         ))}
       </Reveal>
       <Reveal className="rd-hero__copy" delay={140} variant="fade">
-        <p className="rd-eyebrow">{companyName}</p>
         <h1>
           {text.heroTitleLines
             ? text.heroTitleLines.map((line) => <span key={line}>{line}</span>)
             : text.heroTitle}
         </h1>
         <p>{text.heroBody}</p>
-        <TextLink to="/brands">{text.heroLink}</TextLink>
+        <div className="rd-hero__actions">
+          <TextLink to="/brands">{text.heroLink}</TextLink>
+          <TextLink className="rd-text-link--ghost" to="/locations">{text.heroStoreLink ?? text.findStore}</TextLink>
+        </div>
         <div className="rd-hero__status">
           <div aria-label={text.showSlide} className="rd-hero__dots" role="group">
             {brands.map((brand, index) => (
@@ -518,12 +516,100 @@ function GroupHero({ brands, companyName, text }) {
           </div>
         </div>
       </Reveal>
+      <p aria-hidden="true" className="rd-hero__brandline">{companyName} · FOOD &amp; TABLE</p>
+      <div aria-hidden="true" className="rd-hero__edge" />
+    </section>
+  );
+}
+
+function MissionBand({ text }) {
+  return (
+    <section className="rd-mission-band">
+      <Reveal className="rd-mission-band__media" variant="media">
+        <img alt="炸物下鍋的現點製作過程" loading="lazy" src="/assets/brand-media/zhi-frying-detail.jpg" />
+      </Reveal>
+      <Reveal className="rd-mission-band__copy" variant="right">
+        <h2>{text.missionHeading ?? text.serviceFootprint}</h2>
+        <p>{text.missionBody ?? text.brandIntro}</p>
+        <TextLink to="/about">{text.missionLink ?? text.brandDetail}</TextLink>
+      </Reveal>
+    </section>
+  );
+}
+
+function DiningLocator({ brands, locations, text }) {
+  const [activeCity, setActiveCity] = useState("all");
+  const cityOptions = [
+    { id: "all", label: "全部" },
+    { id: "新竹", label: "新竹" },
+    { id: "桃園", label: "桃園" },
+  ];
+  const visibleLocations = activeCity === "all"
+    ? locations
+    : locations.filter((location) => location.city.includes(activeCity));
+  const brandNames = new Map(brands.map((brand) => [brand.id, brand.name]));
+
+  return (
+    <section className="rd-home-locations rd-section">
+      <div className="rd-shell">
+        <div className="rd-home-locations__heading">
+          <Reveal><h2>{text.locationHeadingNew ?? text.locationHeading}</h2></Reveal>
+          <div aria-label="城市篩選" className="rd-home-locations__filters" role="group">
+            {cityOptions.map((option) => (
+              <button
+                aria-pressed={activeCity === option.id}
+                className={activeCity === option.id ? "is-active" : undefined}
+                key={option.id}
+                onClick={() => setActiveCity(option.id)}
+                type="button"
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          <TextLink to="/locations">{text.viewLocations}</TextLink>
+        </div>
+        <div aria-live="polite" className="rd-home-locations__rows">
+          {visibleLocations.map((location) => (
+            <Link className="rd-home-location" key={location.id} to={`/locations#${location.id}`}>
+              <span className="rd-home-location__dot" />
+              <strong>{brandNames.get(location.brandId)}</strong>
+              <span>{location.displayName}</span>
+              <span>{location.address}</span>
+              <Arrow />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomeUpdates({ text, updates }) {
+  return (
+    <section className="rd-home-updates">
+      <div className="rd-shell rd-home-updates__inner">
+        <div>
+          <h2>{text.updatesHeadingNew ?? text.recentHeading}</h2>
+          <p>{text.updatesBodyNew ?? text.recentIntro}</p>
+        </div>
+        <div className="rd-home-updates__rail">
+          {updates.slice(0, 3).map((update) => (
+            <a href={update.url} key={update.id} rel="noreferrer" target="_blank">
+              <span>{update.category}</span>
+              <strong>{update.title}</strong>
+              <Arrow />
+            </a>
+          ))}
+        </div>
+        <TextLink to="/news">{text.viewAllUpdates}</TextLink>
+      </div>
     </section>
   );
 }
 
 export function HomePage({ content }) {
-  const { brands, copy, locale, locations } = content;
+  const { brands, locale, locations, updates } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
 
   return (
@@ -543,13 +629,9 @@ export function HomePage({ content }) {
         </div>
       </section>
 
-      <FacebookLiveFeeds
-        brands={brands}
-        locations={locations}
-        officialFacebookLabel={copy.ui.officialFacebook}
-        text={text}
-      />
-      <LocationPreview brands={brands} locations={locations} text={text} />
+      <MissionBand text={text} />
+      <DiningLocator brands={brands} locations={locations} text={text} />
+      <HomeUpdates text={text} updates={updates} />
     </main>
   );
 }
@@ -583,8 +665,8 @@ export function AboutPage({ content }) {
       <InteriorHero
         className="rd-interior-hero--about"
         eyebrow={copy.pages.about.eyebrow}
-        image="/assets/brand-media/youzi-branch-wenxin-full.jpg"
-        imageAlt="有籽義麵竹北文信店用餐空間"
+        image="/assets/brand-media/zhi-hero-table.jpg"
+        imageAlt="日式炸物定食與米飯俯拍"
         title={copy.pages.about.title}
       >
         <p>{copy.pages.about.body}</p>
@@ -625,7 +707,7 @@ export function BrandsPage({ content }) {
       <InteriorHero
         className="rd-interior-hero--brands"
         eyebrow={copy.pages.brands.eyebrow}
-        image="/assets/brand-media/zhi-tonkatsu-cheese.webp"
+        image="/assets/brand-media/zhi-sandwiches.jpg"
         imageAlt={brands[1].mediaAlt}
         title={copy.pages.brands.title}
       >
@@ -803,7 +885,7 @@ export function CareersPage({ content }) {
       <InteriorHero
         className="rd-interior-hero--careers"
         eyebrow={copy.pages.careers.eyebrow}
-        image="/assets/brand-media/youzi-kitchen.webp"
+        image="/assets/brand-media/zhi-frying-detail.jpg"
         imageAlt="有籽義麵門市廚房工作空間"
         title={copy.pages.careers.title}
       >

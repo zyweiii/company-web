@@ -76,10 +76,10 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/youzi-logo.webp",
-      hero: "/assets/brand-media/youzi-hero-crop.jpg",
-      feature: "/assets/brand-media/youzi-menu-spread.jpg",
-      card: "/assets/brand-media/youzi-dessert.jpg",
-      store: "/assets/brand-media/youzi-branch-wenxin-full.jpg",
+      hero: "/assets/brand-media/zhi-hot-pot.jpg",
+      feature: "/assets/brand-media/zhi-dessert.jpg",
+      card: "/assets/brand-media/zhi-crispy-set.jpg",
+      store: "/assets/brand-media/zhi-hero-table.jpg",
       availability: "ready",
     },
   },
@@ -98,10 +98,10 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/zhi-logo-horizontal-transparent.png",
-      hero: "/assets/brand-media/zhi-tonkatsu-cheese.webp",
-      feature: "/assets/brand-media/zhi-tonkatsu-1-1800.jpg",
-      card: "/assets/brand-media/zhi-tonkatsu-2-1800.jpg",
-      store: "/assets/brand-media/zhi-store.jpeg",
+      hero: "/assets/brand-media/zhi-hero-table.jpg",
+      feature: "/assets/brand-media/zhi-sandwiches.jpg",
+      card: "/assets/brand-media/zhi-frying-detail.jpg",
+      store: "/assets/brand-media/zhi-shared-table.jpg",
       availability: "ready",
     },
   },
@@ -117,9 +117,9 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/youhaoduozhi-logo.jpg",
-      hero: "/assets/brand-media/youhaoduozhi-dish.jpg",
-      feature: "/assets/brand-media/youhaoduozhi-dish.jpg",
-      card: "/assets/brand-media/youhaoduozhi-dish.jpg",
+      hero: "/assets/brand-media/zhi-curry-set.jpg",
+      feature: "/assets/brand-media/zhi-shared-table.jpg",
+      card: "/assets/brand-media/zhi-curry-set.jpg",
       store: null,
       availability: "ready",
     },
@@ -198,7 +198,7 @@ export const locations = Object.freeze([
     hours: yooziHours,
     website: officialLinks.youziWebsite,
     facebook: officialLinks.youziWenxinFacebook,
-    media: "/assets/brand-media/youzi-branch-wenxin-full.jpg",
+    media: "/assets/brand-media/zhi-hero-table.jpg",
   },
   {
     id: "youzi-changchun",
@@ -286,7 +286,7 @@ export const locations = Object.freeze([
     },
     website: null,
     facebook: officialLinks.youhaoduozhiFacebook,
-    media: "/assets/brand-media/youhaoduozhi-dish.jpg",
+    media: "/assets/brand-media/zhi-shared-table.jpg",
   },
 ]);
 
@@ -299,7 +299,7 @@ export const updates = Object.freeze([
     date: "2026-07-11",
     verified: true,
     source: { kind: "official-facebook", url: officialLinks.youziJuly11Post },
-    media: "/assets/brand-media/youzi-hero-crop.jpg",
+    media: "/assets/brand-media/zhi-hot-pot.jpg",
   },
   {
     id: "zhimayouzi-weather",
@@ -309,7 +309,7 @@ export const updates = Object.freeze([
     date: "2026-07-11",
     verified: true,
     source: { kind: "official-facebook", url: officialLinks.zhimayouziJuly11Post },
-    media: "/assets/brand-media/zhi-tonkatsu-cheese.webp",
+    media: "/assets/brand-media/zhi-sandwiches.jpg",
   },
   {
     id: "normal-opening",
@@ -319,7 +319,7 @@ export const updates = Object.freeze([
     date: "2026-07-11",
     verified: true,
     source: { kind: "official-facebook", url: officialLinks.youhaoduozhiJuly11Post },
-    media: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
+    media: "/assets/brand-media/zhi-curry-set.jpg",
   },
   {
     id: "recruitment",
@@ -329,7 +329,7 @@ export const updates = Object.freeze([
     date: "2026-07-31",
     verified: true,
     source: { kind: "official-recruitment", url: officialLinks.jiaCenYu1111 },
-    media: "/assets/brand-media/youzi-kitchen.webp",
+    media: "/assets/brand-media/zhi-frying-detail.jpg",
   },
 ]);
 
@@ -359,7 +359,7 @@ const rawCopyByLocale = {
     nav: {
       home: "首頁",
       about: "關於我們",
-      brands: "旗下品牌",
+      brands: "品牌餐桌",
       locations: "門市據點",
       news: "最新消息",
       careers: "人才招募",
