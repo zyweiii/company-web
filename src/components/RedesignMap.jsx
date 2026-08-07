@@ -50,6 +50,15 @@ export function RedesignMap({ activeBrand = "all", brands, compact = false, loca
               <a href={`#${location.id}`} key={location.id}>
                 <title>{location.displayName}</title>
                 <circle
+                  aria-hidden="true"
+                  className="rd-map__hit-area"
+                  cx={x}
+                  cy={y}
+                  fill="transparent"
+                  pointerEvents="all"
+                  r="27"
+                />
+                <circle
                   className={`rd-map__pulse rd-map__pulse--${location.brandId}`}
                   cx={x}
                   cy={y}

@@ -347,16 +347,25 @@ function SectionHeading({ children, eyebrow, intro }) {
   );
 }
 
-function BrandStory({ brand, index, locations, text }) {
+function BrandStory({ brand, index, locations, presentation = "catalog", text }) {
   const branchCount = locations.filter((location) => location.brandId === brand.id).length;
+  const isShowcase = presentation === "showcase";
+  const storyImage = isShowcase
+    ? (brand.media.showcase ?? brand.media.feature ?? brand.media.hero)
+    : (brand.media.feature ?? brand.media.hero);
+
   return (
-    <Reveal as="article" className={`rd-brand-story rd-brand-story--${index + 1} rd-brand-story--${brand.id}`} variant="media">
+    <Reveal
+      as="article"
+      className={`rd-brand-story rd-brand-story--${index + 1} rd-brand-story--${brand.id}${isShowcase ? " rd-brand-story--showcase" : ""}`}
+      variant="media"
+    >
       <Link className="rd-brand-story__media" to={`/brands/${brand.id}`}>
-        <img alt={brand.mediaAlt} loading="lazy" src={brand.media.feature ?? brand.media.hero} />
-        <span>{brand.name}</span>
+        <img alt={brand.mediaAlt} decoding="async" loading="lazy" src={storyImage} />
+        {isShowcase ? null : <span>{brand.name}</span>}
       </Link>
       <div className="rd-brand-story__content">
-        {brand.id !== "youzi-pasta" ? (
+        {isShowcase || brand.id !== "youzi-pasta" ? (
           <img alt="" aria-hidden="true" className="rd-brand-story__logo" loading="lazy" src={brand.media.logo} />
         ) : null}
         <p className="rd-brand-story__category">{brand.category}</p>
@@ -445,26 +454,74 @@ function FacebookLiveFeeds({ brands, locations, officialFacebookLabel, text }) {
 }
 
 function OrganicBackdrop({ variant = "home" }) {
+  if (variant === "home") {
+    return (
+      <>
+        <svg
+          aria-hidden="true"
+          className="rd-organic-backdrop rd-organic-backdrop--home rd-organic-backdrop--desktop"
+          preserveAspectRatio="none"
+          viewBox="0 0 1536 1024"
+        >
+          <rect className="rd-patch rd-patch--tomato" height="1024" width="1536" />
+          <path className="rd-patch rd-patch--cream" d="M-30-24H990c-38 125-58 218-70 322-11 95-34 164-18 215 18 57-80 120-202 162-108 32-221 45-341 50-128 10-246 0-389 23Z" />
+          <path className="rd-patch rd-patch--cream-warm" d="M236-24H906V361c-147-13-276-61-392-145C393 128 300 48 236-24Z" />
+          <path className="rd-patch rd-patch--yolk" d="M842-24h714v714c-142-47-270-55-388-18-130 41-232 28-322-13-74-34-101-91-80-167 31-111 40-207 37-299-3-86 9-158 39-217Z" />
+          <path className="rd-patch rd-patch--leaf" d="M1536 83c-49 16-81 32-114 83-38 58-17 133 10 185 34 68-7 126-62 182-35 35-45 79-46 120l212-33Z" />
+          <path className="rd-patch rd-patch--tomato" d="M241-10h525c-33 46-89 50-146 43-105-12-184-20-243 5-23 9-39 17-55 23-29-24-56-47-81-71Z" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          className="rd-organic-backdrop rd-organic-backdrop--home rd-organic-backdrop--mobile"
+          preserveAspectRatio="none"
+          viewBox="0 0 430 1120"
+        >
+          <rect className="rd-patch rd-patch--tomato" height="1120" width="430" />
+          <path className="rd-patch rd-patch--cream" d="M0 0h430v335c-40 28-79 39-122 32-54-8-83 17-99 73-21 76-63 121-126 137-29 7-55 12-77 17Z" />
+          <path className="rd-patch rd-patch--cream-warm" d="M108 0h322v126c-47-10-90-6-132 14-45 21-88 8-125-33-26-28-47-64-65-107Z" />
+          <path className="rd-patch rd-patch--yolk" d="M312 0h118v878c-43-18-88-19-134-7-62 16-104-8-122-72-17-61 4-126 20-192 21-87 11-165 28-256C241 249 270 132 312 0Z" />
+          <path className="rd-patch rd-patch--leaf" d="M430 178c-43 15-72 42-83 82-15 53 15 96 21 144 7 52-27 92-53 137-22 38-25 83-8 132l123 29Z" />
+          <path className="rd-patch rd-patch--tomato" d="M76-8h242c-22 50-65 67-112 55-58-15-90 16-130-55Z" />
+        </svg>
+      </>
+    );
+  }
+
   return (
-    <svg
-      aria-hidden="true"
-      className={`rd-organic-backdrop rd-organic-backdrop--${variant}`}
-      preserveAspectRatio="none"
-      viewBox="0 0 1600 1024"
-    >
-      <path className="rd-patch rd-patch--yolk" d="M767-42h890v629c-163 72-307 38-448 89-155 57-276 22-420-39-89-38-122-150-92-256 40-143 6-267 70-423Z" />
-      <path className="rd-patch rd-patch--cream" d="M-40-40h833c-46 149-11 270-61 393-44 108 40 204 49 312 10 122-55 222-178 258-193 56-421 11-643 101Z" />
-      <path className="rd-patch rd-patch--tomato" d="M233-44h574c-58 60-131 99-230 99-126 0-219-12-344-99ZM-28 780c221-80 399-8 573-62 153-48 243-16 363 58 104 63 174 96 324 59 154-38 258-31 396 13v229H-28Z" />
-      <path className="rd-patch rd-patch--leaf" d="M1458 121c104-63 172-64 221-39v664c-104 34-196 16-246-71-47-82-11-155 37-223 54-76-70-113-58-207 6-52 19-91 46-124Z" />
-      <path className="rd-patch rd-patch--orange" d="M1187 628c142-49 315-36 493-111v387c-137 25-296 9-429-48-99-43-169-75-247-61 38-80 94-137 183-167Z" />
-    </svg>
+    <>
+      <svg
+        aria-hidden="true"
+        className={`rd-organic-backdrop rd-organic-backdrop--${variant} rd-organic-backdrop--desktop`}
+        preserveAspectRatio="none"
+        viewBox="0 0 1600 1024"
+      >
+        <path className="rd-patch rd-patch--yolk" d="M767-42h890v629c-163 72-307 38-448 89-155 57-276 22-420-39-89-38-122-150-92-256 40-143 6-267 70-423Z" />
+        <path className="rd-patch rd-patch--cream" d="M-40-40h833c-46 149-11 270-61 393-44 108 40 204 49 312 10 122-55 222-178 258-193 56-421 11-643 101Z" />
+        <path className="rd-patch rd-patch--tomato" d="M233-44h574c-58 60-131 99-230 99-126 0-219-12-344-99ZM-28 780c221-80 399-8 573-62 153-48 243-16 363 58 104 63 174 96 324 59 154-38 258-31 396 13v229H-28Z" />
+        <path className="rd-patch rd-patch--leaf" d="M1458 121c104-63 172-64 221-39v664c-104 34-196 16-246-71-47-82-11-155 37-223 54-76-70-113-58-207 6-52 19-91 46-124Z" />
+        <path className="rd-patch rd-patch--orange" d="M1187 628c142-49 315-36 493-111v387c-137 25-296 9-429-48-99-43-169-75-247-61 38-80 94-137 183-167Z" />
+      </svg>
+      <svg
+        aria-hidden="true"
+        className={`rd-organic-backdrop rd-organic-backdrop--${variant} rd-organic-backdrop--mobile`}
+        preserveAspectRatio="none"
+        viewBox="0 0 430 900"
+      >
+        <rect className="rd-patch rd-patch--yolk" height="900" width="430" />
+        <path className="rd-patch rd-patch--cream" d="M0 0h430v394c-43 32-90 46-141 37-59-11-90 15-107 69-20 66-69 101-140 114L0 621Z" />
+        <path className="rd-patch rd-patch--cream-warm" d="M0 0h316c-22 57-60 86-113 86-77 0-132-31-203-86Z" />
+        <path className="rd-patch rd-patch--tomato" d="M89-8h264c-34 59-82 74-145 54-51-16-86-11-119-54Z" />
+        <path className="rd-patch rd-patch--leaf" d="M430 354c-50 17-82 50-85 99-4 58 37 89 18 143-13 37-39 71-28 116l95 24Z" />
+        <path className="rd-patch rd-patch--orange" d="M0 708c86-35 156-25 217 4 76 36 139 26 213-4v192H0Z" />
+      </svg>
+    </>
   );
 }
 
 function DoodleRays({ side }) {
   const paths = side === "left"
-    ? ["M4 6 15 14", "M2 20 19 21", "M7 35 17 27"]
-    : ["M19 5 8 14", "M22 20 5 22", "M17 35 7 28"];
+    ? ["M4 5c3 2 7 5 11 9", "M2 20c6-1 11 2 18 1", "M7 36c3-5 7-7 11-10"]
+    : ["M21 7c-4 2-7 5-10 8", "M23 20c-7 1-12-2-18 2", "M18 35c-2-4-6-5-11-7"];
   return (
     <svg aria-hidden="true" className={`rd-doodle-rays rd-doodle-rays--${side}`} viewBox="0 0 24 40">
       {paths.map((path) => <path d={path} key={path} />)}
@@ -537,9 +594,41 @@ function GroupHero({ brands, text }) {
         </div>
       </Reveal>
       <div className="rd-hero__bridge">
-        <DoodleRays side="left" />
-        <p>{text.heroPromise ?? text.brandHeading}</p>
-        <DoodleRays side="right" />
+        <svg aria-hidden="true" className="rd-hero__bridge-shape" preserveAspectRatio="none" viewBox="0 0 1500 210">
+          <path d="M0 210V96C0 48 37 26 98 20c108-11 201 25 320 7 126-19 230-14 340 16 120 32 226-26 366-18 140 8 236-17 376 17v168Z" />
+        </svg>
+        <div className="rd-hero__bridge-content">
+          <DoodleRays side="left" />
+          <p>{text.heroPromise ?? text.brandHeading}</p>
+          <DoodleRays side="right" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HeroPreview() {
+  return (
+    <section aria-hidden="true" className="rd-hero-preview">
+      <div className="rd-hero-preview__media rd-hero-preview__media--left">
+        <img
+          alt=""
+          decoding="async"
+          height="1064"
+          loading="lazy"
+          src="/assets/brand-media/youzi-branch-wenxin-full.jpg"
+          width="1600"
+        />
+      </div>
+      <div className="rd-hero-preview__media rd-hero-preview__media--right">
+        <img
+          alt=""
+          decoding="async"
+          height="1572"
+          loading="lazy"
+          src="/assets/brand-media/zhi-store.jpeg"
+          width="1180"
+        />
       </div>
     </section>
   );
@@ -638,6 +727,7 @@ export function HomePage({ content }) {
   return (
     <main id="main-content" tabIndex={-1}>
       <GroupHero brands={brands} text={text} />
+      <HeroPreview />
 
       <section className="rd-brand-choice rd-section">
         <div className="rd-shell">
@@ -646,7 +736,14 @@ export function HomePage({ content }) {
           </Reveal>
           <div className="rd-brand-stories">
             {brands.map((brand, index) => (
-              <BrandStory brand={brand} index={index} key={brand.id} locations={locations} text={text} />
+              <BrandStory
+                brand={brand}
+                index={index}
+                key={brand.id}
+                locations={locations}
+                presentation="showcase"
+                text={text}
+              />
             ))}
           </div>
         </div>

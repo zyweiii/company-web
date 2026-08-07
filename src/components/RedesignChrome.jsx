@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
 import { BrandMark } from "./BrandMark";
 import { MenuIcon } from "./Icons";
 
@@ -22,11 +22,62 @@ const primaryNavigationLabels = Object.freeze({
 export function RedesignHeader({ companyName, locale, nav, ui }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [compactNav, setCompactNav] = useState(false);
+  const { pathname } = useLocation();
   const menuId = useId();
+  const headerRef = useRef(null);
   const menuToggleRef = useRef(null);
+  const isHome = pathname === "/";
   const visibleNavigation = primaryNavigationOrder
     .map((id) => nav.find((item) => item.id === id))
     .filter(Boolean);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return undefined;
+
+    let animationFrame = null;
+    let lastFillProgress = -1;
+    let lastLogoSize = -1;
+
+    const syncFillProgress = () => {
+      animationFrame = null;
+      const nextFillProgress = isHome
+        ? Math.min(Math.max(window.scrollY / 140, 0), 1)
+        : 1;
+      const nextLogoProgress = isHome
+        ? Math.min(Math.max(window.scrollY / 70, 0), 1)
+        : 1;
+      const nextLogoSize = 132 - (46 * nextLogoProgress);
+
+      if (nextFillProgress !== lastFillProgress) {
+        header.style.setProperty("--header-fill-progress", String(nextFillProgress));
+        lastFillProgress = nextFillProgress;
+      }
+
+      if (nextLogoSize !== lastLogoSize) {
+        header.style.setProperty("--header-logo-size", `${nextLogoSize}px`);
+        lastLogoSize = nextLogoSize;
+      }
+    };
+
+    const scheduleFillProgress = () => {
+      if (animationFrame !== null) return;
+      animationFrame = window.requestAnimationFrame(syncFillProgress);
+    };
+
+    syncFillProgress();
+
+    if (!isHome) return undefined;
+
+    window.addEventListener("scroll", scheduleFillProgress, { passive: true });
+    window.addEventListener("pageshow", scheduleFillProgress);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleFillProgress);
+      window.removeEventListener("pageshow", scheduleFillProgress);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+    };
+  }, [isHome, pathname]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 1200px)");
@@ -59,7 +110,10 @@ export function RedesignHeader({ companyName, locale, nav, ui }) {
   };
 
   return (
-    <header className="rd-header rd-header--unified">
+    <header
+      className={`rd-header rd-header--unified${isHome ? " is-home" : ""}`}
+      ref={headerRef}
+    >
       <div className="rd-header__inner">
         <Link aria-label={`${companyName} ${nav[0]?.label ?? "首頁"}`} className="rd-wordmark" onClick={closeAll} to="/">
           <BrandMark className="rd-wordmark__mark" />
