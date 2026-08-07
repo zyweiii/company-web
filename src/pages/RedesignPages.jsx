@@ -444,23 +444,33 @@ function FacebookLiveFeeds({ brands, locations, officialFacebookLabel, text }) {
   );
 }
 
-const heroStreams = Object.freeze([
-  Object.freeze({ id: "zhima-left", brandId: "zhimayouzi" }),
-  Object.freeze({ id: "pasta-center", brandId: "youzi-pasta" }),
-  Object.freeze({ id: "many-top", brandId: "youhaoduozhi" }),
-  Object.freeze({ id: "zhima-right", brandId: "zhimayouzi" }),
-  Object.freeze({ id: "many-right", brandId: "youhaoduozhi" }),
-  Object.freeze({ id: "many-bottom", brandId: "youhaoduozhi" }),
-  Object.freeze({ id: "pasta-bottom", brandId: "youzi-pasta" }),
-]);
-
-const heroWave = (
-  <div aria-hidden="true" className="rd-hero__wave">
-    <svg preserveAspectRatio="none" viewBox="0 0 1600 260">
-      <path d="M0 66C221 168 427 77 662 119c261 48 470-44 938 45v96H0Z" />
+function OrganicBackdrop({ variant = "home" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`rd-organic-backdrop rd-organic-backdrop--${variant}`}
+      preserveAspectRatio="none"
+      viewBox="0 0 1600 1024"
+    >
+      <path className="rd-patch rd-patch--yolk" d="M767-42h890v629c-163 72-307 38-448 89-155 57-276 22-420-39-89-38-122-150-92-256 40-143 6-267 70-423Z" />
+      <path className="rd-patch rd-patch--cream" d="M-40-40h833c-46 149-11 270-61 393-44 108 40 204 49 312 10 122-55 222-178 258-193 56-421 11-643 101Z" />
+      <path className="rd-patch rd-patch--tomato" d="M233-44h574c-58 60-131 99-230 99-126 0-219-12-344-99ZM-28 780c221-80 399-8 573-62 153-48 243-16 363 58 104 63 174 96 324 59 154-38 258-31 396 13v229H-28Z" />
+      <path className="rd-patch rd-patch--leaf" d="M1458 121c104-63 172-64 221-39v664c-104 34-196 16-246-71-47-82-11-155 37-223 54-76-70-113-58-207 6-52 19-91 46-124Z" />
+      <path className="rd-patch rd-patch--orange" d="M1187 628c142-49 315-36 493-111v387c-137 25-296 9-429-48-99-43-169-75-247-61 38-80 94-137 183-167Z" />
     </svg>
-  </div>
-);
+  );
+}
+
+function DoodleRays({ side }) {
+  const paths = side === "left"
+    ? ["M4 6 15 14", "M2 20 19 21", "M7 35 17 27"]
+    : ["M19 5 8 14", "M22 20 5 22", "M17 35 7 28"];
+  return (
+    <svg aria-hidden="true" className={`rd-doodle-rays rd-doodle-rays--${side}`} viewBox="0 0 24 40">
+      {paths.map((path) => <path d={path} key={path} />)}
+    </svg>
+  );
+}
 
 function HeroBrandLine({ value }) {
   const names = value.split(" × ");
@@ -484,24 +494,7 @@ function GroupHero({ brands, text }) {
 
   return (
     <section className="rd-hero">
-      <div aria-hidden="true" className="rd-hero__streams">
-        {heroStreams.map((stream, index) => {
-          const movingText = brands
-            .find((brand) => brand.id === stream.brandId)
-            ?.name.replace("（芝麻柚子）", "");
-          if (!movingText) return null;
-          return (
-            <div className={`rd-hero__stream rd-hero__stream--${index + 1}`} key={stream.id}>
-              <div className="rd-hero__stream-track">
-                <span>{movingText}<i>×</i></span>
-                <span>{movingText}<i>×</i></span>
-                <span>{movingText}<i>×</i></span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      {heroWave}
+      <OrganicBackdrop variant="home" />
       <div className="rd-hero__food-stage">
         {pastaBrand ? (
           <figure className="rd-hero__dish rd-hero__dish--pasta">
@@ -544,9 +537,9 @@ function GroupHero({ brands, text }) {
         </div>
       </Reveal>
       <div className="rd-hero__bridge">
-        <span aria-hidden="true" className="rd-hero__burst rd-hero__burst--left"><i /><i /><i /></span>
+        <DoodleRays side="left" />
         <p>{text.heroPromise ?? text.brandHeading}</p>
-        <span aria-hidden="true" className="rd-hero__burst rd-hero__burst--right"><i /><i /><i /></span>
+        <DoodleRays side="right" />
       </div>
     </section>
   );
@@ -666,17 +659,22 @@ export function HomePage({ content }) {
   );
 }
 
-function InteriorHero({ children, className = "", eyebrow, image, imageAlt, title }) {
+function PageHero({ action = null, children, className = "", eyebrow, image = null, imageAlt = "", logo = null, title, tone = "yolk" }) {
   return (
-    <section className={`rd-interior-hero${className ? ` ${className}` : ""}`}>
-      <Reveal className="rd-interior-hero__copy" variant="left">
+    <section className={`rd-page-hero rd-page-hero--${tone}${image ? " rd-page-hero--with-media" : ""}${className ? ` ${className}` : ""}`}>
+      <OrganicBackdrop variant={`page-${tone}`} />
+      <Reveal className="rd-page-hero__copy" variant="left">
         <p className="rd-eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         {children}
+        {action}
       </Reveal>
-      <Reveal className="rd-interior-hero__media" variant="media">
-        <img alt={imageAlt} fetchPriority="high" src={image} />
-      </Reveal>
+      {image ? (
+        <Reveal className="rd-page-hero__media" variant="media">
+          <img alt={imageAlt} fetchPriority="high" src={image} />
+          {logo ? <img alt="" aria-hidden="true" className="rd-page-hero__logo" src={logo} /> : null}
+        </Reveal>
+      ) : null}
     </section>
   );
 }
@@ -692,15 +690,17 @@ export function AboutPage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <InteriorHero
-        className="rd-interior-hero--about"
+      <PageHero
+        action={<TextLink to="/brands">{text.brandDetail}</TextLink>}
+        className="rd-page-hero--about"
         eyebrow={copy.pages.about.eyebrow}
         image="/assets/brand-media/zhi-hero-table.jpg"
         imageAlt="日式炸物定食與米飯俯拍"
         title={copy.pages.about.title}
+        tone="tomato"
       >
         <p>{copy.pages.about.body}</p>
-      </InteriorHero>
+      </PageHero>
 
       <section className="rd-operations rd-section">
         <div className="rd-shell">
@@ -734,15 +734,16 @@ export function BrandsPage({ content }) {
   const text = experienceText[locale] ?? experienceText["zh-TW"];
   return (
     <main id="main-content" tabIndex={-1}>
-      <InteriorHero
-        className="rd-interior-hero--brands"
+      <PageHero
+        className="rd-page-hero--brands"
         eyebrow={copy.pages.brands.eyebrow}
         image="/assets/brand-media/zhi-sandwiches.jpg"
         imageAlt={brands[1].mediaAlt}
         title={copy.pages.brands.title}
+        tone="yolk"
       >
         <p>{copy.pages.brands.body}</p>
-      </InteriorHero>
+      </PageHero>
       <section className="rd-brands-index rd-section">
         <div className="rd-shell">
           {brands.map((brand, index) => (
@@ -762,21 +763,22 @@ export function BrandDetailPage({ content }) {
   if (!brand) return <NotFoundPage content={content} />;
   const brandLocations = locations.filter((location) => location.brandId === brand.id);
   const officialUrl = brand.website ?? brand.socialLinks[0]?.url;
+  const brandTone = brand.id === "youzi-pasta" ? "tomato" : brand.id === "zhimayouzi" ? "yolk" : "leaf";
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className={`rd-brand-hero rd-brand-hero--${brand.id}`}>
-        <Reveal className="rd-brand-hero__media" variant="media">
-          <img alt={brand.mediaAlt} fetchPriority="high" src={brand.media.hero} />
-        </Reveal>
-        <Reveal className="rd-brand-hero__copy" variant="right">
-          {brand.id !== "youzi-pasta" ? <img alt="" aria-hidden="true" className="rd-brand-hero__logo" src={brand.media.logo} /> : null}
-          <p className="rd-eyebrow">{brand.category}</p>
-          <h1>{brand.name}</h1>
-          <p>{brand.description}</p>
-          <TextLink external to={officialUrl}>{brand.website ? copy.ui.visitWebsite : copy.ui.officialFacebook}</TextLink>
-        </Reveal>
-      </section>
+      <PageHero
+        action={<TextLink external to={officialUrl}>{brand.website ? copy.ui.visitWebsite : copy.ui.officialFacebook}</TextLink>}
+        className={`rd-page-hero--brand rd-page-hero--brand-${brand.id}`}
+        eyebrow={brand.category}
+        image={brand.media.hero}
+        imageAlt={brand.mediaAlt}
+        logo={brand.id !== "youzi-pasta" ? brand.media.logo : null}
+        title={brand.name}
+        tone={brandTone}
+      >
+        <p>{brand.description}</p>
+      </PageHero>
 
       <section className="rd-brand-facts rd-section">
         <div className="rd-shell rd-brand-facts__layout">
@@ -834,15 +836,16 @@ export function LocationsPage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="rd-locations-intro">
-        <div className="rd-shell">
-          <Reveal>
-            <p className="rd-eyebrow">{copy.pages.locations.eyebrow}</p>
-            <h1>{copy.pages.locations.title}</h1>
-            <p>{copy.pages.locations.body}</p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        className="rd-page-hero--locations"
+        eyebrow={copy.pages.locations.eyebrow}
+        image="/assets/brand-media/youzi-shared-yellow-table.jpg"
+        imageAlt="有籽義麵餐桌上的料理分享"
+        title={copy.pages.locations.title}
+        tone="leaf"
+      >
+        <p>{copy.pages.locations.body}</p>
+      </PageHero>
 
       <section className="rd-directory rd-section">
         <div className="rd-shell">
@@ -876,16 +879,16 @@ export function NewsPage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="rd-news-hero">
-        <Reveal className="rd-news-hero__image" variant="media">
-          <img alt={brands[0].mediaAlt} fetchPriority="high" src={brands[0].media.feature ?? brands[0].media.hero} />
-        </Reveal>
-        <Reveal className="rd-news-hero__copy" variant="right">
-          <p className="rd-eyebrow">{copy.pages.news.eyebrow}</p>
-          <h1>{copy.pages.news.title}</h1>
-          <p>{copy.pages.news.body}</p>
-        </Reveal>
-      </section>
+      <PageHero
+        className="rd-page-hero--news"
+        eyebrow={copy.pages.news.eyebrow}
+        image={brands[0].media.feature ?? brands[0].media.hero}
+        imageAlt={brands[0].mediaAlt}
+        title={copy.pages.news.title}
+        tone="tomato"
+      >
+        <p>{copy.pages.news.body}</p>
+      </PageHero>
 
       <FacebookLiveFeeds
         brands={brands}
@@ -912,15 +915,16 @@ export function CareersPage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <InteriorHero
-        className="rd-interior-hero--careers"
+      <PageHero
+        className="rd-page-hero--careers"
         eyebrow={copy.pages.careers.eyebrow}
         image="/assets/brand-media/zhi-frying-detail.jpg"
         imageAlt="有籽義麵門市廚房工作空間"
         title={copy.pages.careers.title}
+        tone="orange"
       >
         <p>{copy.pages.careers.body}</p>
-      </InteriorHero>
+      </PageHero>
       <section className="rd-career-source rd-section">
         <div className="rd-shell">
           <div className="rd-career-source__layout">
@@ -1055,12 +1059,15 @@ export function PrivacyPage({ content }) {
   const sections = privacyDetails[locale] ?? privacyDetails["zh-TW"];
   return (
     <main id="main-content" tabIndex={-1}>
-      <article className="rd-legal rd-shell">
-        <Reveal>
-          <p className="rd-eyebrow">{copy.pages.privacy.eyebrow}</p>
-          <h1>{copy.pages.privacy.title}</h1>
-          <p className="rd-legal__lede">{copy.pages.privacy.body}</p>
-        </Reveal>
+      <PageHero
+        className="rd-page-hero--privacy"
+        eyebrow={copy.pages.privacy.eyebrow}
+        title={copy.pages.privacy.title}
+        tone="orange"
+      >
+        <p>{copy.pages.privacy.body}</p>
+      </PageHero>
+      <article className="rd-legal rd-shell rd-section">
         {sections.map((section) => (
           <section key={section.title}>
             <h2>{section.title}</h2>
@@ -1076,11 +1083,16 @@ export function PrivacyPage({ content }) {
 export function NotFoundPage({ content }) {
   const { copy } = content;
   return (
-    <main id="main-content" className="rd-not-found" tabIndex={-1}>
-      <p className="rd-eyebrow">{copy.pages.notFound.eyebrow}</p>
-      <h1>{copy.pages.notFound.title}</h1>
-      <p>{copy.pages.notFound.body}</p>
-      <TextLink to="/">{copy.pages.notFound.action}</TextLink>
+    <main id="main-content" tabIndex={-1}>
+      <PageHero
+        action={<TextLink to="/">{copy.pages.notFound.action}</TextLink>}
+        className="rd-page-hero--not-found"
+        eyebrow={copy.pages.notFound.eyebrow}
+        title={copy.pages.notFound.title}
+        tone="leaf"
+      >
+        <p>{copy.pages.notFound.body}</p>
+      </PageHero>
     </main>
   );
 }

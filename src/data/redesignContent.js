@@ -76,9 +76,9 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/youzi-logo.webp",
-      homeHero: "/assets/brand-media/homepage-display-image-yoozipasta.webp",
-      homeHeroWidth: 3295,
-      homeHeroHeight: 3034,
+      homeHero: "/assets/brand-media/homepage-display-image-yoozipasta-v2.webp",
+      homeHeroWidth: 1317,
+      homeHeroHeight: 1179,
       hero: "/assets/brand-media/youzi-shared-yellow-table.jpg",
       feature: "/assets/brand-media/youzi-shared-yellow-table.jpg",
       card: "/assets/brand-media/youzi-tomato-pasta-angle.jpg",
@@ -101,9 +101,9 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/zhi-logo-horizontal-transparent.png",
-      homeHero: "/assets/brand-media/homepage-display-image-zhimayouzi.webp",
-      homeHeroWidth: 1543,
-      homeHeroHeight: 1272,
+      homeHero: "/assets/brand-media/homepage-display-image-zhimayouzi-v2.webp",
+      homeHeroWidth: 1497,
+      homeHeroHeight: 1247,
       hero: "/assets/brand-media/zhi-hero-table.jpg",
       feature: "/assets/brand-media/zhi-sandwiches.jpg",
       card: "/assets/brand-media/zhi-frying-detail.jpg",
@@ -364,11 +364,11 @@ const rawCopyByLocale = {
     },
     nav: {
       home: "首頁",
-      about: "關於我們",
-      brands: "品牌餐桌",
+      about: "品牌故事",
+      brands: "菜單介紹",
       locations: "門市據點",
       news: "最新消息",
-      careers: "人才招募",
+      careers: "加入我們",
       contact: "聯絡我們",
       privacy: "隱私權說明",
     },
@@ -421,38 +421,33 @@ const rawCopyByLocale = {
         newsHeading: "門市公告與菜單資訊",
       },
       about: {
-        eyebrow: "關於我們",
+        eyebrow: "品牌故事",
         title: "從義式湯麵、日式豬排，到新豐的親子友善餐廳。",
-        body:
-          "我們以新竹、桃園為主要營運區域，依不同用餐情境發展有籽義麵、芝麻有籽與有好多籽，目前共設有 {locationCount} 間門市。從湯麵、豬排到家庭料理，每個品牌都有清楚的菜單定位。",
+        body: "以每一餐的溫度，把三個品牌串成一家人的日常選擇。",
         action: "查看旗下品牌",
       },
       brands: {
-        eyebrow: "旗下品牌",
+        eyebrow: "菜單介紹",
         title: "先看今天想吃什麼，再決定去哪一間。",
-        body:
-          "有籽義麵提供義式湯麵、咖哩、甜點與飲品；芝麻有籽主打現點現做的日式豬排；有好多籽則有咖哩豬排、烏龍麵、韓式炸雞與甜點。菜單與臨時公告請以品牌官方管道為準。",
+        body: "三個品牌，各自對應不同的食慾與相聚方式；先從今天想吃的開始。",
         action: "查看品牌與餐點",
       },
       locations: {
         eyebrow: "門市據點",
         title: "找離你最近的門市。",
-        body:
-          "可依品牌篩選 {locationCount} 間門市，查看地址、電話與一般營業資訊。出發前如遇連假或天候變化，請先確認品牌最新公告。",
+        body: "依品牌與地區查看地址、電話與營業時間。",
         action: "查看全部門市",
       },
       news: {
         eyebrow: "最新消息",
         title: "營業公告、菜單推薦與招募資訊。",
-        body:
-          "以下直接顯示各品牌 Facebook 官方動態並自動更新；臨時休息、售完品項與招募狀態仍可能調整，請以貼文與門市公告為準。",
+        body: "門市公告、菜單靈感與招募消息，直接整理在這裡。",
         action: "查看最新消息",
       },
       careers: {
-        eyebrow: "人才招募",
+        eyebrow: "加入我們",
         title: "想加入門市團隊？先看品牌最新招募公告。",
-        body:
-          "1111 的家岑譽餐飲有限公司職缺同步頁會即時顯示有籽義麵、芝麻有籽與芝麻柚子的公開職缺；另提供 104、yes123 與有好多籽官方 Facebook 入口。",
+        body: "看看目前開放的門市職缺，找到適合你的品牌與工作節奏。",
         action: "查看招募消息",
       },
       contact: {

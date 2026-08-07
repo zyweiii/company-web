@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { RedesignFooter, RedesignHeader } from "./components/RedesignChrome";
 import { RouteEffects } from "./components/Motion";
@@ -9,7 +9,6 @@ import {
   getLocalizedLocations,
   getLocalizedNavigation,
   getLocalizedUpdates,
-  locales,
   recruitmentSources,
   siteMetrics,
 } from "./data/redesignContent";
@@ -18,7 +17,6 @@ import {
   BrandDetailPage,
   BrandsPage,
   CareersPage,
-  ContactPage,
   HomePage,
   LocationsPage,
   NewsPage,
@@ -26,16 +24,8 @@ import {
   PrivacyPage,
 } from "./pages/RedesignPages";
 
-const localeStorageKey = "company-web-locale";
-
-function readInitialLocale() {
-  if (typeof window === "undefined") return "zh-TW";
-  const storedLocale = window.localStorage.getItem(localeStorageKey);
-  return locales.some((item) => item.code === storedLocale) ? storedLocale : "zh-TW";
-}
-
 function App() {
-  const [locale, setLocale] = useState(readInitialLocale);
+  const locale = "zh-TW";
   const location = useLocation();
   const copy = getCopy(locale);
   const nav = getLocalizedNavigation(locale);
@@ -57,9 +47,7 @@ function App() {
   );
 
   useEffect(() => {
-    const currentLocale = locales.find((item) => item.code === locale) ?? locales[0];
-    document.documentElement.lang = currentLocale.htmlLang;
-    window.localStorage.setItem(localeStorageKey, locale);
+    document.documentElement.lang = "zh-Hant";
 
     let metaDescription = document.querySelector('meta[name="description"]');
     if (!metaDescription) {
@@ -68,7 +56,7 @@ function App() {
       document.head.appendChild(metaDescription);
     }
     metaDescription.setAttribute("content", copy.meta.description);
-  }, [copy.meta.description, locale]);
+  }, [copy.meta.description]);
 
   useEffect(() => {
     if (!location.hash) return undefined;
@@ -100,10 +88,7 @@ function App() {
       <RedesignHeader
         companyName={company.displayName}
         locale={locale}
-        localeOptions={locales}
         nav={nav}
-        onLocaleChange={setLocale}
-        overlay={location.pathname === "/"}
         ui={copy.ui}
       />
       <Routes>
@@ -115,7 +100,7 @@ function App() {
         <Route element={<LocationsPage content={content} />} path="/locations" />
         <Route element={<NewsPage content={content} />} path="/news" />
         <Route element={<CareersPage content={content} />} path="/careers" />
-        <Route element={<ContactPage content={content} />} path="/contact" />
+        <Route element={<Navigate replace to="/locations" />} path="/contact" />
         <Route element={<PrivacyPage content={content} />} path="/privacy" />
         <Route element={<NotFoundPage content={content} />} path="*" />
       </Routes>
