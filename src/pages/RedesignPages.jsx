@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
+import { EditorialPageHero } from "../components/EditorialPageHero";
+import { MenuShowcase } from "../components/MenuShowcase";
 import { CountUp, Reveal } from "../components/Motion";
 import { RedesignMap } from "../components/RedesignMap";
+import { menuProfiles, pageVisuals } from "../data/redesignContent";
 
 const experienceText = Object.freeze({
   "zh-TW": {
@@ -14,8 +17,12 @@ const experienceText = Object.freeze({
     brandHeading: "一桌，三種好味道。",
     brandIntro: "從一個人的熱湯，到一家人的酥脆分享，選一個今天最想靠近的味道。",
     brandDetail: "認識品牌",
+    brandGroupLabel: "旗下品牌",
+    categoriesHeading: "餐點方向",
     findStore: "找門市",
+    officialFacebook: "官方 Facebook",
     officialMenu: "官方菜單",
+    visitWebsite: "品牌官網",
     recentHeading: "品牌動態",
     recentIntro: "從新店營業資訊、菜單更新到人才招募，整理旗下品牌近期消息。",
     liveFeedNote: "以下內容由 Facebook 官方動態嵌入自動更新；載入後，瀏覽器會直接連線至 Meta。",
@@ -38,6 +45,18 @@ const experienceText = Object.freeze({
     locationHeadingNew: "下一餐，從哪一間開始？",
     updatesHeadingNew: "餐桌上的近況",
     updatesBodyNew: "新菜色、門市消息與招募動態，都從這裡開始。",
+    menuShowcaseHeading: "從招牌口味開始選",
+    menuShowcaseIntro: "三個品牌依序展開；餐點供應與完整內容，請由各段連到官方菜單或官方 Facebook 確認。",
+    menuShowcaseNavigation: "前往各品牌菜單介紹",
+    storyVisualLabel: "三個餐飲品牌與芝麻有籽餐桌",
+    menuVisualLabel: "有籽義麵與芝麻有籽招牌餐點",
+    serviceRegionsLabel: "服務地區",
+    locationsVisualLabel: "門市分布地圖與餐廳空間",
+    newsVisualLabel: "品牌焦點消息與近期公告",
+    workAreaLabel: "工作地區",
+    jobTypesLabel: "職缺類型",
+    jobTypesValue: "正職・兼職",
+    careersVisualLabel: "有籽義麵與芝麻有籽廚房工作場景",
   },
   en: {
     heroTitle: "From a warm bowl and a crisp cutlet to a meal worth returning to.",
@@ -46,8 +65,12 @@ const experienceText = Object.freeze({
     brandHeading: "What would you like today?",
     brandIntro: "Three distinct menus for different appetites and dining moments.",
     brandDetail: "Brand story",
+    brandGroupLabel: "Our brands",
+    categoriesHeading: "Menu highlights",
     findStore: "Find a location",
+    officialFacebook: "Official Facebook",
     officialMenu: "Official menu",
+    visitWebsite: "Brand website",
     recentHeading: "What is happening in our restaurants",
     recentIntro: "Store openings, menu updates and recruitment news from our restaurant brands.",
     liveFeedNote: "These official Facebook timelines update automatically. Loading them connects your browser directly to Meta.",
@@ -64,6 +87,18 @@ const experienceText = Object.freeze({
     storeDirectory: "Location directory",
     officialChannels: "Official brand channels",
     mapSource: "Taiwan outline based on government open data",
+    menuShowcaseHeading: "Start with the flavor you want",
+    menuShowcaseIntro: "Browse all three brands, then use each official menu or Facebook page to confirm current offerings.",
+    menuShowcaseNavigation: "Jump to a brand menu",
+    storyVisualLabel: "Three restaurant brands and a Zhimayouzi dining table",
+    menuVisualLabel: "Signature dishes from Yoozi Pasta and Zhimayouzi",
+    serviceRegionsLabel: "Service area",
+    locationsVisualLabel: "Restaurant map and dining space",
+    newsVisualLabel: "Featured brand update and recent notices",
+    workAreaLabel: "Work area",
+    jobTypesLabel: "Roles",
+    jobTypesValue: "Full-time · Part-time",
+    careersVisualLabel: "Kitchen work scenes from Yoozi Pasta and Zhimayouzi",
   },
   ja: {
     heroTitle: "温かな一杯と揚げたての食感を、また来たくなる一食へ。",
@@ -72,8 +107,12 @@ const experienceText = Object.freeze({
     brandHeading: "今日は何を食べますか？",
     brandIntro: "料理も過ごし方も異なる3つのブランドから、今日に合う一軒を。",
     brandDetail: "ブランド紹介",
+    brandGroupLabel: "ブランド一覧",
+    categoriesHeading: "料理の特徴",
     findStore: "店舗を探す",
+    officialFacebook: "公式Facebook",
     officialMenu: "公式メニュー",
+    visitWebsite: "ブランド公式サイト",
     recentHeading: "お店からのお知らせ",
     recentIntro: "新店舗の営業、メニュー更新、採用情報など、各ブランドの最新情報をお届けします。",
     liveFeedNote: "以下のFacebook公式タイムラインは自動更新されます。読み込み時にブラウザーからMetaへ直接接続します。",
@@ -90,6 +129,18 @@ const experienceText = Object.freeze({
     storeDirectory: "店舗一覧",
     officialChannels: "公式ブランド窓口",
     mapSource: "台湾の輪郭は政府オープンデータを使用",
+    menuShowcaseHeading: "食べたい味から選ぶ",
+    menuShowcaseIntro: "3つのブランドを順にご覧いただけます。現在の提供内容は各公式メニューまたはFacebookでご確認ください。",
+    menuShowcaseNavigation: "ブランド別メニュー紹介へ移動",
+    storyVisualLabel: "3つのレストランブランドと芝麻有籽の食卓",
+    menuVisualLabel: "有籽義麵と芝麻有籽の看板料理",
+    serviceRegionsLabel: "営業エリア",
+    locationsVisualLabel: "店舗分布図と店内空間",
+    newsVisualLabel: "注目のお知らせと最近の更新",
+    workAreaLabel: "勤務地",
+    jobTypesLabel: "雇用形態",
+    jobTypesValue: "正社員・アルバイト",
+    careersVisualLabel: "有籽義麵と芝麻有籽の厨房風景",
   },
   ko: {
     heroTitle: "따뜻한 한 그릇과 바삭한 한입을, 다시 찾고 싶은 한 끼로 만듭니다.",
@@ -98,8 +149,12 @@ const experienceText = Object.freeze({
     brandHeading: "오늘은 무엇을 드시겠어요?",
     brandIntro: "서로 다른 메뉴와 식사 순간에 맞춘 세 브랜드를 만나보세요.",
     brandDetail: "브랜드 소개",
+    brandGroupLabel: "브랜드 목록",
+    categoriesHeading: "메뉴 특징",
     findStore: "매장 찾기",
+    officialFacebook: "공식 Facebook",
     officialMenu: "공식 메뉴",
+    visitWebsite: "브랜드 웹사이트",
     recentHeading: "매장의 최근 소식",
     recentIntro: "신규 매장 영업, 메뉴 업데이트, 채용 등 브랜드의 최근 소식을 전합니다.",
     liveFeedNote: "아래 공식 Facebook 타임라인은 자동으로 갱신됩니다. 로드하면 브라우저가 Meta에 직접 연결됩니다.",
@@ -116,6 +171,18 @@ const experienceText = Object.freeze({
     storeDirectory: "매장 목록",
     officialChannels: "브랜드 공식 채널",
     mapSource: "대만 지도 윤곽은 정부 공개 데이터 사용",
+    menuShowcaseHeading: "원하는 맛부터 골라보세요",
+    menuShowcaseIntro: "세 브랜드를 차례로 살펴보고, 현재 제공 메뉴는 각 공식 메뉴 또는 Facebook에서 확인하세요.",
+    menuShowcaseNavigation: "브랜드별 메뉴 소개로 이동",
+    storyVisualLabel: "세 레스토랑 브랜드와 芝麻有籽의 식탁",
+    menuVisualLabel: "有籽義麵와 芝麻有籽의 대표 메뉴",
+    serviceRegionsLabel: "운영 지역",
+    locationsVisualLabel: "매장 지도와 식사 공간",
+    newsVisualLabel: "주요 브랜드 소식과 최근 공지",
+    workAreaLabel: "근무 지역",
+    jobTypesLabel: "고용 형태",
+    jobTypesValue: "정규직・파트타임",
+    careersVisualLabel: "有籽義麵와 芝麻有籽의 주방 현장",
   },
   vi: {
     heroTitle: "Từ tô súp ấm và miếng thịt giòn đến bữa ăn khiến mọi người muốn quay lại.",
@@ -124,8 +191,12 @@ const experienceText = Object.freeze({
     brandHeading: "Hôm nay bạn muốn ăn gì?",
     brandIntro: "Ba thương hiệu với thực đơn và khoảnh khắc dùng bữa riêng.",
     brandDetail: "Giới thiệu thương hiệu",
+    brandGroupLabel: "Các thương hiệu",
+    categoriesHeading: "Điểm nổi bật của thực đơn",
     findStore: "Tìm cửa hàng",
+    officialFacebook: "Facebook chính thức",
     officialMenu: "Thực đơn chính thức",
+    visitWebsite: "Trang web thương hiệu",
     recentHeading: "Chuyện mới ở cửa hàng",
     recentIntro: "Tin mới về cửa hàng, cập nhật thực đơn và tuyển dụng từ các thương hiệu của chúng tôi.",
     liveFeedNote: "Các dòng thời gian Facebook chính thức bên dưới tự động cập nhật. Khi tải, trình duyệt kết nối trực tiếp tới Meta.",
@@ -142,6 +213,18 @@ const experienceText = Object.freeze({
     storeDirectory: "Danh sách cửa hàng",
     officialChannels: "Kênh chính thức",
     mapSource: "Bản đồ Đài Loan dùng dữ liệu mở của chính phủ",
+    menuShowcaseHeading: "Bắt đầu từ hương vị bạn muốn",
+    menuShowcaseIntro: "Khám phá lần lượt ba thương hiệu và kiểm tra món đang phục vụ trên thực đơn hoặc Facebook chính thức.",
+    menuShowcaseNavigation: "Đi đến thực đơn theo thương hiệu",
+    storyVisualLabel: "Ba thương hiệu nhà hàng và bàn ăn của Zhimayouzi",
+    menuVisualLabel: "Món đặc trưng của Yoozi Pasta và Zhimayouzi",
+    serviceRegionsLabel: "Khu vực phục vụ",
+    locationsVisualLabel: "Bản đồ cửa hàng và không gian dùng bữa",
+    newsVisualLabel: "Tin nổi bật và thông báo gần đây",
+    workAreaLabel: "Khu vực làm việc",
+    jobTypesLabel: "Hình thức làm việc",
+    jobTypesValue: "Toàn thời gian・Bán thời gian",
+    careersVisualLabel: "Không gian làm việc trong bếp của Yoozi Pasta và Zhimayouzi",
   },
   id: {
     heroTitle: "Dari semangkuk hangat dan gigitan renyah menjadi santapan yang ingin dinikmati kembali.",
@@ -150,8 +233,12 @@ const experienceText = Object.freeze({
     brandHeading: "Mau makan apa hari ini?",
     brandIntro: "Tiga merek dengan menu dan suasana bersantap yang berbeda.",
     brandDetail: "Tentang merek",
+    brandGroupLabel: "Merek kami",
+    categoriesHeading: "Pilihan menu",
     findStore: "Cari gerai",
+    officialFacebook: "Facebook resmi",
     officialMenu: "Menu resmi",
+    visitWebsite: "Situs merek",
     recentHeading: "Kabar terbaru dari gerai",
     recentIntro: "Kabar terbaru tentang gerai, pembaruan menu, dan rekrutmen dari merek kami.",
     liveFeedNote: "Linimasa Facebook resmi berikut diperbarui otomatis. Saat dimuat, browser terhubung langsung ke Meta.",
@@ -168,6 +255,18 @@ const experienceText = Object.freeze({
     storeDirectory: "Daftar gerai",
     officialChannels: "Kanal resmi merek",
     mapSource: "Peta Taiwan menggunakan data terbuka pemerintah",
+    menuShowcaseHeading: "Mulai dari rasa yang Anda inginkan",
+    menuShowcaseIntro: "Jelajahi ketiga merek, lalu periksa menu yang tersedia melalui menu resmi atau Facebook masing-masing.",
+    menuShowcaseNavigation: "Buka menu berdasarkan merek",
+    storyVisualLabel: "Tiga merek restoran dan meja makan Zhimayouzi",
+    menuVisualLabel: "Hidangan khas Yoozi Pasta dan Zhimayouzi",
+    serviceRegionsLabel: "Area layanan",
+    locationsVisualLabel: "Peta gerai dan ruang makan",
+    newsVisualLabel: "Kabar utama dan pengumuman terbaru",
+    workAreaLabel: "Area kerja",
+    jobTypesLabel: "Jenis pekerjaan",
+    jobTypesValue: "Penuh waktu・Paruh waktu",
+    careersVisualLabel: "Suasana kerja dapur Yoozi Pasta dan Zhimayouzi",
   },
 });
 
@@ -586,8 +685,7 @@ function GroupHero({ brands, text }) {
             : text.heroTitle}
         </h1>
         <HeroBrandLine value={text.heroBody} />
-        <div className="rd-hero__actions">
-          <TextLink to="/brands">{text.heroLink}</TextLink>
+        <div className="rd-hero__actions rd-hero__actions--single">
           <TextLink className="rd-text-link--ghost" leadingIcon={<LocationPin />} to="/locations">
             {text.heroStoreLink ?? text.findStore}
           </TextLink>
@@ -701,20 +799,22 @@ function HomeUpdates({ text, updates }) {
   return (
     <section className="rd-home-updates">
       <div className="rd-shell rd-home-updates__inner">
-        <div>
+        <Reveal>
           <h2>{text.updatesHeadingNew ?? text.recentHeading}</h2>
           <p>{text.updatesBodyNew ?? text.recentIntro}</p>
-        </div>
-        <div className="rd-home-updates__rail">
+        </Reveal>
+        <Reveal className="rd-home-updates__rail" delay={80} variant="media">
           {updates.slice(0, 3).map((update) => (
-            <a href={update.url} key={update.id} rel="noreferrer" target="_blank">
+            <a href={update.source?.url} key={update.id} rel="noreferrer" target="_blank">
               <span>{update.category}</span>
               <strong>{update.title}</strong>
               <Arrow />
             </a>
           ))}
-        </div>
-        <TextLink to="/news">{text.viewAllUpdates}</TextLink>
+        </Reveal>
+        <Reveal delay={140}>
+          <TextLink to="/news">{text.viewAllUpdates}</TextLink>
+        </Reveal>
       </div>
     </section>
   );
@@ -776,6 +876,143 @@ function PageHero({ action = null, children, className = "", eyebrow, image = nu
   );
 }
 
+function EditorialPicture({ alt, className = "", eager = false, visual }) {
+  if (!visual?.src) return null;
+
+  return (
+    <img
+      alt={alt ?? visual.alt}
+      className={className}
+      decoding="async"
+      fetchPriority={eager ? "high" : "auto"}
+      height={visual.height}
+      loading={eager ? "eager" : "lazy"}
+      sizes="(max-width: 760px) 100vw, (max-width: 1200px) 58vw, 52vw"
+      src={visual.src}
+      width={visual.width}
+    />
+  );
+}
+
+function StoryHeroVisual({ brands, label }) {
+  return (
+    <div className="rd-story-hero-visual">
+      <figure className="rd-story-hero-visual__photo">
+        <EditorialPicture alt="" eager visual={pageVisuals.about} />
+      </figure>
+      <div aria-label={label} className="rd-story-hero-visual__brands">
+        {brands.map((brand) => <span key={brand.id}>{brand.name}</span>)}
+      </div>
+    </div>
+  );
+}
+
+function MenuHeroVisual({ brands }) {
+  const pastaBrand = brands.find((brand) => brand.id === "youzi-pasta");
+  const tonkatsuBrand = brands.find((brand) => brand.id === "zhimayouzi");
+
+  return (
+    <div className="rd-menu-hero-visual">
+      {pastaBrand ? (
+        <img
+          alt={pastaBrand.mediaAlt}
+          className="rd-menu-hero-visual__pasta"
+          decoding="async"
+          fetchPriority="high"
+          height={pastaBrand.media.homeHeroHeight}
+          loading="eager"
+          src={pastaBrand.media.homeHero}
+          width={pastaBrand.media.homeHeroWidth}
+        />
+      ) : null}
+      {tonkatsuBrand ? (
+        <img
+          alt={tonkatsuBrand.mediaAlt}
+          className="rd-menu-hero-visual__tonkatsu"
+          decoding="async"
+          fetchPriority="high"
+          height={tonkatsuBrand.media.homeHeroHeight}
+          loading="eager"
+          src={tonkatsuBrand.media.homeHero}
+          width={tonkatsuBrand.media.homeHeroWidth}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function LocationsHeroVisual({ brands, locations }) {
+  return (
+    <div className="rd-locations-hero-visual">
+      <figure className="rd-locations-hero-visual__photo">
+        <EditorialPicture alt="" eager visual={pageVisuals.locations} />
+      </figure>
+      <div className="rd-locations-hero-visual__map">
+        <RedesignMap brands={brands} compact locations={locations} />
+      </div>
+      <div className="rd-locations-hero-visual__list">
+        {locations.slice(0, 3).map((location) => (
+          <a href={`#${location.id}`} key={location.id}>
+            <span>{location.city}</span>
+            <strong>{location.displayName}</strong>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function NewsHeroVisual({ updates }) {
+  const [featured, ...recent] = updates;
+  if (!featured) return null;
+
+  return (
+    <div className="rd-news-hero-visual">
+      <a
+        className="rd-news-hero-visual__feature"
+        href={featured.source?.url}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <img alt="" aria-hidden="true" decoding="async" fetchPriority="high" src={featured.media} />
+        <span>{featured.date}・{featured.category}</span>
+        <strong>{featured.title}</strong>
+      </a>
+      <div className="rd-news-hero-visual__recent">
+        {recent.slice(0, 3).map((update) => (
+          <a href={update.source?.url} key={update.id} rel="noreferrer" target="_blank">
+            <span>{update.date}</span>
+            <strong>{update.title}</strong>
+            <Arrow />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CareersHeroVisual() {
+  return (
+    <div className="rd-careers-hero-visual">
+      <figure className="rd-careers-hero-visual__main">
+        <img
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          height="1883"
+          loading="eager"
+          src="/assets/brand-media/zhi-frying-detail.jpg"
+          width="1256"
+        />
+      </figure>
+      <figure className="rd-careers-hero-visual__detail">
+        <EditorialPicture alt="" visual={pageVisuals.careers} />
+      </figure>
+    </div>
+  );
+}
+
 export function AboutPage({ content }) {
   const { brands, copy, locale, metrics } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
@@ -787,17 +1024,17 @@ export function AboutPage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        action={<TextLink to="/brands">{text.brandDetail}</TextLink>}
-        className="rd-page-hero--about"
+      <EditorialPageHero
+        actions={[{ label: copy.pages.about.action, to: "/brands" }]}
+        body={copy.pages.about.body}
         eyebrow={copy.pages.about.eyebrow}
-        image="/assets/brand-media/zhi-hero-table.jpg"
-        imageAlt="日式炸物定食與米飯俯拍"
+        facts={metricItems}
         title={copy.pages.about.title}
         tone="tomato"
-      >
-        <p>{copy.pages.about.body}</p>
-      </PageHero>
+        variant="story"
+        visual={<StoryHeroVisual brands={brands} label={text.brandGroupLabel} />}
+        visualLabel={text.storyVisualLabel}
+      />
 
       <section className="rd-operations rd-section">
         <div className="rd-shell">
@@ -813,7 +1050,7 @@ export function AboutPage({ content }) {
           <div className="rd-about-brands">
             {brands.map((brand, index) => (
               <Reveal as="article" delay={index * 80} key={brand.id}>
-                <p>{String(index + 1).padStart(2, "0")}</p>
+                <p>{brand.category}</p>
                 <h3>{brand.name}</h3>
                 <p>{brand.description}</p>
                 <TextLink to={`/brands/${brand.id}`}>{text.brandDetail}</TextLink>
@@ -829,25 +1066,50 @@ export function AboutPage({ content }) {
 export function BrandsPage({ content }) {
   const { brands, copy, locale, locations } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
+  const localizedMenuProfiles = useMemo(() => {
+    if (locale === "zh-TW") return menuProfiles;
+
+    return menuProfiles.map((profile) => {
+      const brand = brands.find((item) => item.id === profile.brandId);
+      return {
+        brandId: profile.brandId,
+        id: profile.id,
+        image: {
+          ...profile.image,
+          alt: brand?.mediaAlt ?? "",
+        },
+      };
+    });
+  }, [brands, locale]);
+
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        className="rd-page-hero--brands"
+      <EditorialPageHero
+        actions={[{ href: "#menu-showcase", label: copy.pages.brands.action }]}
+        body={copy.pages.brands.body}
         eyebrow={copy.pages.brands.eyebrow}
-        image="/assets/brand-media/zhi-sandwiches.jpg"
-        imageAlt={brands[1].mediaAlt}
         title={copy.pages.brands.title}
         tone="yolk"
-      >
-        <p>{copy.pages.brands.body}</p>
-      </PageHero>
-      <section className="rd-brands-index rd-section">
-        <div className="rd-shell">
-          {brands.map((brand, index) => (
-            <BrandStory brand={brand} index={index} key={brand.id} locations={locations} text={text} />
-          ))}
-        </div>
-      </section>
+        variant="menu"
+        visual={<MenuHeroVisual brands={brands} />}
+        visualLabel={text.menuVisualLabel}
+      />
+      <MenuShowcase
+        brands={brands}
+        locations={locations}
+        profiles={localizedMenuProfiles}
+        text={{
+          brandDetail: text.brandDetail,
+          categoriesHeading: text.categoriesHeading,
+          heading: text.menuShowcaseHeading,
+          intro: text.menuShowcaseIntro,
+          navigationLabel: text.menuShowcaseNavigation,
+          officialFacebook: text.officialFacebook,
+          officialMenu: text.officialMenu,
+          storeUnit: text.storeUnit,
+          visitWebsite: text.visitWebsite,
+        }}
+      />
     </main>
   );
 }
@@ -933,18 +1195,22 @@ export function LocationsPage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        className="rd-page-hero--locations"
+      <EditorialPageHero
+        actions={[{ href: "#store-directory", label: copy.pages.locations.action }]}
+        body={copy.pages.locations.body}
         eyebrow={copy.pages.locations.eyebrow}
-        image="/assets/brand-media/youzi-shared-yellow-table.jpg"
-        imageAlt="有籽義麵餐桌上的料理分享"
+        facts={[
+          { label: text.storeUnit, value: locations.length },
+          { label: text.serviceRegionsLabel, value: text.locationEyebrow },
+        ]}
         title={copy.pages.locations.title}
         tone="leaf"
-      >
-        <p>{copy.pages.locations.body}</p>
-      </PageHero>
+        variant="locations"
+        visual={<LocationsHeroVisual brands={brands} locations={locations} />}
+        visualLabel={text.locationsVisualLabel}
+      />
 
-      <section className="rd-directory rd-section">
+      <section className="rd-directory rd-section" id="store-directory">
         <div className="rd-shell">
           <div aria-label={copy.ui.allBrands} className="rd-filter-tabs" role="group">
             <button aria-pressed={activeBrand === "all"} onClick={() => setActiveBrand("all")} type="button">{copy.ui.allBrands}</button>
@@ -971,34 +1237,37 @@ export function LocationsPage({ content }) {
 }
 
 export function NewsPage({ content }) {
-  const { brands, copy, locale, locations } = content;
+  const { brands, copy, locale, locations, updates } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        className="rd-page-hero--news"
+      <EditorialPageHero
+        actions={[{ href: "#official-updates", label: copy.pages.news.action }]}
+        body={copy.pages.news.body}
         eyebrow={copy.pages.news.eyebrow}
-        image={brands[0].media.feature ?? brands[0].media.hero}
-        imageAlt={brands[0].mediaAlt}
         title={copy.pages.news.title}
         tone="tomato"
-      >
-        <p>{copy.pages.news.body}</p>
-      </PageHero>
-
-      <FacebookLiveFeeds
-        brands={brands}
-        locations={locations}
-        officialFacebookLabel={copy.ui.officialFacebook}
-        text={text}
+        variant="news"
+        visual={<NewsHeroVisual updates={updates} />}
+        visualLabel={text.newsVisualLabel}
       />
+
+      <div id="official-updates">
+        <FacebookLiveFeeds
+          brands={brands}
+          locations={locations}
+          officialFacebookLabel={copy.ui.officialFacebook}
+          text={text}
+        />
+      </div>
     </main>
   );
 }
 
 export function CareersPage({ content }) {
   const { brands, copy, locale, recruitmentSources, updates } = content;
+  const text = experienceText[locale] ?? experienceText["zh-TW"];
   const sourceText = careerSourceText[locale] ?? careerSourceText["zh-TW"];
   const recruitment = updates.find((item) => item.type === "recruitment");
   const liveSource = recruitmentSources.find((source) => source.embedUrl);
@@ -1012,17 +1281,21 @@ export function CareersPage({ content }) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        className="rd-page-hero--careers"
+      <EditorialPageHero
+        actions={[{ href: "#current-openings", label: copy.pages.careers.action }]}
+        body={copy.pages.careers.body}
         eyebrow={copy.pages.careers.eyebrow}
-        image="/assets/brand-media/zhi-frying-detail.jpg"
-        imageAlt="有籽義麵門市廚房工作空間"
+        facts={[
+          { label: text.workAreaLabel, value: text.locationEyebrow },
+          { label: text.jobTypesLabel, value: text.jobTypesValue },
+        ]}
         title={copy.pages.careers.title}
         tone="orange"
-      >
-        <p>{copy.pages.careers.body}</p>
-      </PageHero>
-      <section className="rd-career-source rd-section">
+        variant="careers"
+        visual={<CareersHeroVisual />}
+        visualLabel={text.careersVisualLabel}
+      />
+      <section className="rd-career-source rd-section" id="current-openings">
         <div className="rd-shell">
           <div className="rd-career-source__layout">
             <Reveal>

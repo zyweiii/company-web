@@ -133,6 +133,198 @@ export const brands = Object.freeze([
   },
 ]);
 
+export const menuProfiles = Object.freeze([
+  Object.freeze({
+    id: "youzi-pasta",
+    brandId: "youzi-pasta",
+    lead:
+      "把義大利麵做成有湯的吃法，從白醬、青醬、紅醬等風味湯麵，延伸到咖哩、甜點與飲品。",
+    menuLead:
+      "把義大利麵做成有湯的吃法，從白醬、青醬、紅醬等風味湯麵，延伸到咖哩、甜點與飲品。",
+    menuGroups: Object.freeze([
+      Object.freeze({ id: "soup-pasta", title: "義式湯麵", categoryIds: ["soup-pasta"] }),
+      Object.freeze({ id: "other-dishes", title: "其他餐點", categoryIds: ["curry", "desserts-drinks"] }),
+    ]),
+    categories: Object.freeze([
+      Object.freeze({
+        id: "soup-pasta",
+        title: "義式湯麵",
+        description: "白醬、青醬、紅醬與其他風味湯麵。",
+      }),
+      Object.freeze({ id: "curry", title: "咖哩" }),
+      Object.freeze({ id: "desserts-drinks", title: "甜點與飲品" }),
+    ]),
+    image: Object.freeze({
+      src: "/assets/brand-media/youzi-shared-yellow-table.jpg",
+      width: 1450,
+      height: 1051,
+      alt: "有籽義麵的湯麵、咖哩與甜點餐桌",
+    }),
+    images: Object.freeze([
+      Object.freeze({
+        src: "/assets/brand-media/youzi-shared-yellow-table.jpg",
+        width: 1450,
+        height: 1051,
+        alt: "有籽義麵的湯麵、咖哩與甜點餐桌",
+      }),
+      Object.freeze({
+        src: "/assets/brand-media/youzi-soup-pasta-2200.jpg",
+        width: 2200,
+        height: 1466,
+        alt: "有籽義麵的白醬風味義式湯麵",
+      }),
+      Object.freeze({
+        src: "/assets/brand-media/youzi-dessert.jpg",
+        width: 1200,
+        height: 798,
+        alt: "有籽義麵的造型甜點",
+      }),
+    ]),
+    cta: Object.freeze({
+      label: "查看有籽義麵官方菜單",
+      href: officialLinks.youziMenu,
+      external: true,
+    }),
+    verification: Object.freeze({ kind: "official-website", url: officialLinks.youziWebsite }),
+  }),
+  Object.freeze({
+    id: "zhimayouzi",
+    brandId: "zhimayouzi",
+    lead:
+      "餐點現點現做，官方菜單依季節限定、精選套餐、基本套餐，以及單品料理與外帶便當整理。",
+    menuLead:
+      "餐點現點現做，官方菜單依季節限定、精選套餐、基本套餐，以及單品料理與外帶便當整理。",
+    menuGroups: Object.freeze([
+      Object.freeze({ id: "set-menus", title: "套餐", categoryIds: ["seasonal", "selected", "classic"] }),
+      Object.freeze({ id: "a-la-carte-takeaway", title: "單點與外帶", categoryIds: ["a-la-carte-takeaway"] }),
+    ]),
+    categories: Object.freeze([
+      Object.freeze({
+        id: "seasonal",
+        title: "季節限定",
+        description: "供應內容會隨季節調整，請以官方菜單為準。",
+      }),
+      Object.freeze({ id: "selected", title: "精選套餐" }),
+      Object.freeze({ id: "classic", title: "基本套餐" }),
+      Object.freeze({ id: "a-la-carte-takeaway", title: "單品料理／外帶便當" }),
+    ]),
+    image: Object.freeze({
+      src: "/assets/brand-media/zhimayouzi-brand-showcase.jpg",
+      width: 1883,
+      height: 1256,
+      alt: "芝麻有籽的日式豬排與炸蝦套餐",
+    }),
+    images: Object.freeze([
+      Object.freeze({
+        src: "/assets/brand-media/zhimayouzi-brand-showcase.jpg",
+        width: 1883,
+        height: 1256,
+        alt: "芝麻有籽的日式豬排與炸蝦套餐",
+      }),
+      Object.freeze({
+        src: "/assets/brand-media/zhi-crispy-set.jpg",
+        width: 1551,
+        height: 1240,
+        alt: "芝麻有籽的酥炸豬排與炸蝦拼盤",
+      }),
+      Object.freeze({
+        src: "/assets/brand-media/zhi-frying-detail.jpg",
+        width: 1256,
+        height: 1883,
+        alt: "芝麻有籽現炸餐點的料理過程",
+      }),
+    ]),
+    cta: Object.freeze({
+      label: "查看芝麻有籽官方菜單",
+      href: officialLinks.zhimayouziMenu,
+      external: true,
+    }),
+    verification: Object.freeze({ kind: "official-menu", url: officialLinks.zhimayouziMenu }),
+  }),
+  Object.freeze({
+    id: "youhaoduozhi",
+    brandId: "youhaoduozhi",
+    lead:
+      "從咖哩豬排、暖心烏龍麵到韓式炸雞、麻糬燒與冰淇淋；完整供應內容請以新豐店官方 Facebook 為準。",
+    menuLead:
+      "從咖哩豬排、暖心烏龍麵到韓式炸雞、麻糬燒與冰淇淋；完整供應內容請以新豐店官方 Facebook 為準。",
+    menuGroups: Object.freeze([
+      Object.freeze({ id: "savory", title: "鹹食", categoryIds: ["curry-tonkatsu-udon", "korean-fried-chicken"] }),
+      Object.freeze({ id: "sweets", title: "點心與甜品", categoryIds: ["mochi-ice-cream"] }),
+    ]),
+    categories: Object.freeze([
+      Object.freeze({ id: "curry-tonkatsu-udon", title: "咖哩豬排與烏龍麵" }),
+      Object.freeze({ id: "korean-fried-chicken", title: "韓式炸雞" }),
+      Object.freeze({ id: "mochi-ice-cream", title: "麻糬燒與冰淇淋" }),
+    ]),
+    image: Object.freeze({
+      src: "/assets/brand-media/youhaoduozhi-dish.jpg",
+      width: 1280,
+      height: 720,
+      alt: "有好多籽的咖哩豬排餐點",
+    }),
+    images: Object.freeze([
+      Object.freeze({
+        src: "/assets/brand-media/youhaoduozhi-dish.jpg",
+        width: 1280,
+        height: 720,
+        alt: "有好多籽的咖哩豬排餐點",
+      }),
+      Object.freeze({
+        src: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
+        width: 1080,
+        height: 1079,
+        alt: "有好多籽 2026 年 7 月 11 日營業公告",
+      }),
+      Object.freeze({
+        src: "/assets/brand-media/youhaoduozhi-logo.jpg",
+        width: 361,
+        height: 361,
+        alt: "有好多籽品牌標誌",
+      }),
+    ]),
+    cta: Object.freeze({
+      label: "查看有好多籽官方 Facebook",
+      href: officialLinks.youhaoduozhiFacebook,
+      external: true,
+    }),
+    verification: Object.freeze({ kind: "official-facebook", url: officialLinks.youhaoduozhiFacebook }),
+  }),
+]);
+
+export const pageVisuals = Object.freeze({
+  about: Object.freeze({
+    src: "/assets/brand-media/zhi-shared-table.jpg",
+    width: 1212,
+    height: 1704,
+    alt: "芝麻有籽多款現炸餐點的俯視餐桌照",
+  }),
+  brands: Object.freeze({
+    src: "/assets/brand-media/youzi-shared-yellow-table.jpg",
+    width: 1450,
+    height: 1051,
+    alt: "有籽義麵多道餐點的俯視餐桌照",
+  }),
+  locations: Object.freeze({
+    src: "/assets/brand-media/youzi-branch-wenxin-full.jpg",
+    width: 1600,
+    height: 1064,
+    alt: "有籽義麵竹北文信店的用餐空間",
+  }),
+  news: Object.freeze({
+    src: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
+    width: 1080,
+    height: 1079,
+    alt: "有好多籽官方營業公告",
+  }),
+  careers: Object.freeze({
+    src: "/assets/brand-media/youzi-kitchen.webp",
+    width: 1110,
+    height: 1474,
+    alt: "有籽義麵門市廚房工作空間",
+  }),
+});
+
 export const recruitmentSources = Object.freeze([
   {
     id: "1111",
@@ -306,7 +498,7 @@ export const updates = Object.freeze([
     date: "2026-07-11",
     verified: true,
     source: { kind: "official-facebook", url: officialLinks.youziJuly11Post },
-    media: "/assets/brand-media/zhi-hot-pot.jpg",
+    media: "/assets/brand-media/youzi-shared-yellow-table.jpg",
   },
   {
     id: "zhimayouzi-weather",
@@ -326,7 +518,7 @@ export const updates = Object.freeze([
     date: "2026-07-11",
     verified: true,
     source: { kind: "official-facebook", url: officialLinks.youhaoduozhiJuly11Post },
-    media: "/assets/brand-media/zhi-curry-set.jpg",
+    media: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
   },
   {
     id: "recruitment",
@@ -422,34 +614,39 @@ const rawCopyByLocale = {
         newsHeading: "門市公告與菜單資訊",
       },
       about: {
-        eyebrow: "品牌故事",
-        title: "從義式湯麵、日式豬排，到新豐的親子友善餐廳。",
-        body: "以每一餐的溫度，把三個品牌串成一家人的日常選擇。",
-        action: "查看旗下品牌",
+        eyebrow: "{brandCount} 個品牌・{locationCount} 間門市",
+        title: "從一碗有湯的義麵、一份現點現炸的豬排，到新豐的親子餐桌。",
+        body:
+          "有籽義麵、芝麻有籽與有好多籽，從新竹走到桃園，分別把義式湯麵、日式豬排與一家人都能坐下來吃的餐點做好。這裡記錄三個品牌如何端出各自的日常。",
+        action: "認識三個品牌",
       },
       brands: {
-        eyebrow: "菜單介紹",
-        title: "先看今天想吃什麼，再決定去哪一間。",
-        body: "三個品牌，各自對應不同的食慾與相聚方式；先從今天想吃的開始。",
-        action: "查看品牌與餐點",
+        eyebrow: "今天想吃什麼？",
+        title: "義式湯麵、現點現炸豬排，還是新豐的暖心烏龍麵？",
+        body:
+          "先依食慾選品牌，再連到官方菜單或 Facebook 確認當日供應。這裡只整理品牌已公開的餐點方向，不替門市標示未確認的價格。",
+        action: "開始看菜單",
       },
       locations: {
-        eyebrow: "門市據點",
-        title: "找離你最近的門市。",
-        body: "依品牌與地區查看地址、電話與營業時間。",
-        action: "查看全部門市",
+        eyebrow: "{locationCount} 間門市・{regionCount} 個服務縣市",
+        title: "從新竹到桃園，找到今天最近的一桌。",
+        body:
+          "依品牌或地區查看地址、電話與固定營業時間；連假、天候與臨時調整，出發前請再確認品牌最新公告。",
+        action: "尋找最近門市",
       },
       news: {
-        eyebrow: "最新消息",
-        title: "營業公告、菜單推薦與招募資訊。",
-        body: "門市公告、菜單靈感與招募消息，直接整理在這裡。",
-        action: "查看最新消息",
+        eyebrow: "品牌與門市公告",
+        title: "今天有沒有營業、哪間店有新消息，先在這裡確認。",
+        body:
+          "彙整三個品牌的官方 Facebook 公告、營業異動與招募資訊；每則消息都附原始來源與日期，方便你確認最新狀態。",
+        action: "查看最新公告",
       },
       careers: {
-        eyebrow: "加入我們",
-        title: "想加入門市團隊？先看品牌最新招募公告。",
-        body: "看看目前開放的門市職缺，找到適合你的品牌與工作節奏。",
-        action: "查看招募消息",
+        eyebrow: "門市夥伴招募",
+        title: "把每一份現做，也做成值得投入的工作。",
+        body:
+          "依品牌與地區查看 1111、104、yes123 與官方 Facebook 公開職缺；班別、薪資與招募狀態，以招募平台最新內容為準。",
+        action: "查看目前職缺",
       },
       contact: {
         eyebrow: "聯絡我們",
@@ -1593,6 +1790,8 @@ export const redesignContent = Object.freeze({
   navigation,
   officialLinks,
   brands,
+  menuProfiles,
+  pageVisuals,
   locations,
   updates,
   metrics: siteMetrics,

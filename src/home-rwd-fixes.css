@@ -1,0 +1,300 @@
+/*
+ * Homepage responsive corrections.
+ *
+ * Load this file after organic-v2.css. It intentionally owns only the home
+ * hero composition and the contrast of the About-page metric cards.
+ */
+
+/* The metric label must follow the card palette instead of the global muted
+ * copy token. These pairings remain above WCAG AA for normal-size text. */
+.rd-metric-line > div:nth-child(2) {
+  color: var(--sesame);
+}
+
+.rd-metric-line > div:nth-child(3) {
+  color: var(--on-dark);
+}
+
+.rd-metric-line > div p {
+  color: inherit;
+  opacity: 1;
+}
+
+/*
+ * Desktop food art uses the accepted 1536 x 1024 composition. The dishes are
+ * capped by viewport height and right-anchored, so 21:9 and 32:9 screens keep
+ * a stable overlap while the platter still reaches beyond the page edge.
+ */
+@media (min-width: 1201px) {
+  .rd-hero__food-stage {
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    transform: none;
+  }
+
+  .rd-hero__dish--pasta {
+    top: -0.98svh;
+    right: clamp(72px, 4.7vw, 120px);
+    bottom: auto;
+    left: auto;
+    width: min(76.523vw, 114.7786svh);
+  }
+
+  .rd-hero__dish--tonkatsu {
+    top: 36.3svh;
+    right: clamp(-95px, -6.2vw, -80px);
+    bottom: auto;
+    left: auto;
+    width: min(68.3692vw, 102.5538svh);
+  }
+}
+
+/*
+ * Small and medium screens share one geometric language. The previous SVG
+ * used preserveAspectRatio="none", so every device stretched the curves in a
+ * different direction. These percentage-based patches stay recognisable as
+ * the viewport interpolates through 700px and 860px.
+ */
+@media (max-width: 1200px) {
+  .rd-organic-backdrop--home.rd-organic-backdrop--desktop,
+  .rd-organic-backdrop--home.rd-organic-backdrop--mobile {
+    display: none;
+  }
+
+  .rd-hero {
+    background: var(--tomato);
+  }
+
+  .rd-hero::before,
+  .rd-hero::after,
+  .rd-hero__food-stage::before {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    content: "";
+  }
+
+  .rd-hero::before {
+    z-index: 0;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 68%;
+    background: var(--cream);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 50%,
+      88% 52%,
+      74% 50%,
+      61% 55%,
+      45% 62%,
+      26% 65%,
+      11% 61%,
+      0 64%
+    );
+  }
+
+  .rd-hero::after {
+    z-index: 1;
+    top: 8%;
+    right: -14%;
+    width: 67%;
+    height: 72%;
+    border-radius: 46% 0 0 52% / 32% 0 0 68%;
+    background: var(--yolk);
+    transform: rotate(-1.5deg);
+    transform-origin: center;
+  }
+
+  .rd-hero__food-stage {
+    isolation: isolate;
+  }
+
+  .rd-hero__food-stage::before {
+    z-index: 0;
+    top: 20%;
+    right: -10%;
+    width: 35%;
+    height: 58%;
+    border-radius: 52% 0 0 48% / 44% 0 0 56%;
+    background: var(--leaf);
+    transform: rotate(4deg);
+  }
+
+  .rd-hero__dish {
+    z-index: 1;
+  }
+
+  .rd-hero__dish--tonkatsu {
+    z-index: 2;
+  }
+}
+
+/*
+ * Phone portrait composition. Copy, food and the promise bridge participate
+ * in layout instead of being tied to a 1150px absolute canvas. This also
+ * collapses cleanly after the first CTA is removed and only "find a store"
+ * remains.
+ */
+@media (max-width: 699px) {
+  .rd-hero {
+    display: grid;
+    grid-template-areas:
+      "copy"
+      "food"
+      "bridge";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto clamp(500px, 92vw, 650px) auto;
+    align-content: start;
+    min-height: max(100svh, 980px);
+    padding: calc(var(--header-height) + 16px) 0 0;
+    overflow: clip;
+  }
+
+  .rd-hero::before {
+    height: 61%;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 46%,
+      89% 49%,
+      74% 47%,
+      61% 54%,
+      44% 61%,
+      25% 64%,
+      10% 60%,
+      0 63%
+    );
+  }
+
+  .rd-hero::after {
+    top: 25%;
+    right: -30%;
+    width: 94%;
+    height: 61%;
+    border-radius: 52% 0 0 46% / 33% 0 0 67%;
+    transform: rotate(-2.5deg);
+  }
+
+  .rd-hero__copy {
+    position: relative;
+    z-index: 5;
+    grid-area: copy;
+    inset: auto;
+    width: auto;
+    max-width: 620px;
+    margin: 0 clamp(18px, 5.5vw, 34px);
+    padding: clamp(8px, 2vw, 16px) 0 clamp(28px, 7vw, 42px);
+  }
+
+  .rd-hero__copy h1 {
+    max-width: 11ch;
+    margin-bottom: 18px;
+    font-size: clamp(2.55rem, 10.6vw, 3.5rem);
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+
+  .rd-hero__brand-list {
+    max-width: 32rem;
+    margin: 0 0 24px;
+    font-size: clamp(0.9rem, 3.4vw, 1.05rem);
+  }
+
+  .rd-hero__actions,
+  .rd-hero__actions--single {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .rd-hero__actions > .rd-text-link:only-child,
+  .rd-hero__actions--single > .rd-text-link {
+    width: min(100%, 260px);
+    min-width: 0;
+    min-height: 58px;
+    justify-content: space-between;
+  }
+
+  .rd-hero__food-stage {
+    position: relative;
+    z-index: 3;
+    grid-area: food;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .rd-hero__food-stage::before {
+    top: 8%;
+    right: -24%;
+    width: 56%;
+    height: 73%;
+    border-radius: 51% 0 0 49% / 42% 0 0 58%;
+    transform: rotate(6deg);
+  }
+
+  .rd-hero__dish--pasta {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: -20vw;
+    width: clamp(430px, 87.5vw, 612px);
+  }
+
+  .rd-hero__dish--tonkatsu {
+    top: clamp(215px, 35vw, 246px);
+    right: auto;
+    bottom: auto;
+    left: -15vw;
+    width: clamp(470px, 96.5vw, 675px);
+  }
+
+  .rd-hero__bridge {
+    position: relative;
+    z-index: 4;
+    grid-area: bridge;
+    inset: auto;
+    width: calc(100% - 20px);
+    height: clamp(104px, 16vw, 116px);
+    min-height: 0;
+    margin: -28px 10px 0;
+  }
+
+  .rd-hero__bridge-content {
+    inset: 29% 3% auto;
+  }
+
+  .rd-hero__bridge p {
+    font-size: clamp(0.9rem, 4vw, 1.08rem);
+    letter-spacing: 0.055em;
+  }
+}
+
+/* Keep the interpolation formulas on one side of each boundary. The rules at
+ * 700 and 860 therefore meet instead of fighting max/min-width cascades. */
+@media (min-width: 700px) and (max-width: 860px) {
+  .rd-hero__food-stage {
+    transform: none;
+  }
+
+  .rd-hero__dish--pasta {
+    right: auto;
+  }
+
+  .rd-hero__dish--tonkatsu {
+    right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-hero__food-stage,
+  .rd-hero__dish,
+  .rd-hero__dish img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
