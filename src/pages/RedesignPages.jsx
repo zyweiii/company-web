@@ -10,7 +10,7 @@ const experienceText = Object.freeze({
   "zh-TW": {
     heroTitle: "想吃義麵，還是現炸豬排？",
     heroTitleLines: ["想吃義麵，", "還是現炸豬排？"],
-    heroBody: "有籽義麵 × 芝麻有籽 × 有好多籽",
+    heroBody: "有籽義麵 × 芝麻有籽 × 芝麻柚子 × 有好多籽",
     heroLink: "看看品牌",
     heroStoreLink: "找最近的店",
     heroPromise: "有籽的堅持，家常的美味",

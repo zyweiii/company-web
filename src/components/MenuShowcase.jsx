@@ -194,18 +194,7 @@ export function MenuShowcase({
     >
       <div className="rd-menu-showcase__heading">
         <h2 id={headingId}>{text.heading}</h2>
-        {text.intro ? <p>{text.intro}</p> : null}
       </div>
-
-      <nav aria-label={text.navigationLabel} className="rd-menu-showcase__nav">
-        <ul>
-          {menuProfiles.map((profile) => (
-            <li key={profile.id}>
-              <a href={`#${id}-${toSafeId(profile.id)}`}>{profile.name}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       <div className="rd-menu-showcase__brands">
         {menuProfiles.map((profile, index) => {

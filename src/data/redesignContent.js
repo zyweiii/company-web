@@ -100,7 +100,7 @@ export const brands = Object.freeze([
       { id: "line", platform: "line", url: officialLinks.zhimayouziLine },
     ],
     media: {
-      logo: "/assets/brand-media/zhi-logo-horizontal-transparent.png",
+      logo: "/assets/brand-media/zhi-logo-horizontal-clean.png",
       homeHero: "/assets/brand-media/homepage-display-image-zhimayouzi-v2.webp",
       homeHeroWidth: 1497,
       homeHeroHeight: 1247,
@@ -123,7 +123,7 @@ export const brands = Object.freeze([
       { id: "facebook", platform: "facebook", url: officialLinks.youhaoduozhiFacebook },
     ],
     media: {
-      logo: "/assets/brand-media/youhaoduozhi-logo.jpg",
+      logo: "/assets/brand-media/youhaoduozhi-logo-transparent.png",
       hero: "/assets/brand-media/youhaoduozhi-dish.jpg",
       feature: "/assets/brand-media/youhaoduozhi-dish.jpg",
       card: "/assets/brand-media/youhaoduozhi-dish.jpg",
@@ -277,7 +277,7 @@ export const menuProfiles = Object.freeze([
         alt: "有好多籽 2026 年 7 月 11 日營業公告",
       }),
       Object.freeze({
-        src: "/assets/brand-media/youhaoduozhi-logo.jpg",
+        src: "/assets/brand-media/youhaoduozhi-logo-transparent.png",
         width: 361,
         height: 361,
         alt: "有好多籽品牌標誌",

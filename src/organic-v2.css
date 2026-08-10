@@ -1714,11 +1714,12 @@ h3 {
   }
 
   .rd-menu-toggle {
-    border: 1px solid rgb(255 249 236 / 58%);
-    background: rgb(255 239 218 / 76%);
-    box-shadow: 0 9px 22px rgb(75 38 13 / 10%);
-    -webkit-backdrop-filter: blur(16px) saturate(1.08);
-    backdrop-filter: blur(16px) saturate(1.08);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -2233,22 +2234,19 @@ h3 {
 
 .rd-brand-choice .rd-brand-story--showcase.rd-brand-story--youzi-pasta .rd-brand-story__logo {
   max-width: 250px;
-  padding: 10px 14px;
-  background: rgb(255 249 236 / 88%);
-  border-radius: 14px;
 }
 
 .rd-brand-choice .rd-brand-story--showcase.rd-brand-story--youhaoduozhi .rd-brand-story__logo {
   width: 78px;
   height: 78px;
-  border-radius: 14px;
 }
 
 .rd-brand-choice .rd-brand-story--showcase.rd-brand-story--zhimayouzi .rd-brand-story__logo {
   max-width: 220px;
-  padding: 10px 14px;
-  background: rgb(255 249 236 / 94%);
-  border-radius: 14px;
+}
+
+.rd-brand-choice .rd-brand-story--showcase::after {
+  content: none;
 }
 
 .rd-brand-choice .rd-brand-story--showcase .rd-brand-story__category {
