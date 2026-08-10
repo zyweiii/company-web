@@ -83,7 +83,7 @@ function App() {
 
   return (
     <>
-      <RouteEffects getTitle={getTitle} pathname={location.pathname} />
+      <RouteEffects focusOnNavigate getTitle={getTitle} pathname={location.pathname} />
       <a className="rd-skip-link" href="#main-content">{copy.ui.skipToContent}</a>
       <RedesignHeader
         companyName={company.displayName}

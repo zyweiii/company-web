@@ -104,6 +104,7 @@ export function EditorialPageHero({
   facts = [],
   id,
   title,
+  titleLines = [],
   titleId,
   tone = "yolk",
   variant = "default",
@@ -116,6 +117,7 @@ export function EditorialPageHero({
   const descriptionId = body ? `${headingId}-description` : undefined;
   const actionItems = (Array.isArray(actions) ? actions : actions ? [actions] : []).filter(Boolean);
   const factItems = Array.isArray(facts) ? facts : [];
+  const headingLines = Array.isArray(titleLines) ? titleLines.filter(Boolean) : [];
   const hasBackground = Boolean(background?.src);
   const backgroundStyle = hasBackground
     ? {
@@ -164,7 +166,13 @@ export function EditorialPageHero({
       <div className="rd-editorial-hero__inner">
         <Reveal className="rd-editorial-hero__copy" variant="left">
           {eyebrow ? <p className="rd-editorial-hero__eyebrow rd-eyebrow">{eyebrow}</p> : null}
-          <h1 id={headingId}>{title}</h1>
+          <h1 aria-label={headingLines.length ? title : undefined} id={headingId}>
+            {headingLines.length
+              ? headingLines.map((line, index) => (
+                  <span aria-hidden="true" key={`${line}-${index}`}>{line}</span>
+                ))
+              : title}
+          </h1>
           {body ? (
             <div className="rd-editorial-hero__body" id={descriptionId}>
               {typeof body === "string" ? <p>{body}</p> : body}

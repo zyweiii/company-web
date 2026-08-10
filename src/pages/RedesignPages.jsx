@@ -892,6 +892,7 @@ export function AboutPage({ content }) {
         background={pageVisuals.about}
         body={copy.pages.about.body}
         title={copy.pages.about.title}
+        titleLines={copy.pages.about.titleLines}
         tone="tomato"
         variant="story"
       />
@@ -949,6 +950,7 @@ export function BrandsPage({ content }) {
         background={pageVisuals.brands}
         body={copy.pages.brands.body}
         title={copy.pages.brands.title}
+        titleLines={copy.pages.brands.titleLines}
         tone="yolk"
         variant="menu"
       />
@@ -974,18 +976,23 @@ export function BrandsPage({ content }) {
 
 export function BrandDetailPage({ content }) {
   const { brandId } = useParams();
-  const { brands, copy, locale, locations } = content;
+  const { brands, locale, locations } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
   const brand = brands.find((item) => item.id === brandId);
   if (!brand) return <NotFoundPage content={content} />;
   const brandLocations = locations.filter((location) => location.brandId === brand.id);
-  const officialUrl = brand.website ?? brand.socialLinks[0]?.url;
+  const officialUrl = brand.menuUrl ?? brand.website ?? brand.socialLinks[0]?.url;
+  const officialLabel = brand.menuUrl
+    ? text.officialMenu
+    : brand.website
+      ? text.visitWebsite
+      : text.officialFacebook;
   const brandTone = brand.id === "youzi-pasta" ? "tomato" : brand.id === "zhimayouzi" ? "yolk" : "leaf";
 
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero
-        action={<TextLink external to={officialUrl}>{brand.website ? copy.ui.visitWebsite : copy.ui.officialFacebook}</TextLink>}
+        action={<TextLink external to={officialUrl}>{officialLabel}</TextLink>}
         className={`rd-page-hero--brand rd-page-hero--brand-${brand.id}`}
         eyebrow={brand.category}
         image={brand.media.hero}
@@ -1058,6 +1065,7 @@ export function LocationsPage({ content }) {
         background={pageVisuals.locations}
         body={copy.pages.locations.body}
         title={copy.pages.locations.title}
+        titleLines={copy.pages.locations.titleLines}
         tone="leaf"
         variant="locations"
       />
@@ -1099,6 +1107,7 @@ export function NewsPage({ content }) {
         background={pageVisuals.news}
         body={copy.pages.news.body}
         title={copy.pages.news.title}
+        titleLines={copy.pages.news.titleLines}
         tone="tomato"
         variant="news"
       />
@@ -1135,6 +1144,7 @@ export function CareersPage({ content }) {
         background={pageVisuals.careers}
         body={copy.pages.careers.body}
         title={copy.pages.careers.title}
+        titleLines={copy.pages.careers.titleLines}
         tone="orange"
         variant="careers"
       />

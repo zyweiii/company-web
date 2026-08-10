@@ -124,9 +124,9 @@ export const brands = Object.freeze([
     ],
     media: {
       logo: "/assets/brand-media/youhaoduozhi-logo-transparent.png",
-      hero: "/assets/brand-media/youhaoduozhi-dish.jpg",
-      feature: "/assets/brand-media/youhaoduozhi-dish.jpg",
-      card: "/assets/brand-media/youhaoduozhi-dish.jpg",
+      hero: "/assets/brand-media/youhaoduozhi-noodle-dish.jpg",
+      feature: "/assets/brand-media/youhaoduozhi-noodle-dish.jpg",
+      card: "/assets/brand-media/youhaoduozhi-noodle-dish.jpg",
       store: null,
       availability: "ready",
     },
@@ -258,17 +258,17 @@ export const menuProfiles = Object.freeze([
       Object.freeze({ id: "mochi-ice-cream", title: "麻糬燒與冰淇淋" }),
     ]),
     image: Object.freeze({
-      src: "/assets/brand-media/youhaoduozhi-dish.jpg",
-      width: 1280,
-      height: 720,
-      alt: "有好多籽的咖哩豬排餐點",
+      src: "/assets/brand-media/youhaoduozhi-noodle-dish.jpg",
+      width: 1110,
+      height: 1474,
+      alt: "有好多籽搭配小黃瓜、泡菜與蛋的麵食餐點",
     }),
     images: Object.freeze([
       Object.freeze({
-        src: "/assets/brand-media/youhaoduozhi-dish.jpg",
-        width: 1280,
-        height: 720,
-        alt: "有好多籽的咖哩豬排餐點",
+        src: "/assets/brand-media/youhaoduozhi-noodle-dish.jpg",
+        width: 1110,
+        height: 1474,
+        alt: "有好多籽搭配小黃瓜、泡菜與蛋的麵食餐點",
       }),
       Object.freeze({
         src: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
@@ -626,30 +626,35 @@ const rawCopyByLocale = {
       about: {
         eyebrow: "{brandCount} 個品牌・{locationCount} 間門市",
         title: "三個品牌，把每一餐好好完成。",
+        titleLines: ["三個品牌，", "把每一餐好好完成。"],
         body: "從有湯的義麵，到現點現炸的豬排。",
         action: "認識三個品牌",
       },
       brands: {
         eyebrow: "今天想吃什麼？",
         title: "今天，想吃哪一種有籽？",
+        titleLines: ["今天，想吃", "哪一種有籽？"],
         body: "義式湯麵、日式豬排，或新豐的一家人餐桌。",
         action: "開始看菜單",
       },
       locations: {
         eyebrow: "{locationCount} 間門市・{regionCount} 個服務縣市",
         title: "下一餐，離你不遠。",
+        titleLines: ["下一餐，", "離你不遠。"],
         body: "從新竹到桃園，找到今天最近的一間店。",
         action: "查看門市",
       },
       news: {
         eyebrow: "品牌與門市公告",
         title: "店裡，最近有新消息。",
+        titleLines: ["店裡，最近", "有新消息。"],
         body: "營業調整、新菜與招募公告，都整理在這裡。",
         action: "查看消息",
       },
       careers: {
         eyebrow: "門市夥伴招募",
         title: "一起，把每一餐做好。",
+        titleLines: ["一起，", "把每一餐做好。"],
         body: "看看新竹與桃園門市目前開放的工作機會。",
         action: "查看職缺",
       },
@@ -700,7 +705,7 @@ const rawCopyByLocale = {
         description:
           "從酥脆咖哩豬排、暖心烏龍麵到韓式炸雞、沐吉麻糬燒與冰淇淋；親子友善。",
         features: ["咖哩豬排與烏龍麵", "韓式炸雞", "麻糬燒與冰淇淋"],
-        mediaAlt: "有好多籽的咖哩豬排餐點",
+        mediaAlt: "有好多籽搭配小黃瓜、泡菜與蛋的麵食餐點",
       },
     },
     locations: {
@@ -884,7 +889,7 @@ const rawCopyByLocale = {
         description:
           "Its official introduction features crisp curry tonkatsu, warming udon, Korean fried chicken, 沐吉麻糬燒 and ice cream, and describes the restaurant as family-friendly.",
         features: ["Curry tonkatsu and udon", "Korean fried chicken", "Mochi treats and ice cream"],
-        mediaAlt: "Curry tonkatsu served at 有好多籽",
+        mediaAlt: "A noodle dish with cucumber, kimchi and egg from 有好多籽",
       },
     },
     locations: {
@@ -1068,7 +1073,7 @@ const rawCopyByLocale = {
         description:
           "公式紹介では、サクサクのカレーとんかつ、温かいうどん、韓国風フライドチキン、沐吉麻糬燒、アイスクリームを提供しています。",
         features: ["カレーとんかつ・うどん", "韓国風フライドチキン", "麻糬燒・アイスクリーム"],
-        mediaAlt: "有好多籽のカレーとんかつ",
+        mediaAlt: "有好多籽のきゅうり、キムチ、卵を添えた麺料理",
       },
     },
     locations: {
@@ -1252,7 +1257,7 @@ const rawCopyByLocale = {
         description:
           "공식 소개에 따르면 바삭한 카레 돈가스, 따뜻한 우동, 한국식 치킨, 沐吉麻糬燒, 아이스크림을 제공합니다.",
         features: ["카레 돈가스·우동", "한국식 치킨", "麻糬燒·아이스크림"],
-        mediaAlt: "有好多籽의 카레 돈가스",
+        mediaAlt: "有好多籽의 오이, 김치, 달걀을 곁들인 면 요리",
       },
     },
     locations: {
@@ -1436,7 +1441,7 @@ const rawCopyByLocale = {
         description:
           "Giới thiệu chính thức gồm thịt heo chiên xù cà ri giòn, udon nóng, gà rán kiểu Hàn, 沐吉麻糬燒 và kem.",
         features: ["Thịt heo chiên xù cà ri và udon", "Gà rán kiểu Hàn", "Bánh mochi nướng và kem"],
-        mediaAlt: "Thịt heo chiên xù cà ri của 有好多籽",
+        mediaAlt: "Món mì với dưa leo, kimchi và trứng của 有好多籽",
       },
     },
     locations: {
@@ -1620,7 +1625,7 @@ const rawCopyByLocale = {
         description:
           "Perkenalan resminya mencantumkan tonkatsu kari renyah, udon hangat, ayam goreng Korea, 沐吉麻糬燒, dan es krim.",
         features: ["Tonkatsu kari dan udon", "Ayam goreng Korea", "Mochi panggang dan es krim"],
-        mediaAlt: "Tonkatsu kari dari 有好多籽",
+        mediaAlt: "Hidangan mi dengan mentimun, kimchi, dan telur dari 有好多籽",
       },
     },
     locations: {

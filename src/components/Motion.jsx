@@ -212,6 +212,7 @@ export function CountUp({
 export function RouteEffects({
   focusOnNavigate = false,
   focusRef,
+  focusSelector = "#main-content h1",
   getTitle,
   onTitleChange,
   pathname,
@@ -219,6 +220,7 @@ export function RouteEffects({
   title,
 }) {
   const resolvedTitle = typeof getTitle === "function" ? getTitle(pathname) : title;
+  const previousPathnameRef = useRef(pathname);
 
   useEffect(() => {
     if (!scroll || typeof window === "undefined") return;
@@ -233,11 +235,20 @@ export function RouteEffects({
   }, [onTitleChange, pathname, resolvedTitle]);
 
   useEffect(() => {
-    if (!focusOnNavigate || !focusRef?.current || typeof window === "undefined") {
+    const previousPathname = previousPathnameRef.current;
+    previousPathnameRef.current = pathname;
+
+    if (
+      !focusOnNavigate
+      || previousPathname === pathname
+      || typeof window === "undefined"
+    ) {
       return undefined;
     }
 
-    const target = focusRef.current;
+    const target = focusRef?.current ?? document.querySelector(focusSelector);
+    if (!target) return undefined;
+
     const hadTabIndex = target.hasAttribute("tabindex");
 
     if (!hadTabIndex) target.setAttribute("tabindex", "-1");
@@ -257,7 +268,7 @@ export function RouteEffects({
       target.removeEventListener("blur", restoreTabIndex);
       restoreTabIndex();
     };
-  }, [focusOnNavigate, focusRef, pathname]);
+  }, [focusOnNavigate, focusRef, focusSelector, pathname]);
 
   return null;
 }

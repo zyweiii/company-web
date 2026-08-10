@@ -889,7 +889,7 @@
   max-inline-size: 100%;
   min-inline-size: 0;
   overflow: hidden;
-  scroll-margin-block-start: calc(var(--header-height, 112px) + 92px);
+  scroll-margin-block-start: var(--header-height, 112px);
 }
 
 .rd-menu-brand--reverse {
@@ -1092,7 +1092,7 @@
 #store-directory,
 #official-updates,
 #current-openings {
-  scroll-margin-block-start: calc(var(--header-height, 112px) + 92px);
+  scroll-margin-block-start: var(--header-height, 112px);
 }
 
 /* Wide desktop: keep the compositions legible instead of stretching photos
@@ -1473,6 +1473,8 @@
 
   .rd-menu-showcase__heading h2 {
     font-size: clamp(2.45rem, 12vw, 3.7rem);
+    line-height: 1.12;
+    text-wrap: balance;
   }
 
   .rd-menu-showcase__heading p {
@@ -1534,6 +1536,11 @@
 
   .rd-menu-brand__summary {
     font-size: 0.94rem;
+  }
+
+  .rd-menu-brand__categories p {
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
   .rd-menu-brand__categories ul {

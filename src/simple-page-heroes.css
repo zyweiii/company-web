@@ -189,7 +189,14 @@
   }
 
   .rd-editorial-hero--image-led h1 {
-    font-size: clamp(2.5rem, 11.5vw, 3.55rem);
+    max-width: none;
+    font-size: clamp(2.15rem, 9.5vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  .rd-editorial-hero--image-led h1 > span {
+    display: block;
+    white-space: nowrap;
   }
 
   .rd-editorial-hero--image-led .rd-editorial-hero__body {
@@ -204,9 +211,20 @@
 
   .rd-editorial-hero--image-led .rd-editorial-hero__action--primary {
     flex: 0 0 auto;
-    width: min(100%, 230px);
-    inline-size: min(100%, 230px);
+    width: min(100%, 210px);
+    inline-size: min(100%, 210px);
     min-height: 56px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 340px) {
+  .rd-editorial-hero--image-led .rd-editorial-hero__inner {
+    width: calc(100% - 28px);
+  }
+
+  .rd-editorial-hero--image-led h1 {
+    font-size: 2.05rem;
   }
 }
 

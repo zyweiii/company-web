@@ -18,6 +18,7 @@ const primaryNavigationLabels = Object.freeze({
   brands: "菜單介紹",
   careers: "加入我們",
 });
+const menuFocusableSelector = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
 export function RedesignHeader({ companyName, locale, nav, ui }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,7 +26,9 @@ export function RedesignHeader({ companyName, locale, nav, ui }) {
   const { pathname } = useLocation();
   const menuId = useId();
   const headerRef = useRef(null);
+  const menuRef = useRef(null);
   const menuToggleRef = useRef(null);
+  const navigationContextRef = useRef({ compactNav, pathname });
   const isHome = pathname === "/";
   const visibleNavigation = primaryNavigationOrder
     .map((id) => nav.find((item) => item.id === id))
@@ -88,17 +91,75 @@ export function RedesignHeader({ companyName, locale, nav, ui }) {
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    const previousContext = navigationContextRef.current;
+    navigationContextRef.current = { compactNav, pathname };
+
+    if (
+      previousContext.compactNav === compactNav
+      && previousContext.pathname === pathname
+    ) {
+      return undefined;
+    }
+
+    const animationFrame = window.requestAnimationFrame(() => {
+      setMenuOpen(false);
+
+      if (compactNav && menuRef.current?.contains(document.activeElement)) {
+        menuToggleRef.current?.focus({ preventScroll: true });
+      }
+    });
+
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [compactNav, pathname]);
+
+  useEffect(() => {
+    if (!compactNav || !menuOpen) return undefined;
+
+    const menu = menuRef.current;
+    const toggle = menuToggleRef.current;
+    if (!menu || !toggle) return undefined;
+
+    const getMenuFocusables = () => Array.from(menu.querySelectorAll(menuFocusableSelector));
+    const focusFrame = window.requestAnimationFrame(() => {
+      getMenuFocusables()[0]?.focus({ preventScroll: true });
+    });
 
     const onKeyDown = (event) => {
-      if (event.key !== "Escape") return;
-      setMenuOpen(false);
-      window.requestAnimationFrame(() => menuToggleRef.current?.focus());
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        toggle.focus({ preventScroll: true });
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const menuFocusables = getMenuFocusables();
+      const firstMenuItem = menuFocusables[0];
+      const focusCycle = [...menuFocusables, toggle];
+      const activeElement = document.activeElement;
+
+      if (!firstMenuItem) {
+        event.preventDefault();
+        toggle.focus({ preventScroll: true });
+        return;
+      }
+
+      if (event.shiftKey && (activeElement === firstMenuItem || !focusCycle.includes(activeElement))) {
+        event.preventDefault();
+        toggle.focus({ preventScroll: true });
+      } else if (!event.shiftKey && (activeElement === toggle || !focusCycle.includes(activeElement))) {
+        event.preventDefault();
+        firstMenuItem.focus({ preventScroll: true });
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [compactNav, menuOpen]);
 
   useEffect(() => {
     document.body.classList.toggle("nav-open", menuOpen);
@@ -126,6 +187,7 @@ export function RedesignHeader({ companyName, locale, nav, ui }) {
           className={`rd-nav${menuOpen ? " is-open" : ""}`}
           id={menuId}
           inert={compactNav && !menuOpen ? true : undefined}
+          ref={menuRef}
         >
           <div className="rd-nav__links">
             {visibleNavigation.map((item) => (
