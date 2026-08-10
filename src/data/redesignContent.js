@@ -294,34 +294,44 @@ export const menuProfiles = Object.freeze([
 
 export const pageVisuals = Object.freeze({
   about: Object.freeze({
-    src: "/assets/brand-media/zhi-shared-table.jpg",
-    width: 1212,
-    height: 1704,
-    alt: "芝麻有籽多款現炸餐點的俯視餐桌照",
+    src: "/assets/brand-media/zhimayouzi-brand-showcase.jpg",
+    width: 1883,
+    height: 1256,
+    alt: "芝麻有籽現炸豬排與炸蝦定食",
+    position: "50% 58%",
+    mobilePosition: "56% 53%",
   }),
   brands: Object.freeze({
     src: "/assets/brand-media/youzi-shared-yellow-table.jpg",
     width: 1450,
     height: 1051,
     alt: "有籽義麵多道餐點的俯視餐桌照",
+    position: "50% 54%",
+    mobilePosition: "56% 51%",
   }),
   locations: Object.freeze({
     src: "/assets/brand-media/youzi-branch-wenxin-full.jpg",
     width: 1600,
     height: 1064,
     alt: "有籽義麵竹北文信店的用餐空間",
+    position: "55% 58%",
+    mobilePosition: "68% 56%",
   }),
   news: Object.freeze({
-    src: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
-    width: 1080,
-    height: 1079,
-    alt: "有好多籽官方營業公告",
+    src: "/assets/brand-media/youzi-dessert.jpg",
+    width: 1200,
+    height: 798,
+    alt: "有籽義麵動物造型甜點",
+    position: "55% 52%",
+    mobilePosition: "56% 51%",
   }),
   careers: Object.freeze({
-    src: "/assets/brand-media/youzi-kitchen.webp",
-    width: 1110,
-    height: 1474,
-    alt: "有籽義麵門市廚房工作空間",
+    src: "/assets/brand-media/zhi-frying-detail.jpg",
+    width: 1256,
+    height: 1883,
+    alt: "芝麻有籽廚房現炸蝦料理過程",
+    position: "55% 43%",
+    mobilePosition: "52% 45%",
   }),
 });
 
@@ -615,38 +625,33 @@ const rawCopyByLocale = {
       },
       about: {
         eyebrow: "{brandCount} 個品牌・{locationCount} 間門市",
-        title: "從一碗有湯的義麵、一份現點現炸的豬排，到新豐的親子餐桌。",
-        body:
-          "有籽義麵、芝麻有籽與有好多籽，從新竹走到桃園，分別把義式湯麵、日式豬排與一家人都能坐下來吃的餐點做好。這裡記錄三個品牌如何端出各自的日常。",
+        title: "三個品牌，把每一餐好好完成。",
+        body: "從有湯的義麵，到現點現炸的豬排。",
         action: "認識三個品牌",
       },
       brands: {
         eyebrow: "今天想吃什麼？",
-        title: "義式湯麵、現點現炸豬排，還是新豐的暖心烏龍麵？",
-        body:
-          "先依食慾選品牌，再連到官方菜單或 Facebook 確認當日供應。這裡只整理品牌已公開的餐點方向，不替門市標示未確認的價格。",
+        title: "今天，想吃哪一種有籽？",
+        body: "義式湯麵、日式豬排，或新豐的一家人餐桌。",
         action: "開始看菜單",
       },
       locations: {
         eyebrow: "{locationCount} 間門市・{regionCount} 個服務縣市",
-        title: "從新竹到桃園，找到今天最近的一桌。",
-        body:
-          "依品牌或地區查看地址、電話與固定營業時間；連假、天候與臨時調整，出發前請再確認品牌最新公告。",
-        action: "尋找最近門市",
+        title: "下一餐，離你不遠。",
+        body: "從新竹到桃園，找到今天最近的一間店。",
+        action: "查看門市",
       },
       news: {
         eyebrow: "品牌與門市公告",
-        title: "今天有沒有營業、哪間店有新消息，先在這裡確認。",
-        body:
-          "彙整三個品牌的官方 Facebook 公告、營業異動與招募資訊；每則消息都附原始來源與日期，方便你確認最新狀態。",
-        action: "查看最新公告",
+        title: "店裡，最近有新消息。",
+        body: "營業調整、新菜與招募公告，都整理在這裡。",
+        action: "查看消息",
       },
       careers: {
         eyebrow: "門市夥伴招募",
-        title: "把每一份現做，也做成值得投入的工作。",
-        body:
-          "依品牌與地區查看 1111、104、yes123 與官方 Facebook 公開職缺；班別、薪資與招募狀態，以招募平台最新內容為準。",
-        action: "查看目前職缺",
+        title: "一起，把每一餐做好。",
+        body: "看看新竹與桃園門市目前開放的工作機會。",
+        action: "查看職缺",
       },
       contact: {
         eyebrow: "聯絡我們",
@@ -804,37 +809,32 @@ const rawCopyByLocale = {
       },
       about: {
         eyebrow: "About",
-        title: "From soup pasta and Japanese tonkatsu to a family-friendly restaurant in Xinfeng.",
-        body:
-          "We operate Yoozi Pasta, Zhimayouzi and 有好多籽, with {locationCount} restaurants across {regionCount} cities and counties. From soup pasta and tonkatsu to family-style dishes, each brand has a clear menu of its own.",
+        title: "Three brands. One promise to make every meal well.",
+        body: "From soup pasta to made-to-order tonkatsu.",
         action: "Explore our brands",
       },
       brands: {
         eyebrow: "Our brands",
-        title: "Start with what you feel like eating today.",
-        body:
-          "Yoozi Pasta serves soup pasta, curry, desserts and drinks. Zhimayouzi specialises in made-to-order Japanese tonkatsu. 有好多籽 serves curry tonkatsu, udon, Korean fried chicken and desserts. Use each brand’s official channel for current menus and notices.",
+        title: "What are you in the mood for today?",
+        body: "Choose soup pasta, Japanese tonkatsu or a family meal in Xinfeng.",
         action: "View brands and food",
       },
       locations: {
         eyebrow: "Locations",
-        title: "Find a restaurant near you.",
-        body:
-          "Filter {locationCount} restaurants by brand or area, then view the address, phone number and regular opening information. Before travelling on a holiday or during severe weather, check the brand’s latest notice.",
+        title: "Your next meal is not far away.",
+        body: "Find the nearest restaurant from Hsinchu to Taoyuan.",
         action: "View all locations",
       },
       news: {
         eyebrow: "Updates",
-        title: "Opening notices, menu picks and recruitment.",
-        body:
-          "Official Facebook timelines from each brand appear below and update automatically. Temporary closures, sold-out dishes and recruitment status may still change; follow the post and restaurant notice.",
+        title: "What’s new in our restaurants.",
+        body: "Opening updates, new dishes and recruitment news, all in one place.",
         action: "View updates",
       },
       careers: {
         eyebrow: "Careers",
-        title: "Interested in joining a restaurant team? Start with the latest brand notice.",
-        body:
-          "The official 1111 job-sync page for 家岑譽餐飲有限公司 shows current openings for Yoozi Pasta, Zhimayouzi and 芝麻柚子. Links to 104, yes123 and 有好多籽’s official Facebook are also provided.",
+        title: "Let’s make every meal well, together.",
+        body: "See current openings at our Hsinchu and Taoyuan restaurants.",
         action: "View recruitment updates",
       },
       contact: {
@@ -993,37 +993,32 @@ const rawCopyByLocale = {
       },
       about: {
         eyebrow: "会社情報",
-        title: "スープパスタ、とんかつ、新豐の家族連れにやさしいレストラン。",
-        body:
-          "有籽義麵、芝麻有籽、有好多籽を運営し、{regionCount}エリアに{locationCount}店舗があります。スープパスタ、とんかつ、家族で楽しめる料理まで、各ブランドが明確なメニューを展開しています。",
+        title: "三つのブランドで、一食一食を丁寧に。",
+        body: "スープパスタから、注文後に揚げるとんかつまで。",
         action: "ブランドを見る",
       },
       brands: {
         eyebrow: "ブランド",
-        title: "まずは今日食べたい料理からお選びください。",
-        body:
-          "有籽義麵はスープパスタ、カレー、デザート、ドリンクを提供。芝麻有籽は注文後に調理するとんかつが中心です。有好多籽ではカレーとんかつ、うどん、韓国風フライドチキン、デザートを楽しめます。",
+        title: "今日は、どの「有籽」にしますか？",
+        body: "スープパスタ、とんかつ、新豐の家族の食卓から。",
         action: "ブランドと料理を見る",
       },
       locations: {
         eyebrow: "店舗情報",
-        title: "お近くの店舗を探す。",
-        body:
-          "{locationCount}店舗をブランドやエリアで絞り込み、住所、電話番号、通常の営業時間を確認できます。祝日や悪天候の日は、来店前に各ブランドの最新情報をご確認ください。",
+        title: "次の一食は、すぐ近くに。",
+        body: "新竹から桃園まで、いちばん近い店舗を探せます。",
         action: "すべての店舗を見る",
       },
       news: {
         eyebrow: "最新情報",
-        title: "営業案内、メニュー、採用情報。",
-        body:
-          "各ブランドのFacebook公式タイムラインをそのまま表示し、自動更新します。臨時休業、売り切れ、募集状況は変わる場合があるため、投稿と店舗案内をご確認ください。",
+        title: "お店の、最近のお知らせ。",
+        body: "営業変更、新メニュー、採用情報をまとめています。",
         action: "最新情報を見る",
       },
       careers: {
         eyebrow: "採用情報",
-        title: "店舗で働きたい方は、最新の募集情報をご確認ください。",
-        body:
-          "家岑譽餐飲有限公司の1111公式求人同期ページでは、有籽義麵、芝麻有籽、芝麻柚子の求人を確認できます。104、yes123、有好多籽の公式Facebookも案内しています。",
+        title: "一緒に、一食一食を丁寧に。",
+        body: "新竹・桃園の店舗で募集中の仕事をご覧ください。",
         action: "採用情報を見る",
       },
       contact: {
@@ -1182,37 +1177,32 @@ const rawCopyByLocale = {
       },
       about: {
         eyebrow: "회사 소개",
-        title: "수프 파스타와 일본식 돈가스, 신펑의 가족 친화형 레스토랑까지.",
-        body:
-          "有籽義麵, 芝麻有籽, 有好多籽를 운영하며 {regionCount}개 지역에 {locationCount}개 매장이 있습니다. 수프 파스타와 돈가스부터 가족이 함께 즐기는 요리까지 각 브랜드가 뚜렷한 메뉴를 선보입니다.",
+        title: "세 브랜드, 한 끼 한 끼 정성스럽게.",
+        body: "따뜻한 수프 파스타부터 주문 즉시 튀기는 돈가스까지.",
         action: "브랜드 보기",
       },
       brands: {
         eyebrow: "브랜드",
-        title: "오늘 먹고 싶은 메뉴부터 골라 보세요.",
-        body:
-          "有籽義麵는 수프 파스타, 카레, 디저트와 음료를 제공합니다. 芝麻有籽는 주문 후 조리하는 일본식 돈가스가 중심이며, 有好多籽에서는 카레 돈가스, 우동, 한국식 치킨과 디저트를 즐길 수 있습니다.",
+        title: "오늘은 어떤 ‘有籽’를 드시겠어요?",
+        body: "수프 파스타, 일본식 돈가스, 신펑의 가족 식탁 중에서 골라 보세요.",
         action: "브랜드와 메뉴 보기",
       },
       locations: {
         eyebrow: "매장 안내",
-        title: "가까운 매장을 찾아보세요.",
-        body:
-          "{locationCount}개 매장을 브랜드나 지역별로 검색하고 주소, 전화번호, 일반 영업 정보를 확인할 수 있습니다. 공휴일이나 기상 악화 시 방문 전에 브랜드의 최신 공지를 확인해 주세요.",
+        title: "다음 한 끼는 멀지 않아요.",
+        body: "신주부터 타오위안까지 가장 가까운 매장을 찾아보세요.",
         action: "모든 매장 보기",
       },
       news: {
         eyebrow: "최신 소식",
-        title: "영업 안내, 메뉴 추천, 채용 소식.",
-        body:
-          "각 브랜드의 공식 Facebook 타임라인을 직접 표시하며 자동으로 갱신됩니다. 임시 휴무, 품절 메뉴와 채용 상태는 바뀔 수 있으므로 게시물과 매장 공지를 확인해 주세요.",
+        title: "매장의 새로운 소식.",
+        body: "영업 변경, 신메뉴와 채용 소식을 한곳에 모았습니다.",
         action: "최신 소식 보기",
       },
       careers: {
         eyebrow: "채용",
-        title: "매장 팀에서 일하고 싶다면 최신 채용 공지를 확인해 주세요.",
-        body:
-          "家岑譽餐飲有限公司의 1111 공식 채용 동기화 페이지에서 有籽義麵, 芝麻有籽, 芝麻柚子의 현재 공고를 확인할 수 있습니다. 104, yes123과 有好多籽 공식 Facebook 링크도 제공합니다.",
+        title: "함께, 매일의 한 끼를 잘 만듭니다.",
+        body: "신주와 타오위안 매장의 현재 채용 공고를 확인하세요.",
         action: "채용 소식 보기",
       },
       contact: {
@@ -1371,37 +1361,32 @@ const rawCopyByLocale = {
       },
       about: {
         eyebrow: "Về công ty",
-        title: "Từ mì Ý trong nước dùng, thịt heo chiên xù Nhật Bản đến nhà hàng thân thiện với gia đình tại Xinfeng.",
-        body:
-          "Chúng tôi vận hành 有籽義麵, 芝麻有籽 và 有好多籽, với {locationCount} cửa hàng tại {regionCount} tỉnh và thành phố. Từ mì Ý trong nước dùng, tonkatsu đến món ăn gia đình, mỗi thương hiệu đều có thực đơn riêng rõ ràng.",
+        title: "Ba thương hiệu, cùng chăm chút từng bữa ăn.",
+        body: "Từ mì Ý trong nước dùng đến tonkatsu chiên ngay sau khi gọi.",
         action: "Xem thương hiệu",
       },
       brands: {
         eyebrow: "Thương hiệu",
-        title: "Hãy bắt đầu từ món bạn muốn ăn hôm nay.",
-        body:
-          "有籽義麵 phục vụ mì Ý trong nước dùng, cà ri, món tráng miệng và đồ uống. 芝麻有籽 chuyên thịt heo chiên xù kiểu Nhật chế biến sau khi gọi món. 有好多籽 có thịt heo chiên xù cà ri, udon, gà rán kiểu Hàn và món tráng miệng.",
+        title: "Hôm nay bạn muốn ăn vị nào của Youzi?",
+        body: "Chọn mì Ý trong nước dùng, tonkatsu Nhật hay bữa ăn gia đình tại Xinfeng.",
         action: "Xem thương hiệu và món ăn",
       },
       locations: {
         eyebrow: "Cửa hàng",
-        title: "Tìm cửa hàng gần bạn.",
-        body:
-          "Lọc {locationCount} cửa hàng theo thương hiệu hoặc khu vực, sau đó xem địa chỉ, điện thoại và giờ hoạt động thông thường. Vào ngày lễ hoặc thời tiết xấu, hãy kiểm tra thông báo mới nhất trước khi đi.",
+        title: "Bữa ăn tiếp theo ở ngay gần bạn.",
+        body: "Tìm cửa hàng gần nhất từ Hsinchu đến Taoyuan.",
         action: "Xem tất cả cửa hàng",
       },
       news: {
         eyebrow: "Thông tin mới",
-        title: "Thông báo hoạt động, gợi ý thực đơn và tuyển dụng.",
-        body:
-          "Dòng thời gian Facebook chính thức của từng thương hiệu được hiển thị trực tiếp và tự động cập nhật. Ngày nghỉ, món hết và trạng thái tuyển dụng vẫn có thể thay đổi; vui lòng xem bài đăng và thông báo cửa hàng.",
+        title: "Chuyện mới ở các cửa hàng.",
+        body: "Lịch hoạt động, món mới và tin tuyển dụng đều ở đây.",
         action: "Xem thông tin mới",
       },
       careers: {
         eyebrow: "Tuyển dụng",
-        title: "Muốn gia nhập đội ngũ cửa hàng? Hãy xem thông báo tuyển dụng mới nhất.",
-        body:
-          "Trang đồng bộ chính thức của 1111 dành cho 家岑譽餐飲有限公司 hiển thị vị trí tại 有籽義麵, 芝麻有籽 và 芝麻柚子. Trang cũng liên kết 104, yes123 và Facebook chính thức của 有好多籽.",
+        title: "Cùng nhau làm tốt từng bữa ăn.",
+        body: "Xem các vị trí đang tuyển tại Hsinchu và Taoyuan.",
         action: "Xem thông tin tuyển dụng",
       },
       contact: {
@@ -1560,37 +1545,32 @@ const rawCopyByLocale = {
       },
       about: {
         eyebrow: "Tentang kami",
-        title: "Dari pasta berkuah dan tonkatsu Jepang hingga restoran ramah keluarga di Xinfeng.",
-        body:
-          "Kami mengoperasikan 有籽義麵, 芝麻有籽, dan 有好多籽, dengan {locationCount} gerai di {regionCount} kota dan kabupaten. Dari pasta berkuah dan tonkatsu hingga hidangan keluarga, setiap merek memiliki menu yang jelas dan khas.",
+        title: "Tiga merek, satu tekad untuk menyajikan setiap hidangan dengan baik.",
+        body: "Dari pasta berkuah hingga tonkatsu yang digoreng setelah dipesan.",
         action: "Lihat merek",
       },
       brands: {
         eyebrow: "Merek",
-        title: "Mulailah dari makanan yang ingin Anda nikmati hari ini.",
-        body:
-          "有籽義麵 menyajikan pasta berkuah, kari, hidangan penutup, dan minuman. 芝麻有籽 berfokus pada tonkatsu Jepang yang dimasak setelah dipesan. 有好多籽 menawarkan tonkatsu kari, udon, ayam goreng Korea, dan hidangan penutup.",
+        title: "Mau menikmati rasa Youzi yang mana hari ini?",
+        body: "Pilih pasta berkuah, tonkatsu Jepang, atau hidangan keluarga di Xinfeng.",
         action: "Lihat merek dan makanan",
       },
       locations: {
         eyebrow: "Gerai",
-        title: "Temukan gerai terdekat.",
-        body:
-          "Saring {locationCount} gerai berdasarkan merek atau wilayah, lalu lihat alamat, telepon, dan informasi operasional reguler. Saat hari libur atau cuaca buruk, periksa pengumuman terbaru sebelum berangkat.",
+        title: "Hidangan berikutnya tidak jauh.",
+        body: "Temukan gerai terdekat dari Hsinchu hingga Taoyuan.",
         action: "Lihat semua gerai",
       },
       news: {
         eyebrow: "Informasi terbaru",
-        title: "Pengumuman operasional, pilihan menu, dan rekrutmen.",
-        body:
-          "Linimasa Facebook resmi setiap merek ditampilkan langsung dan diperbarui otomatis. Penutupan sementara, menu habis, dan status rekrutmen dapat berubah; periksa unggahan dan pemberitahuan gerai.",
+        title: "Kabar terbaru dari restoran kami.",
+        body: "Perubahan jam, menu baru, dan rekrutmen tersedia di sini.",
         action: "Lihat informasi terbaru",
       },
       careers: {
         eyebrow: "Karier",
-        title: "Ingin bergabung dengan tim gerai? Mulailah dari pengumuman rekrutmen terbaru.",
-        body:
-          "Halaman sinkronisasi resmi 1111 untuk 家岑譽餐飲有限公司 menampilkan lowongan aktif di 有籽義麵, 芝麻有籽, dan 芝麻柚子. Tautan 104, yes123, dan Facebook resmi 有好多籽 juga tersedia.",
+        title: "Mari menyajikan setiap hidangan dengan baik.",
+        body: "Lihat lowongan terkini di gerai Hsinchu dan Taoyuan.",
         action: "Lihat informasi rekrutmen",
       },
       contact: {

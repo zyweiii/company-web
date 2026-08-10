@@ -876,143 +876,6 @@ function PageHero({ action = null, children, className = "", eyebrow, image = nu
   );
 }
 
-function EditorialPicture({ alt, className = "", eager = false, visual }) {
-  if (!visual?.src) return null;
-
-  return (
-    <img
-      alt={alt ?? visual.alt}
-      className={className}
-      decoding="async"
-      fetchPriority={eager ? "high" : "auto"}
-      height={visual.height}
-      loading={eager ? "eager" : "lazy"}
-      sizes="(max-width: 760px) 100vw, (max-width: 1200px) 58vw, 52vw"
-      src={visual.src}
-      width={visual.width}
-    />
-  );
-}
-
-function StoryHeroVisual({ brands, label }) {
-  return (
-    <div className="rd-story-hero-visual">
-      <figure className="rd-story-hero-visual__photo">
-        <EditorialPicture alt="" eager visual={pageVisuals.about} />
-      </figure>
-      <div aria-label={label} className="rd-story-hero-visual__brands">
-        {brands.map((brand) => <span key={brand.id}>{brand.name}</span>)}
-      </div>
-    </div>
-  );
-}
-
-function MenuHeroVisual({ brands }) {
-  const pastaBrand = brands.find((brand) => brand.id === "youzi-pasta");
-  const tonkatsuBrand = brands.find((brand) => brand.id === "zhimayouzi");
-
-  return (
-    <div className="rd-menu-hero-visual">
-      {pastaBrand ? (
-        <img
-          alt={pastaBrand.mediaAlt}
-          className="rd-menu-hero-visual__pasta"
-          decoding="async"
-          fetchPriority="high"
-          height={pastaBrand.media.homeHeroHeight}
-          loading="eager"
-          src={pastaBrand.media.homeHero}
-          width={pastaBrand.media.homeHeroWidth}
-        />
-      ) : null}
-      {tonkatsuBrand ? (
-        <img
-          alt={tonkatsuBrand.mediaAlt}
-          className="rd-menu-hero-visual__tonkatsu"
-          decoding="async"
-          fetchPriority="high"
-          height={tonkatsuBrand.media.homeHeroHeight}
-          loading="eager"
-          src={tonkatsuBrand.media.homeHero}
-          width={tonkatsuBrand.media.homeHeroWidth}
-        />
-      ) : null}
-    </div>
-  );
-}
-
-function LocationsHeroVisual({ brands, locations }) {
-  return (
-    <div className="rd-locations-hero-visual">
-      <figure className="rd-locations-hero-visual__photo">
-        <EditorialPicture alt="" eager visual={pageVisuals.locations} />
-      </figure>
-      <div className="rd-locations-hero-visual__map">
-        <RedesignMap brands={brands} compact locations={locations} />
-      </div>
-      <div className="rd-locations-hero-visual__list">
-        {locations.slice(0, 3).map((location) => (
-          <a href={`#${location.id}`} key={location.id}>
-            <span>{location.city}</span>
-            <strong>{location.displayName}</strong>
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function NewsHeroVisual({ updates }) {
-  const [featured, ...recent] = updates;
-  if (!featured) return null;
-
-  return (
-    <div className="rd-news-hero-visual">
-      <a
-        className="rd-news-hero-visual__feature"
-        href={featured.source?.url}
-        rel="noreferrer"
-        target="_blank"
-      >
-        <img alt="" aria-hidden="true" decoding="async" fetchPriority="high" src={featured.media} />
-        <span>{featured.date}・{featured.category}</span>
-        <strong>{featured.title}</strong>
-      </a>
-      <div className="rd-news-hero-visual__recent">
-        {recent.slice(0, 3).map((update) => (
-          <a href={update.source?.url} key={update.id} rel="noreferrer" target="_blank">
-            <span>{update.date}</span>
-            <strong>{update.title}</strong>
-            <Arrow />
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function CareersHeroVisual() {
-  return (
-    <div className="rd-careers-hero-visual">
-      <figure className="rd-careers-hero-visual__main">
-        <img
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          fetchPriority="high"
-          height="1883"
-          loading="eager"
-          src="/assets/brand-media/zhi-frying-detail.jpg"
-          width="1256"
-        />
-      </figure>
-      <figure className="rd-careers-hero-visual__detail">
-        <EditorialPicture alt="" visual={pageVisuals.careers} />
-      </figure>
-    </div>
-  );
-}
-
 export function AboutPage({ content }) {
   const { brands, copy, locale, metrics } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
@@ -1026,14 +889,11 @@ export function AboutPage({ content }) {
     <main id="main-content" tabIndex={-1}>
       <EditorialPageHero
         actions={[{ label: copy.pages.about.action, to: "/brands" }]}
+        background={pageVisuals.about}
         body={copy.pages.about.body}
-        eyebrow={copy.pages.about.eyebrow}
-        facts={metricItems}
         title={copy.pages.about.title}
         tone="tomato"
         variant="story"
-        visual={<StoryHeroVisual brands={brands} label={text.brandGroupLabel} />}
-        visualLabel={text.storyVisualLabel}
       />
 
       <section className="rd-operations rd-section">
@@ -1086,13 +946,11 @@ export function BrandsPage({ content }) {
     <main id="main-content" tabIndex={-1}>
       <EditorialPageHero
         actions={[{ href: "#menu-showcase", label: copy.pages.brands.action }]}
+        background={pageVisuals.brands}
         body={copy.pages.brands.body}
-        eyebrow={copy.pages.brands.eyebrow}
         title={copy.pages.brands.title}
         tone="yolk"
         variant="menu"
-        visual={<MenuHeroVisual brands={brands} />}
-        visualLabel={text.menuVisualLabel}
       />
       <MenuShowcase
         brands={brands}
@@ -1197,17 +1055,11 @@ export function LocationsPage({ content }) {
     <main id="main-content" tabIndex={-1}>
       <EditorialPageHero
         actions={[{ href: "#store-directory", label: copy.pages.locations.action }]}
+        background={pageVisuals.locations}
         body={copy.pages.locations.body}
-        eyebrow={copy.pages.locations.eyebrow}
-        facts={[
-          { label: text.storeUnit, value: locations.length },
-          { label: text.serviceRegionsLabel, value: text.locationEyebrow },
-        ]}
         title={copy.pages.locations.title}
         tone="leaf"
         variant="locations"
-        visual={<LocationsHeroVisual brands={brands} locations={locations} />}
-        visualLabel={text.locationsVisualLabel}
       />
 
       <section className="rd-directory rd-section" id="store-directory">
@@ -1237,20 +1089,18 @@ export function LocationsPage({ content }) {
 }
 
 export function NewsPage({ content }) {
-  const { brands, copy, locale, locations, updates } = content;
+  const { brands, copy, locale, locations } = content;
   const text = experienceText[locale] ?? experienceText["zh-TW"];
 
   return (
     <main id="main-content" tabIndex={-1}>
       <EditorialPageHero
         actions={[{ href: "#official-updates", label: copy.pages.news.action }]}
+        background={pageVisuals.news}
         body={copy.pages.news.body}
-        eyebrow={copy.pages.news.eyebrow}
         title={copy.pages.news.title}
         tone="tomato"
         variant="news"
-        visual={<NewsHeroVisual updates={updates} />}
-        visualLabel={text.newsVisualLabel}
       />
 
       <div id="official-updates">
@@ -1267,7 +1117,6 @@ export function NewsPage({ content }) {
 
 export function CareersPage({ content }) {
   const { brands, copy, locale, recruitmentSources, updates } = content;
-  const text = experienceText[locale] ?? experienceText["zh-TW"];
   const sourceText = careerSourceText[locale] ?? careerSourceText["zh-TW"];
   const recruitment = updates.find((item) => item.type === "recruitment");
   const liveSource = recruitmentSources.find((source) => source.embedUrl);
@@ -1283,17 +1132,11 @@ export function CareersPage({ content }) {
     <main id="main-content" tabIndex={-1}>
       <EditorialPageHero
         actions={[{ href: "#current-openings", label: copy.pages.careers.action }]}
+        background={pageVisuals.careers}
         body={copy.pages.careers.body}
-        eyebrow={copy.pages.careers.eyebrow}
-        facts={[
-          { label: text.workAreaLabel, value: text.locationEyebrow },
-          { label: text.jobTypesLabel, value: text.jobTypesValue },
-        ]}
         title={copy.pages.careers.title}
         tone="orange"
         variant="careers"
-        visual={<CareersHeroVisual />}
-        visualLabel={text.careersVisualLabel}
       />
       <section className="rd-career-source rd-section" id="current-openings">
         <div className="rd-shell">

@@ -96,6 +96,7 @@ function HeroFacts({ facts }) {
  */
 export function EditorialPageHero({
   actions = [],
+  background = null,
   body = null,
   children = null,
   className = "",
@@ -115,6 +116,13 @@ export function EditorialPageHero({
   const descriptionId = body ? `${headingId}-description` : undefined;
   const actionItems = (Array.isArray(actions) ? actions : actions ? [actions] : []).filter(Boolean);
   const factItems = Array.isArray(facts) ? facts : [];
+  const hasBackground = Boolean(background?.src);
+  const backgroundStyle = hasBackground
+    ? {
+        "--hero-background-position": background.position ?? "center",
+        "--hero-background-position-mobile": background.mobilePosition ?? background.position ?? "center",
+      }
+    : undefined;
 
   return (
     <section
@@ -124,18 +132,34 @@ export function EditorialPageHero({
         "rd-editorial-hero",
         `rd-editorial-hero--${variant}`,
         `rd-editorial-hero--${tone}`,
+        hasBackground ? "rd-editorial-hero--image-led" : null,
         visual ? "rd-editorial-hero--with-visual" : "rd-editorial-hero--without-visual",
         className,
       )}
       data-tone={tone}
       data-variant={variant}
       id={id}
+      style={backgroundStyle}
     >
-      <div aria-hidden="true" className="rd-editorial-hero__geometry">
-        <span />
-        <span />
-        <span />
-      </div>
+      {hasBackground ? (
+        <div aria-hidden="true" className="rd-editorial-hero__background">
+          <img
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            height={background.height}
+            loading="eager"
+            src={background.src}
+            width={background.width}
+          />
+        </div>
+      ) : (
+        <div aria-hidden="true" className="rd-editorial-hero__geometry">
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
 
       <div className="rd-editorial-hero__inner">
         <Reveal className="rd-editorial-hero__copy" variant="left">

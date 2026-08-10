@@ -1,0 +1,213 @@
+/*
+ * Image-led first viewports for the five primary interior pages.
+ *
+ * The supplied photography is the design. Copy stays intentionally sparse:
+ * one headline, one sentence and one clear next action.
+ */
+
+.rd-editorial-hero--image-led {
+  --hero-accent: var(--tomato, #f1591e);
+  --hero-copy: #fff9ec;
+  --hero-body: rgb(255 249 236 / 88%);
+  display: grid;
+  min-block-size: max(680px, 100svh);
+  overflow: hidden;
+  padding: 0;
+  background: #21170f;
+  color: var(--hero-copy);
+  isolation: isolate;
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--hero-background-position, center);
+  transform: scale(1.002);
+}
+
+.rd-editorial-hero--image-led::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(24 15 9 / 78%) 0%, rgb(24 15 9 / 55%) 31%, rgb(24 15 9 / 15%) 62%, transparent 82%),
+    linear-gradient(0deg, rgb(18 12 8 / 46%) 0%, transparent 52%),
+    linear-gradient(180deg, rgb(18 12 8 / 20%) 0%, transparent 30%);
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  width: min(1540px, calc(100% - clamp(48px, 8vw, 144px)));
+  min-height: max(680px, 100svh);
+  margin-inline: auto;
+  padding-block: calc(var(--header-height, 112px) + 64px) clamp(70px, 10vh, 118px);
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__copy {
+  align-self: flex-end;
+  width: min(100%, 760px);
+  max-width: 760px;
+  color: var(--hero-copy);
+  text-shadow: 0 2px 24px rgb(12 8 5 / 24%);
+}
+
+.rd-editorial-hero--image-led h1 {
+  max-width: 11ch;
+  color: inherit;
+  font-size: clamp(3.45rem, 5.2vw, 6.1rem);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__body {
+  max-width: 34em;
+  margin-block-start: clamp(20px, 2.2vw, 30px);
+  color: var(--hero-body);
+  font-size: clamp(1.05rem, 1.25vw, 1.28rem);
+  font-weight: 650;
+  line-height: 1.7;
+  text-shadow: 0 2px 18px rgb(12 8 5 / 36%);
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__actions {
+  margin-block-start: clamp(26px, 3vw, 38px);
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__action--primary {
+  min-width: 190px;
+  min-height: 58px;
+  border-color: var(--hero-accent);
+  border-radius: 12px;
+  background: var(--hero-accent);
+  box-shadow: 0 12px 34px rgb(48 20 5 / 20%);
+  color: #1a1a1a;
+  text-shadow: none;
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__action--primary:hover {
+  border-color: #fff9ec;
+  background: #fff9ec;
+  color: #1a1a1a;
+}
+
+.rd-editorial-hero--image-led .rd-editorial-hero__action:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px #fff9ec;
+}
+
+/* The quiet side of each supplied photograph remains behind the copy. */
+.rd-editorial-hero--story::before {
+  background:
+    linear-gradient(90deg, rgb(22 13 8 / 80%) 0%, rgb(22 13 8 / 54%) 34%, transparent 76%),
+    linear-gradient(0deg, rgb(16 10 7 / 46%) 0%, transparent 55%);
+}
+
+.rd-editorial-hero--locations::before {
+  background:
+    linear-gradient(90deg, rgb(22 17 13 / 74%) 0%, rgb(22 17 13 / 45%) 34%, transparent 72%),
+    linear-gradient(0deg, rgb(18 12 8 / 38%) 0%, transparent 54%);
+}
+
+.rd-editorial-hero--news::before,
+.rd-editorial-hero--careers::before {
+  background:
+    linear-gradient(90deg, rgb(16 10 7 / 82%) 0%, rgb(16 10 7 / 58%) 34%, rgb(16 10 7 / 12%) 68%, transparent 84%),
+    linear-gradient(0deg, rgb(12 8 5 / 48%) 0%, transparent 58%);
+}
+
+@media (max-width: 900px) {
+  .rd-editorial-hero--image-led {
+    min-block-size: max(700px, 100svh);
+  }
+
+  .rd-editorial-hero--image-led::before,
+  .rd-editorial-hero--story::before,
+  .rd-editorial-hero--locations::before,
+  .rd-editorial-hero--news::before,
+  .rd-editorial-hero--careers::before {
+    background:
+      linear-gradient(0deg, rgb(18 11 7 / 84%) 0%, rgb(18 11 7 / 58%) 34%, transparent 72%),
+      linear-gradient(90deg, rgb(18 11 7 / 34%) 0%, transparent 72%);
+  }
+
+  .rd-editorial-hero--image-led .rd-editorial-hero__background img {
+    object-position: var(--hero-background-position-mobile, center);
+  }
+
+  .rd-editorial-hero--image-led .rd-editorial-hero__inner {
+    align-items: flex-end;
+    width: calc(100% - clamp(36px, 10vw, 72px));
+    min-height: max(700px, 100svh);
+    padding-block: calc(var(--header-height, 96px) + 48px) clamp(54px, 8vh, 86px);
+  }
+
+  .rd-editorial-hero--image-led h1 {
+    max-width: 10.5ch;
+    font-size: clamp(2.75rem, 9vw, 4.5rem);
+    line-height: 1.1;
+  }
+
+  .rd-editorial-hero--image-led .rd-editorial-hero__body {
+    max-width: 30em;
+    font-size: clamp(1rem, 2.4vw, 1.14rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .rd-editorial-hero--image-led,
+  .rd-editorial-hero--image-led .rd-editorial-hero__inner {
+    min-block-size: max(660px, 100svh);
+  }
+
+  .rd-editorial-hero--image-led .rd-editorial-hero__inner {
+    width: calc(100% - 40px);
+    padding-block-end: clamp(44px, 7vh, 68px);
+  }
+
+  .rd-editorial-hero--image-led h1 {
+    font-size: clamp(2.5rem, 11.5vw, 3.55rem);
+  }
+
+  .rd-editorial-hero--image-led .rd-editorial-hero__body {
+    margin-block-start: 16px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .rd-editorial-hero--image-led .rd-editorial-hero__actions {
+    margin-block-start: 24px;
+  }
+
+  .rd-editorial-hero--image-led .rd-editorial-hero__action--primary {
+    flex: 0 0 auto;
+    width: min(100%, 230px);
+    inline-size: min(100%, 230px);
+    min-height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-editorial-hero--image-led .rd-editorial-hero__background img,
+  .rd-editorial-hero--image-led .rd-editorial-hero__action {
+    transition: none;
+    transform: none;
+  }
+}

@@ -50,6 +50,20 @@
   }
 }
 
+/* The lower dish is intentionally larger than the first viewport. Let it
+ * cross into the cream preview instead of cutting the platter at the hero
+ * boundary. The page root still clips horizontal overflow. */
+@media (min-width: 700px) {
+  .rd-hero {
+    z-index: 2;
+    overflow: visible;
+  }
+
+  .rd-hero-preview {
+    z-index: 1;
+  }
+}
+
 /*
  * Small and medium screens share one geometric language. The previous SVG
  * used preserveAspectRatio="none", so every device stretched the curves in a
