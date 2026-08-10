@@ -86,6 +86,12 @@
   text-shadow: 0 2px 18px rgb(12 8 5 / 36%);
 }
 
+.rd-editorial-hero--image-led.rd-editorial-hero--menu,
+.rd-editorial-hero--image-led.rd-editorial-hero--menu .rd-editorial-hero__copy {
+  --hero-copy: #fff;
+  --hero-body: #fff;
+}
+
 .rd-editorial-hero--image-led .rd-editorial-hero__actions {
   margin-block-start: clamp(26px, 3vw, 38px);
 }
