@@ -106,11 +106,20 @@ function BrandRail({ brands }) {
     <section aria-label="旗下品牌" className="lux-brand-rail">
       <button aria-label="上一組品牌" className="lux-rail-arrow lux-rail-arrow--left" type="button"><Arrow left /></button>
       <div className="lux-brand-rail__track">
-        {brands.map((brand) => (
-          <Link className={`lux-brand-tile lux-brand-tile--${brand.id}`} key={brand.id} to={`/brands/${brand.id}`}>
-            <img alt={brand.name} src={brand.media.logo} />
-          </Link>
-        ))}
+        {brands.map((brand) => {
+          const className = `lux-brand-tile lux-brand-tile--${brand.id}`;
+          const logo = <img alt={brand.name} src={brand.media.logo} />;
+
+          return brand.website ? (
+            <a className={className} href={brand.website} key={brand.id} rel="noreferrer" target="_blank">
+              {logo}
+            </a>
+          ) : (
+            <Link className={className} key={brand.id} to={`/brands/${brand.id}`}>
+              {logo}
+            </Link>
+          );
+        })}
       </div>
       <button aria-label="下一組品牌" className="lux-rail-arrow lux-rail-arrow--right" type="button"><Arrow /></button>
     </section>
@@ -168,13 +177,14 @@ export function HomePage({ content }) {
   );
 }
 
-function PageHero({ background, body, eyebrow, title }) {
+function PageHero({ background, body, eyebrow, label, title }) {
   return (
     <section className="lux-page-hero">
       <img alt={background.alt} fetchPriority="high" src={background.src} style={{ objectPosition: background.position }} />
       <div className="lux-page-hero__panel">
-        <p>{eyebrow}</p>
+        <p className="lux-page-hero__label">{label}</p>
         <h1>{title}</h1>
+        <small>{eyebrow}</small>
         {body ? <span>{body}</span> : null}
       </div>
     </section>
@@ -185,11 +195,20 @@ export function AboutPage({ content }) {
   const { brands, copy, metrics } = content;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.about} body={copy.pages.about.body} eyebrow={copy.pages.about.eyebrow} title={copy.pages.about.title} />
+      <PageHero background={pageVisuals.about} body={copy.pages.about.body} eyebrow={copy.pages.about.eyebrow} label="ABOUT US" title={copy.pages.about.title} />
       <section className="lux-about lux-container lux-page-section">
         <div className="lux-about__lead">
           <SectionTitle>把每一餐，好好完成。</SectionTitle>
           <p>國宸餐飲從不同的飲食文化出發，把真材實料、現點製作與舒服的用餐日常，放進每一個品牌。</p>
+        </div>
+        <div className="lux-about__editorial">
+          <figure><img alt="國宸餐飲旗下品牌的共享餐桌" loading="lazy" src="/assets/brand-media/youzi-menu-spread.jpg" /></figure>
+          <div>
+            <p>OUR TABLE</p>
+            <h2>不只端出一道料理，也把日常的心意端上桌。</h2>
+            <span>從食材挑選、現點製作，到每一次端盤與招呼，我們相信餐飲真正留下來的，是讓人想再回來的熟悉感。</span>
+            <span>因此每一個品牌保有自己的味道，同時共享國宸對品質、服務與安心用餐的要求。</span>
+          </div>
         </div>
         <dl className="lux-metrics">
           <div><dt>{metrics.brandCount}</dt><dd>{copy.metricLabels.brands}</dd></div>
@@ -209,21 +228,22 @@ export function AboutPage({ content }) {
   );
 }
 
-function BrandShowcase({ brand, index, locations, profile }) {
+function BrandCatalogCard({ brand, index, locations, profile }) {
   const officialUrl = brand.menuUrl ?? brand.website ?? brand.socialLinks[0]?.url;
   return (
-    <article className={`lux-brand-showcase${index % 2 ? " is-reverse" : ""}`}>
-      <figure><img alt={profile.image.alt} loading="lazy" src={profile.image.src} /></figure>
-      <div className="lux-brand-showcase__content">
-        <img alt="" aria-hidden="true" className="lux-brand-showcase__logo" src={brand.media.logo} />
+    <article className={`lux-brand-card lux-brand-card--${index + 1}`}>
+      <Link className="lux-brand-card__media" to={`/brands/${brand.id}`}>
+        <img alt={profile.image.alt} loading="lazy" src={profile.image.src} />
+      </Link>
+      <div className="lux-brand-card__content">
         <p>{brand.category}</p>
+        <img alt={brand.name} className="lux-brand-card__logo" src={brand.media.logo} />
         <h2>{brand.name}</h2>
         <span>{profile.lead}</span>
-        <ul>{profile.categories.map((category) => <li key={category.id}>{category.title}</li>)}</ul>
         <small>{locations.filter((item) => item.brandId === brand.id).length} 間門市</small>
         <div className="lux-action-row">
-          <TextLink external to={officialUrl}>查看官方菜單</TextLink>
-          <TextLink to={`/brands/${brand.id}`}>品牌故事</TextLink>
+          <TextLink to={`/brands/${brand.id}`}>品牌介紹</TextLink>
+          <TextLink external to={officialUrl}>官方菜單</TextLink>
         </div>
       </div>
     </article>
@@ -234,12 +254,14 @@ export function BrandsPage({ content }) {
   const { brands, copy, locations } = content;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.brands} body={copy.pages.brands.body} eyebrow={copy.pages.brands.eyebrow} title={copy.pages.brands.title} />
+      <PageHero background={pageVisuals.brands} body={copy.pages.brands.body} eyebrow={copy.pages.brands.eyebrow} label="OUR BRANDS" title={copy.pages.brands.title} />
       <section className="lux-brand-index lux-page-section">
         <SectionTitle intro="完整餐點與供應狀況，請以品牌官方菜單或最新公告為準。">旗下品牌</SectionTitle>
-        {brands.map((brand, index) => (
-          <BrandShowcase brand={brand} index={index} key={brand.id} locations={locations} profile={menuProfiles.find((item) => item.brandId === brand.id)} />
-        ))}
+        <div className="lux-brand-catalog">
+          {brands.map((brand, index) => (
+            <BrandCatalogCard brand={brand} index={index} key={brand.id} locations={locations} profile={menuProfiles.find((item) => item.brandId === brand.id)} />
+          ))}
+        </div>
       </section>
     </main>
   );
@@ -255,7 +277,7 @@ export function BrandDetailPage({ content }) {
   const officialUrl = brand.menuUrl ?? brand.website ?? brand.socialLinks[0]?.url;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={{ alt: brand.mediaAlt, position: "50% 52%", src: brand.media.hero }} body={brand.summary} eyebrow={brand.category} title={brand.name} />
+      <PageHero background={{ alt: brand.mediaAlt, position: "50% 52%", src: brand.media.hero }} body={brand.summary} eyebrow={brand.category} label="BRAND STORY" title={brand.name} />
       <section className="lux-brand-detail lux-container lux-page-section">
         <div className="lux-brand-detail__intro">
           <img alt={brand.name} src={brand.media.logo} />
@@ -294,7 +316,7 @@ export function LocationsPage({ content }) {
   const filtered = useMemo(() => active === "all" ? locations : locations.filter((item) => item.brandId === active), [active, locations]);
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.locations} body={copy.pages.locations.body} eyebrow={copy.pages.locations.eyebrow} title={copy.pages.locations.title} />
+      <PageHero background={pageVisuals.locations} body={copy.pages.locations.body} eyebrow={copy.pages.locations.eyebrow} label="LOCATIONS" title={copy.pages.locations.title} />
       <section className="lux-locations lux-container lux-page-section">
         <div aria-label="品牌篩選" className="lux-filter" role="group">
           <button aria-pressed={active === "all"} onClick={() => setActive("all")} type="button">全部品牌</button>
@@ -313,10 +335,24 @@ export function NewsPage({ content }) {
   const { copy, updates } = content;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.news} body={copy.pages.news.body} eyebrow={copy.pages.news.eyebrow} title={copy.pages.news.title} />
+      <PageHero background={pageVisuals.news} body={copy.pages.news.body} eyebrow={copy.pages.news.eyebrow} label="NEWS" title={copy.pages.news.title} />
       <section className="lux-news-page lux-container lux-page-section">
         <SectionTitle intro="門市臨時營業調整與供應內容，請再以品牌官方最新貼文為準。">最新消息</SectionTitle>
-        <NewsRows updates={updates} />
+        <div className="lux-news-cards">
+          {updates.map((update) => (
+            <article className="lux-news-card" key={update.id}>
+              <a href={update.source.url} rel="noreferrer" target="_blank">
+                <figure><img alt="" loading="lazy" src={update.media} /></figure>
+                <div>
+                  <span>{update.category}</span>
+                  <h2>{update.title}</h2>
+                  <time dateTime={update.date}>{update.displayDate}</time>
+                  <b>閱讀官方消息 <Arrow /></b>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
       </section>
     </main>
   );
@@ -328,9 +364,14 @@ export function CareersPage({ content }) {
   const live = recruitmentSources.find((item) => item.embedUrl);
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.careers} body={copy.pages.careers.body} eyebrow={copy.pages.careers.eyebrow} title={copy.pages.careers.title} />
+      <PageHero background={pageVisuals.careers} body={copy.pages.careers.body} eyebrow={copy.pages.careers.eyebrow} label="CAREERS" title={copy.pages.careers.title} />
       <section className="lux-careers lux-container lux-page-section">
         <div className="lux-careers__lead"><SectionTitle>和我們一起，把每一餐做好。</SectionTitle><p>{recruitment.summary}</p></div>
+        <div className="lux-career-values">
+          <article><span>01</span><h2>彼此支持</h2><p>在清楚的分工裡互相補位，讓每位夥伴都能放心學習、穩定成長。</p></article>
+          <article><span>02</span><h2>用心成長</h2><p>從食材、料理到服務現場持續累積，把每天的小進步變成團隊的專業。</p></article>
+          <article><span>03</span><h2>做好味道</h2><p>尊重品牌的個性，也共同守住品質，讓客人每次回來都有熟悉的好味道。</p></article>
+        </div>
         <div className="lux-career-platforms">
           {recruitmentSources.map((source) => (
             <a href={source.url} key={source.id} rel="noreferrer" target="_blank"><span>{source.platform}</span><strong>{source.employer}</strong><Arrow /></a>
