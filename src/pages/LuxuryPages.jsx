@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { BrandMark } from "../components/BrandMark";
 import { RedesignMap } from "../components/RedesignMap";
@@ -21,13 +21,42 @@ function TextLink({ children, external = false, to }) {
 }
 
 const homeSlides = [
-  { alt: "芝麻有籽日式豬排餐桌", src: "/assets/brand-media/zhi-tonkatsu-1-1800.jpg", position: "50% 52%", mobilePosition: "54% 50%" },
-  { alt: "有籽義麵義式湯麵", src: "/assets/brand-media/youzi-soup-pasta-2200.jpg", position: "50% 48%", mobilePosition: "58% 50%" },
-  { alt: "有好多籽麵食餐點", src: "/assets/brand-media/youhaoduozhi-dish.jpg", position: "50% 50%", mobilePosition: "52% 50%" },
-  { alt: "芝麻有籽現炸豬排套餐", src: "/assets/brand-media/zhi-tonkatsu-2-1800.jpg", position: "50% 54%", mobilePosition: "50% 50%" },
-  { alt: "有籽義麵多道餐點", src: "/assets/brand-media/youzi-shared-yellow-table.jpg", position: "50% 50%", mobilePosition: "58% 50%" },
-  { alt: "芝麻有籽起司豬排", src: "/assets/brand-media/zhi-tonkatsu-cheese.webp", position: "50% 52%", mobilePosition: "52% 50%" },
-  { alt: "有籽義麵甜點", src: "/assets/brand-media/youzi-dessert.jpg", position: "50% 48%", mobilePosition: "56% 50%" },
+  {
+    alt: "芝麻有籽日式豬排餐桌",
+    fallback: "/assets/brand-media/zhi-tonkatsu-1-1800.jpg",
+    height: 3375,
+    mobilePosition: "52% 50%",
+    position: "50% 52%",
+    src: "/assets/brand-media/home-zhi-tonkatsu-1-hq.webp",
+    width: 6000,
+  },
+  {
+    alt: "有籽義麵義式湯麵",
+    fallback: "/assets/brand-media/youzi-soup-pasta-2200.jpg",
+    height: 2619,
+    mobilePosition: "54% 50%",
+    position: "50% 48%",
+    src: "/assets/brand-media/home-youzi-soup-pasta-hq.webp",
+    width: 3929,
+  },
+  {
+    alt: "芝麻有籽現炸豬排套餐",
+    fallback: "/assets/brand-media/zhi-tonkatsu-2-1800.jpg",
+    height: 3375,
+    mobilePosition: "54% 50%",
+    position: "50% 54%",
+    src: "/assets/brand-media/home-zhi-tonkatsu-2-hq.webp",
+    width: 6000,
+  },
+  {
+    alt: "芝麻有籽起司豬排",
+    fallback: "/assets/brand-media/zhimayouzi-brand-showcase.jpg",
+    height: 3375,
+    mobilePosition: "60% 50%",
+    position: "50% 52%",
+    src: "/assets/brand-media/zhi-tonkatsu-cheese.webp",
+    width: 6000,
+  },
 ];
 
 function HomeCarousel() {
@@ -38,6 +67,12 @@ function HomeCarousel() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const nextSlide = homeSlides[(active + 1) % homeSlides.length];
+    const nextImage = new Image();
+    nextImage.src = nextSlide.src;
+  }, [active]);
+
   return (
     <section aria-label="品牌餐點主視覺" className="lux-home-hero">
       <div className="lux-home-hero__slides">
@@ -46,11 +81,19 @@ function HomeCarousel() {
             alt={index === active ? slide.alt : ""}
             aria-hidden={index === active ? undefined : "true"}
             className={index === active ? "is-active" : ""}
+            decoding="async"
             fetchPriority={index === 0 ? "high" : "auto"}
+            height={slide.height}
             key={slide.src}
-            loading="eager"
+            loading={index === 0 ? "eager" : "lazy"}
+            onError={(event) => {
+              if (event.currentTarget.src.endsWith(slide.fallback)) return;
+              event.currentTarget.src = slide.fallback;
+            }}
+            sizes="100vw"
             src={slide.src}
             style={{ "--slide-mobile-position": slide.mobilePosition, "--slide-position": slide.position }}
+            width={slide.width}
           />
         ))}
       </div>
@@ -64,10 +107,19 @@ function HomeCarousel() {
 }
 
 function BrandRail({ brands }) {
+  const trackRef = useRef(null);
+  const scrollBrands = (direction) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const tile = track.querySelector(".lux-brand-tile");
+    const amount = tile?.getBoundingClientRect().width ?? track.clientWidth * 0.8;
+    track.scrollBy({ behavior: "smooth", left: direction * amount });
+  };
+
   return (
     <section aria-label="旗下品牌" className="lux-brand-rail">
-      <button aria-label="上一組品牌" className="lux-rail-arrow lux-rail-arrow--left" type="button"><Arrow left /></button>
-      <div className="lux-brand-rail__track">
+      <button aria-label="上一個品牌" className="lux-rail-arrow lux-rail-arrow--left" onClick={() => scrollBrands(-1)} type="button"><Arrow left /></button>
+      <div className="lux-brand-rail__track" ref={trackRef}>
         {brands.map((brand) => {
           const className = `lux-brand-tile lux-brand-tile--${brand.id}`;
           const logo = <img alt={brand.name} src={brand.media.logo} />;
@@ -83,7 +135,7 @@ function BrandRail({ brands }) {
           );
         })}
       </div>
-      <button aria-label="下一組品牌" className="lux-rail-arrow lux-rail-arrow--right" type="button"><Arrow /></button>
+      <button aria-label="下一個品牌" className="lux-rail-arrow lux-rail-arrow--right" onClick={() => scrollBrands(1)} type="button"><Arrow /></button>
     </section>
   );
 }
