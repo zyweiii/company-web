@@ -106,8 +106,8 @@ button { border: 0; background: none; color: inherit; }
 .lux-home-hero {
   position: relative;
   width: 100%;
-  height: calc(100svh - 96px);
-  min-height: 640px;
+  height: calc(100svh - 245px);
+  min-height: 480px;
   overflow: hidden;
   background: #111;
 }
@@ -441,7 +441,7 @@ button { border: 0; background: none; color: inherit; }
   .lux-nav a { flex: 0 0 auto; min-height: 62px; justify-content: flex-start; border-bottom: 1px solid var(--lux-line); font-family: "Noto Serif TC", serif; font-size: 20px; font-weight: 500; }
   .lux-nav a::after { left: 0; transform: none; }
   .lux-nav a.is-active::after { width: 52px; }
-  .lux-home-hero { height: calc(100svh - 72px); min-height: 650px; }
+  .lux-home-hero { height: calc(100svh - 265px); min-height: 500px; }
   .lux-utility-rail { position: fixed; top: auto; right: 0; bottom: 0; left: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); transform: none; border-left: 0; border-top: 2px solid var(--lux-gold); }
   .lux-utility-rail a { min-height: 68px; flex-direction: row; border-right: 1px solid rgba(255,255,255,.15); border-bottom: 0; }
   .lux-utility-rail span { writing-mode: initial; letter-spacing: .08em; font-size: 13px; }
@@ -509,7 +509,7 @@ button { border: 0; background: none; color: inherit; }
 @media (max-width: 640px) {
   :root { --lux-shell: calc(100vw - 28px); }
   .lux-page-section { padding-block: 72px; }
-  .lux-home-hero { height: calc(100svh - 72px); min-height: 650px; }
+  .lux-home-hero { height: calc(100svh - 282px); min-height: 500px; }
   .lux-home-hero__slides img { object-position: var(--slide-mobile-position, var(--slide-position, 58% 50%)); }
   .lux-carousel-dots { bottom: 16px; gap: 8px; }
   .lux-carousel-dots button { width: 9px; height: 9px; }

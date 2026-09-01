@@ -21,10 +21,10 @@ function TextLink({ children, external = false, to }) {
 }
 
 const homeSlides = [
-  { alt: "芝麻有籽日式豬排餐桌", src: "/assets/brand-media/zhi-tonkatsu-1.webp", position: "50% 52%", mobilePosition: "54% 50%" },
+  { alt: "芝麻有籽日式豬排餐桌", src: "/assets/brand-media/zhi-tonkatsu-1-1800.jpg", position: "50% 52%", mobilePosition: "54% 50%" },
   { alt: "有籽義麵義式湯麵", src: "/assets/brand-media/youzi-soup-pasta-2200.jpg", position: "50% 48%", mobilePosition: "58% 50%" },
   { alt: "有好多籽麵食餐點", src: "/assets/brand-media/youhaoduozhi-dish.jpg", position: "50% 50%", mobilePosition: "52% 50%" },
-  { alt: "芝麻有籽現炸豬排套餐", src: "/assets/brand-media/zhi-tonkatsu-2.webp", position: "50% 54%", mobilePosition: "50% 50%" },
+  { alt: "芝麻有籽現炸豬排套餐", src: "/assets/brand-media/zhi-tonkatsu-2-1800.jpg", position: "50% 54%", mobilePosition: "50% 50%" },
   { alt: "有籽義麵多道餐點", src: "/assets/brand-media/youzi-shared-yellow-table.jpg", position: "50% 50%", mobilePosition: "58% 50%" },
   { alt: "芝麻有籽起司豬排", src: "/assets/brand-media/zhi-tonkatsu-cheese.webp", position: "50% 52%", mobilePosition: "52% 50%" },
   { alt: "有籽義麵甜點", src: "/assets/brand-media/youzi-dessert.jpg", position: "50% 48%", mobilePosition: "56% 50%" },
