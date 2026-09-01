@@ -30,6 +30,41 @@ function InstagramIcon() {
   );
 }
 
+function PinIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="9" fill="none" r="2.3" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+function MenuBookIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v17H7.5A3.5 3.5 0 0 0 4 22V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 2H13v17h3.5A3.5 3.5 0 0 1 20 22V5.5Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function NewsIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M4 13h3l8 5V6l-8 5H4v2Zm11-3a4 4 0 0 1 0 4" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function UtilityRail() {
+  return (
+    <nav aria-label="快速入口" className="lux-utility-rail">
+      <Link to="/locations"><PinIcon /><span>找門市</span></Link>
+      <Link to="/brands"><MenuBookIcon /><span>品牌菜單</span></Link>
+      <Link to="/news"><NewsIcon /><span>最新消息</span></Link>
+    </nav>
+  );
+}
+
 export function LuxuryHeader({ brands, companyName, nav, ui }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
-import { LuxuryFooter, LuxuryHeader } from "./components/LuxuryChrome";
+import { LuxuryFooter, LuxuryHeader, UtilityRail } from "./components/LuxuryChrome";
 import { RouteEffects } from "./components/Motion";
 import {
   company,
@@ -92,6 +92,7 @@ function App() {
         nav={nav}
         ui={copy.ui}
       />
+      <UtilityRail />
       <Routes>
         <Route element={<HomePage content={content} />} path="/" />
         <Route element={<AboutPage content={content} />} path="/about" />

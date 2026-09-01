@@ -112,7 +112,7 @@ button { border: 0; background: none; color: inherit; }
 }
 .lux-home-hero__slides,
 .lux-home-hero__slides img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lux-home-hero__slides img { object-fit: cover; opacity: 0; transform: scale(1.025); transition: opacity .9s ease, transform 7s ease; }
+.lux-home-hero__slides img { object-fit: cover; object-position: var(--slide-position, 50% 50%); opacity: 0; transform: scale(1.012); transition: opacity .9s ease, transform 7s ease; }
 .lux-home-hero__slides img.is-active { z-index: 1; opacity: 1; transform: scale(1); }
 .lux-carousel-dots {
   position: absolute;
@@ -136,8 +136,8 @@ button { border: 0; background: none; color: inherit; }
 .lux-carousel-dots button[aria-pressed="true"] { background: #fff; transform: scale(1.12); }
 
 .lux-utility-rail {
-  position: absolute;
-  z-index: 5;
+  position: fixed;
+  z-index: 900;
   right: 0;
   top: 50%;
   display: grid;
@@ -208,13 +208,49 @@ button { border: 0; background: none; color: inherit; }
 .lux-news-row strong { font-size: 15px; font-weight: 500; letter-spacing: .05em; }
 .lux-news-row svg { width: 22px; height: 22px; }
 
-.lux-page-hero { position: relative; height: clamp(540px, 66vw, 760px); overflow: hidden; background: #111; }
-.lux-page-hero > img { width: 100%; height: 100%; object-fit: cover; }
-.lux-page-hero__panel { position: absolute; left: 8vw; bottom: 0; width: min(540px, 46vw); padding: 46px 54px 50px; background: #fff; }
+.lux-page-hero { position: relative; height: clamp(560px, 61vw, 760px); overflow: hidden; isolation: isolate; background: #eee; }
+.lux-page-hero__media { position: absolute; inset: 0; overflow: hidden; }
+.lux-page-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-position, 50% 50%); }
+.lux-page-hero__panel { position: absolute; z-index: 2; padding: 46px 54px 50px; background: #fff; }
 .lux-page-hero__label { color: var(--lux-gold-soft); font-size: 13px; font-weight: 600; letter-spacing: .2em; }
 .lux-page-hero__panel h1 { margin-top: 18px; font-family: "Noto Serif TC", serif; font-size: clamp(35px, 4vw, 58px); font-weight: 400; line-height: 1.35; letter-spacing: .08em; }
 .lux-page-hero__panel small { display: block; margin-top: 16px; color: #4d4945; font-size: 13px; font-weight: 600; letter-spacing: .08em; }
 .lux-page-hero__panel span { display: block; margin-top: 22px; color: var(--lux-muted); font-size: 15px; line-height: 1.9; letter-spacing: .04em; }
+.lux-page-hero__number { position: absolute; z-index: 1; font-family: "Noto Serif TC", serif; font-size: clamp(110px, 13vw, 210px); font-weight: 400; line-height: 1; pointer-events: none; }
+
+.lux-page-hero--about .lux-page-hero__panel { left: 8vw; bottom: 0; width: min(540px, 46vw); }
+.lux-page-hero--about .lux-page-hero__number { top: 38px; right: 58px; color: rgba(255,255,255,.72); }
+
+.lux-page-hero--brands { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(420px, .65fr); background: #e5b900; }
+.lux-page-hero--brands .lux-page-hero__media { position: relative; grid-column: 1; grid-row: 1; }
+.lux-page-hero--brands .lux-page-hero__panel { position: relative; grid-column: 2; grid-row: 1; width: auto; display: flex; flex-direction: column; justify-content: center; padding: clamp(54px, 6vw, 102px); background: #e5b900; }
+.lux-page-hero--brands .lux-page-hero__label,
+.lux-page-hero--brands .lux-page-hero__panel small { color: rgba(36,33,30,.72); }
+.lux-page-hero--brands .lux-page-hero__panel span { color: rgba(36,33,30,.7); }
+.lux-page-hero--brands .lux-page-hero__number { right: -8px; bottom: -22px; color: rgba(255,255,255,.28); }
+
+.lux-page-hero--news { display: grid; grid-template-columns: minmax(390px, .72fr) minmax(0, 1.28fr); background: #fff; }
+.lux-page-hero--news .lux-page-hero__media { position: relative; grid-column: 2; grid-row: 1; }
+.lux-page-hero--news .lux-page-hero__panel { position: relative; grid-column: 1; grid-row: 1; width: auto; display: flex; flex-direction: column; justify-content: center; padding: clamp(54px, 6vw, 96px); border-bottom: 7px solid var(--lux-red); }
+.lux-page-hero--news .lux-page-hero__number { left: 24px; bottom: -30px; color: rgba(183,43,36,.07); }
+
+.lux-page-hero--locations .lux-page-hero__panel { left: 0; bottom: 0; width: min(1060px, 78vw); display: grid; grid-template-columns: minmax(300px, 1.1fr) minmax(260px, .9fr); column-gap: 64px; padding: 38px 58px 42px; border-top: 4px solid var(--lux-gold); }
+.lux-page-hero--locations .lux-page-hero__label,
+.lux-page-hero--locations .lux-page-hero__panel h1,
+.lux-page-hero--locations .lux-page-hero__panel small { grid-column: 1; }
+.lux-page-hero--locations .lux-page-hero__panel span { grid-column: 2; grid-row: 1 / 4; align-self: center; margin-top: 0; padding-left: 40px; border-left: 1px solid var(--lux-line); }
+.lux-page-hero--locations .lux-page-hero__number { right: 54px; top: 34px; color: rgba(255,255,255,.65); }
+
+.lux-page-hero--careers { display: grid; grid-template-columns: minmax(420px, .84fr) minmax(0, 1.16fr); background: #24211e; }
+.lux-page-hero--careers .lux-page-hero__media { position: relative; grid-column: 2; grid-row: 1; }
+.lux-page-hero--careers .lux-page-hero__panel { position: relative; grid-column: 1; grid-row: 1; width: auto; display: flex; flex-direction: column; justify-content: center; padding: clamp(58px, 7vw, 110px); background: #24211e; color: #fff; }
+.lux-page-hero--careers .lux-page-hero__panel h1 { color: #fff; }
+.lux-page-hero--careers .lux-page-hero__panel small { color: #d4c7b3; }
+.lux-page-hero--careers .lux-page-hero__panel span { color: rgba(255,255,255,.68); }
+.lux-page-hero--careers .lux-page-hero__number { left: 22px; bottom: -25px; color: rgba(255,255,255,.055); }
+
+.lux-page-hero--detail .lux-page-hero__panel { left: 50%; bottom: 0; width: min(660px, calc(100% - 80px)); text-align: center; transform: translateX(-50%); }
+.lux-page-hero--detail .lux-page-hero__number { top: 30px; right: 48px; color: rgba(255,255,255,.6); }
 
 .lux-about__lead { max-width: 760px; margin: 0 auto; text-align: center; }
 .lux-about__lead .lux-section-title { margin-bottom: 32px; }
@@ -421,8 +457,26 @@ button { border: 0; background: none; color: inherit; }
   .lux-home-story__item:nth-child(even) figure { order: 0; }
   .lux-home-story__item figure { min-height: 420px; }
   .lux-home-story__item > div { min-height: 340px; }
-  .lux-page-hero { height: 650px; }
-  .lux-page-hero__panel { left: 24px; width: calc(100% - 48px); padding: 36px 40px 42px; }
+  .lux-page-hero { height: 690px; }
+  .lux-page-hero__media img { object-position: var(--hero-mobile-position, var(--hero-position, 50% 50%)); }
+  .lux-page-hero__panel { padding: 36px 40px 42px; }
+  .lux-page-hero--about .lux-page-hero__panel { left: 24px; width: calc(100% - 48px); }
+  .lux-page-hero--brands,
+  .lux-page-hero--news,
+  .lux-page-hero--careers { grid-template-columns: 1fr; }
+  .lux-page-hero--brands { grid-template-rows: 57% 43%; }
+  .lux-page-hero--brands .lux-page-hero__media { grid-column: 1; grid-row: 1; }
+  .lux-page-hero--brands .lux-page-hero__panel { grid-column: 1; grid-row: 2; padding: 34px 40px 38px; }
+  .lux-page-hero--news { grid-template-rows: 43% 57%; }
+  .lux-page-hero--news .lux-page-hero__panel { grid-column: 1; grid-row: 1; padding: 34px 40px 38px; border-bottom-width: 4px; }
+  .lux-page-hero--news .lux-page-hero__media { grid-column: 1; grid-row: 2; }
+  .lux-page-hero--careers { grid-template-rows: 45% 55%; }
+  .lux-page-hero--careers .lux-page-hero__panel { grid-column: 1; grid-row: 1; padding: 38px 40px; }
+  .lux-page-hero--careers .lux-page-hero__media { grid-column: 1; grid-row: 2; }
+  .lux-page-hero--locations .lux-page-hero__panel { left: 24px; width: calc(100% - 48px); grid-template-columns: 1fr; padding: 34px 40px 38px; }
+  .lux-page-hero--locations .lux-page-hero__panel span { grid-column: 1; grid-row: auto; margin-top: 18px; padding-left: 0; border-left: 0; }
+  .lux-page-hero--detail .lux-page-hero__panel { width: calc(100% - 48px); }
+  .lux-page-hero__number { font-size: 120px; }
   .lux-about__editorial { grid-template-columns: 1fr; }
   .lux-about__editorial figure { min-height: 460px; }
   .lux-about__editorial > div { border-left: 1px solid var(--lux-line); }
@@ -455,7 +509,7 @@ button { border: 0; background: none; color: inherit; }
   :root { --lux-shell: calc(100vw - 28px); }
   .lux-page-section { padding-block: 72px; }
   .lux-home-hero { height: calc(68svh + 12px); min-height: 432px; }
-  .lux-home-hero__slides img { object-position: 58% 50% !important; }
+  .lux-home-hero__slides img { object-position: var(--slide-mobile-position, var(--slide-position, 58% 50%)); }
   .lux-carousel-dots { bottom: 16px; gap: 8px; }
   .lux-carousel-dots button { width: 9px; height: 9px; }
   .lux-brand-rail__track { grid-template-columns: repeat(3, 235px); }
@@ -473,11 +527,26 @@ button { border: 0; background: none; color: inherit; }
   .lux-news-row__category { display: none; }
   .lux-news-row strong { grid-column: 1; line-height: 1.6; }
   .lux-news-row svg { grid-column: 2; grid-row: 1 / 3; }
-  .lux-page-hero { height: 620px; }
-  .lux-page-hero > img { object-position: 58% 50% !important; }
-  .lux-page-hero__panel { left: 14px; width: calc(100% - 28px); padding: 30px 25px 34px; }
+  .lux-page-hero { height: 650px; }
+  .lux-page-hero__panel { padding: 30px 25px 34px; }
+  .lux-page-hero--about .lux-page-hero__panel,
+  .lux-page-hero--locations .lux-page-hero__panel { left: 14px; width: calc(100% - 28px); }
+  .lux-page-hero--brands .lux-page-hero__panel,
+  .lux-page-hero--news .lux-page-hero__panel,
+  .lux-page-hero--careers .lux-page-hero__panel { padding: 28px 25px 30px; }
+  .lux-page-hero--detail .lux-page-hero__panel { width: calc(100% - 28px); }
   .lux-page-hero__panel h1 { font-size: 35px; letter-spacing: .04em; }
   .lux-page-hero__panel span { font-size: 14px; }
+  .lux-page-hero--brands .lux-page-hero__panel h1,
+  .lux-page-hero--news .lux-page-hero__panel h1,
+  .lux-page-hero--careers .lux-page-hero__panel h1 { margin-top: 10px; font-size: 31px; }
+  .lux-page-hero--brands .lux-page-hero__panel small,
+  .lux-page-hero--news .lux-page-hero__panel small,
+  .lux-page-hero--careers .lux-page-hero__panel small { margin-top: 10px; }
+  .lux-page-hero--brands .lux-page-hero__panel span,
+  .lux-page-hero--news .lux-page-hero__panel span,
+  .lux-page-hero--careers .lux-page-hero__panel span { margin-top: 12px; line-height: 1.7; }
+  .lux-page-hero__number { display: none; }
   .lux-about__editorial { margin-top: 64px; }
   .lux-about__editorial figure { min-height: 330px; }
   .lux-about__editorial > div { padding: 44px 26px; }

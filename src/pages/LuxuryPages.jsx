@@ -12,31 +12,6 @@ function Arrow({ left = false }) {
   );
 }
 
-function PinIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="12" cy="9" fill="none" r="2.3" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
-}
-
-function MenuBookIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v17H7.5A3.5 3.5 0 0 0 4 22V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 2H13v17h3.5A3.5 3.5 0 0 1 20 22V5.5Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function NewsIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M4 13h3l8 5V6l-8 5H4v2Zm11-3a4 4 0 0 1 0 4" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.6" />
-    </svg>
-  );
-}
-
 function TextLink({ children, external = false, to }) {
   const content = <>{children}<Arrow /></>;
   if (external) {
@@ -45,26 +20,14 @@ function TextLink({ children, external = false, to }) {
   return <Link className="lux-link" to={to}>{content}</Link>;
 }
 
-function UtilityRail() {
-  return (
-    <nav aria-label="快速入口" className="lux-utility-rail">
-      <Link to="/locations"><PinIcon /><span>找門市</span></Link>
-      <Link to="/brands"><MenuBookIcon /><span>品牌菜單</span></Link>
-      <Link to="/news"><NewsIcon /><span>最新消息</span></Link>
-    </nav>
-  );
-}
-
 const homeSlides = [
-  { alt: "芝麻有籽日式豬排餐桌", src: "/assets/brand-media/zhimayouzi-brand-showcase.jpg", position: "50% 52%" },
-  { alt: "有籽義麵多道餐點", src: "/assets/brand-media/youzi-shared-yellow-table.jpg", position: "50% 52%" },
-  { alt: "有好多籽麵食餐點", src: "/assets/brand-media/youhaoduozhi-noodle-dish.jpg", position: "50% 54%" },
-  { alt: "芝麻有籽共享餐桌", src: "/assets/brand-media/zhi-shared-table.jpg", position: "50% 50%" },
-  { alt: "有籽義麵義式湯麵", src: "/assets/brand-media/youzi-soup-pasta-2200.jpg", position: "50% 48%" },
-  { alt: "芝麻有籽咖哩豬排套餐", src: "/assets/brand-media/zhi-curry-set.jpg", position: "50% 50%" },
-  { alt: "有籽義麵餐點集錦", src: "/assets/brand-media/youzi-menu-spread.jpg", position: "50% 50%" },
-  { alt: "芝麻有籽鍋物", src: "/assets/brand-media/zhi-hot-pot.jpg", position: "50% 50%" },
-  { alt: "有籽義麵甜點", src: "/assets/brand-media/youzi-dessert.jpg", position: "50% 50%" },
+  { alt: "芝麻有籽日式豬排餐桌", src: "/assets/brand-media/zhi-tonkatsu-1.webp", position: "50% 52%", mobilePosition: "54% 50%" },
+  { alt: "有籽義麵義式湯麵", src: "/assets/brand-media/youzi-soup-pasta.webp", position: "50% 48%", mobilePosition: "58% 50%" },
+  { alt: "有好多籽麵食餐點", src: "/assets/brand-media/youhaoduozhi-dish.jpg", position: "50% 50%", mobilePosition: "52% 50%" },
+  { alt: "芝麻有籽現炸豬排套餐", src: "/assets/brand-media/zhi-tonkatsu-2.webp", position: "50% 54%", mobilePosition: "50% 50%" },
+  { alt: "有籽義麵多道餐點", src: "/assets/brand-media/youzi-shared-yellow-table.jpg", position: "50% 50%", mobilePosition: "58% 50%" },
+  { alt: "芝麻有籽起司豬排", src: "/assets/brand-media/zhi-tonkatsu-cheese.webp", position: "50% 52%", mobilePosition: "52% 50%" },
+  { alt: "有籽義麵甜點", src: "/assets/brand-media/youzi-dessert.jpg", position: "50% 48%", mobilePosition: "56% 50%" },
 ];
 
 function HomeCarousel() {
@@ -87,7 +50,7 @@ function HomeCarousel() {
             key={slide.src}
             loading={index === 0 ? "eager" : "lazy"}
             src={slide.src}
-            style={{ objectPosition: slide.position }}
+            style={{ "--slide-mobile-position": slide.mobilePosition, "--slide-position": slide.position }}
           />
         ))}
       </div>
@@ -96,7 +59,6 @@ function HomeCarousel() {
           <button aria-label={`顯示第 ${index + 1} 張主視覺`} aria-pressed={active === index} key={slide.src} onClick={() => setActive(index)} type="button" />
         ))}
       </div>
-      <UtilityRail />
     </section>
   );
 }
@@ -177,16 +139,22 @@ export function HomePage({ content }) {
   );
 }
 
-function PageHero({ background, body, eyebrow, label, title }) {
+function PageHero({ background, body, eyebrow, label, number, title, variant }) {
   return (
-    <section className="lux-page-hero">
-      <img alt={background.alt} fetchPriority="high" src={background.src} style={{ objectPosition: background.position }} />
+    <section
+      className={`lux-page-hero lux-page-hero--${variant}`}
+      style={{ "--hero-mobile-position": background.mobilePosition ?? background.position, "--hero-position": background.position }}
+    >
+      <div className="lux-page-hero__media">
+        <img alt={background.alt} fetchPriority="high" src={background.src} />
+      </div>
       <div className="lux-page-hero__panel">
         <p className="lux-page-hero__label">{label}</p>
         <h1>{title}</h1>
         <small>{eyebrow}</small>
         {body ? <span>{body}</span> : null}
       </div>
+      <div aria-hidden="true" className="lux-page-hero__number">{number}</div>
     </section>
   );
 }
@@ -195,7 +163,7 @@ export function AboutPage({ content }) {
   const { brands, copy, metrics } = content;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.about} body={copy.pages.about.body} eyebrow={copy.pages.about.eyebrow} label="ABOUT US" title={copy.pages.about.title} />
+      <PageHero background={pageVisuals.about} body={copy.pages.about.body} eyebrow={copy.pages.about.eyebrow} label="ABOUT US" number="01" title={copy.pages.about.title} variant="about" />
       <section className="lux-about lux-container lux-page-section">
         <div className="lux-about__lead">
           <SectionTitle>把每一餐，好好完成。</SectionTitle>
@@ -254,7 +222,7 @@ export function BrandsPage({ content }) {
   const { brands, copy, locations } = content;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.brands} body={copy.pages.brands.body} eyebrow={copy.pages.brands.eyebrow} label="OUR BRANDS" title={copy.pages.brands.title} />
+      <PageHero background={pageVisuals.brands} body={copy.pages.brands.body} eyebrow={copy.pages.brands.eyebrow} label="OUR BRANDS" number="02" title={copy.pages.brands.title} variant="brands" />
       <section className="lux-brand-index lux-page-section">
         <SectionTitle intro="完整餐點與供應狀況，請以品牌官方菜單或最新公告為準。">旗下品牌</SectionTitle>
         <div className="lux-brand-catalog">
@@ -277,7 +245,7 @@ export function BrandDetailPage({ content }) {
   const officialUrl = brand.menuUrl ?? brand.website ?? brand.socialLinks[0]?.url;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={{ alt: brand.mediaAlt, position: "50% 52%", src: brand.media.hero }} body={brand.summary} eyebrow={brand.category} label="BRAND STORY" title={brand.name} />
+      <PageHero background={{ alt: brand.mediaAlt, position: "50% 52%", src: brand.media.hero }} body={brand.summary} eyebrow={brand.category} label="BRAND STORY" number="B" title={brand.name} variant="detail" />
       <section className="lux-brand-detail lux-container lux-page-section">
         <div className="lux-brand-detail__intro">
           <img alt={brand.name} src={brand.media.logo} />
@@ -316,7 +284,7 @@ export function LocationsPage({ content }) {
   const filtered = useMemo(() => active === "all" ? locations : locations.filter((item) => item.brandId === active), [active, locations]);
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.locations} body={copy.pages.locations.body} eyebrow={copy.pages.locations.eyebrow} label="LOCATIONS" title={copy.pages.locations.title} />
+      <PageHero background={pageVisuals.locations} body={copy.pages.locations.body} eyebrow={copy.pages.locations.eyebrow} label="LOCATIONS" number="04" title={copy.pages.locations.title} variant="locations" />
       <section className="lux-locations lux-container lux-page-section">
         <div aria-label="品牌篩選" className="lux-filter" role="group">
           <button aria-pressed={active === "all"} onClick={() => setActive("all")} type="button">全部品牌</button>
@@ -335,7 +303,7 @@ export function NewsPage({ content }) {
   const { copy, updates } = content;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.news} body={copy.pages.news.body} eyebrow={copy.pages.news.eyebrow} label="NEWS" title={copy.pages.news.title} />
+      <PageHero background={pageVisuals.news} body={copy.pages.news.body} eyebrow={copy.pages.news.eyebrow} label="NEWS" number="03" title={copy.pages.news.title} variant="news" />
       <section className="lux-news-page lux-container lux-page-section">
         <SectionTitle intro="門市臨時營業調整與供應內容，請再以品牌官方最新貼文為準。">最新消息</SectionTitle>
         <div className="lux-news-cards">
@@ -364,7 +332,7 @@ export function CareersPage({ content }) {
   const live = recruitmentSources.find((item) => item.embedUrl);
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.careers} body={copy.pages.careers.body} eyebrow={copy.pages.careers.eyebrow} label="CAREERS" title={copy.pages.careers.title} />
+      <PageHero background={pageVisuals.careers} body={copy.pages.careers.body} eyebrow={copy.pages.careers.eyebrow} label="CAREERS" number="05" title={copy.pages.careers.title} variant="careers" />
       <section className="lux-careers lux-container lux-page-section">
         <div className="lux-careers__lead"><SectionTitle>和我們一起，把每一餐做好。</SectionTitle><p>{recruitment.summary}</p></div>
         <div className="lux-career-values">
