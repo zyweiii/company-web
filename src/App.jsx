@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
-import { RedesignFooter, RedesignHeader } from "./components/RedesignChrome";
+import { LuxuryFooter, LuxuryHeader } from "./components/LuxuryChrome";
 import { RouteEffects } from "./components/Motion";
 import {
   company,
@@ -22,7 +22,7 @@ import {
   NewsPage,
   NotFoundPage,
   PrivacyPage,
-} from "./pages/RedesignPages";
+} from "./pages/LuxuryPages";
 
 function App() {
   const locale = "zh-TW";
@@ -85,7 +85,8 @@ function App() {
     <>
       <RouteEffects focusOnNavigate getTitle={getTitle} pathname={location.pathname} />
       <a className="rd-skip-link" href="#main-content">{copy.ui.skipToContent}</a>
-      <RedesignHeader
+      <LuxuryHeader
+        brands={brands}
         companyName={company.displayName}
         locale={locale}
         nav={nav}
@@ -104,7 +105,7 @@ function App() {
         <Route element={<PrivacyPage content={content} />} path="/privacy" />
         <Route element={<NotFoundPage content={content} />} path="*" />
       </Routes>
-      <RedesignFooter brands={brands} companyName={company.displayName} copy={copy} nav={nav} />
+      <LuxuryFooter brands={brands} companyName={company.displayName} copy={copy} nav={nav} />
     </>
   );
 }
