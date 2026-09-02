@@ -468,8 +468,10 @@ export function HomePage({ content }) {
   const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
-      <HomeCarousel locale={locale} strings={strings} />
-      <BrandRail brands={brands} strings={strings} />
+      <div className="lux-home-opening">
+        <HomeCarousel locale={locale} strings={strings} />
+        <BrandRail brands={brands} strings={strings} />
+      </div>
       <section className="lux-home-story lux-container">
         <SectionTitle intro={strings.home.storyIntro}>{strings.home.storyTitle}</SectionTitle>
         <div className="lux-home-story__grid">
