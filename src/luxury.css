@@ -155,8 +155,8 @@ button { border: 0; background: none; color: inherit; }
 
 .lux-home-opening {
   width: 100%;
+  height: calc(100vh - var(--lux-header-height));
   height: calc(100svh - var(--lux-header-height));
-  height: calc(100dvh - var(--lux-header-height));
   display: grid;
   grid-template-rows: minmax(0, 1fr) var(--lux-brand-rail-height);
   overflow: hidden;
