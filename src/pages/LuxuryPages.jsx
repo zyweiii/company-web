@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { BrandMark } from "../components/BrandMark";
 import { RedesignMap } from "../components/RedesignMap";
@@ -61,6 +61,66 @@ const homeSlides = [
     src: "/assets/brand-media/yoozi-photography-0459.jpg",
     width: 1599,
   },
+  {
+    alt: "有籽義麵造型雞蛋糕與冰淇淋",
+    altEn: "Character-shaped cakes and soft serve at Yoozi Pasta",
+    fallback: "/assets/brand-media/youzi-dessert.jpg",
+    height: 1207,
+    mobilePosition: "57% 55%",
+    position: "50% 58%",
+    src: "/assets/brand-media/home-yoozi-dessert-0485.jpg",
+    width: 1575,
+  },
+  {
+    alt: "有籽義麵飲品",
+    altEn: "Drinks at Yoozi Pasta",
+    fallback: "/assets/brand-media/yoozi-photography-0511.jpg",
+    height: 1200,
+    mobilePosition: "52% 50%",
+    position: "50% 50%",
+    src: "/assets/brand-media/home-yoozi-drinks-0524.jpg",
+    width: 1460,
+  },
+  {
+    alt: "國宸餐飲精選料理",
+    altEn: "A featured dish from Guochen Dining",
+    fallback: "/assets/brand-media/zhi-crispy-set.jpg",
+    height: 1263,
+    mobilePosition: "61% 53%",
+    position: "57% 52%",
+    src: "/assets/brand-media/home-dish-0545.jpg",
+    width: 1894,
+  },
+  {
+    alt: "有籽義麵鮮蝦湯麵",
+    altEn: "Shrimp soup pasta at Yoozi Pasta",
+    fallback: "/assets/brand-media/youzi-soup-pasta-2200.jpg",
+    height: 1188,
+    mobilePosition: "43% 55%",
+    position: "46% 57%",
+    src: "/assets/brand-media/home-yoozi-soup-0653.jpg",
+    width: 1691,
+  },
+  {
+    alt: "芝麻有籽鍋燒烏龍套餐",
+    altEn: "Hot udon set at Zhimayouzi",
+    fallback: "/assets/brand-media/zhi-hot-pot.jpg",
+    height: 1258,
+    mobilePosition: "52% 54%",
+    position: "50% 54%",
+    src: "/assets/brand-media/home-zhi-udon-1361.jpg",
+    width: 1886,
+  },
+  {
+    alt: "芝麻有籽現炸豬排套餐",
+    altEn: "Freshly fried tonkatsu set at Zhimayouzi",
+    fallback: "/assets/brand-media/zhi-tonkatsu-2-1800.jpg",
+    height: 1148,
+    mobilePosition: "52% 53%",
+    position: "50% 55%",
+    src: "/assets/brand-media/home-zhi-tonkatsu-1416.jpg",
+    width: 1432,
+  },
 ];
 
 const pageStrings = {
@@ -95,21 +155,23 @@ const pageStrings = {
     carousel: "品牌餐點主視覺",
     carouselChoose: "選擇主視覺",
     carouselSlide: (index) => `顯示第 ${index} 張主視覺`,
+    facebookFeedNote: "查看各品牌最新活動、餐點與門市公告。",
+    facebookLatest: "最新動態",
     contact: {
       brandBody: "查看旗下品牌介紹與官方菜單入口。",
       brandTitle: "品牌與菜單",
-      companyBody: "公司電話、信箱與合作窗口確認後，會在此公開。",
-      companyTitle: "公司與合作事項",
+      companyBody: "查看各門市職缺、工作內容與應徵資訊。",
+      companyTitle: "人才招募",
       imageAlt: "芝麻有籽門市入口",
       pageTitle: "想找哪一個窗口？",
-      pending: "資料準備中",
       storeBody: "訂位、營業時間與餐點問題，請直接聯絡門市。",
       storeTitle: "門市與訂位",
     },
     home: {
-      allNews: "查看全部消息",
+      allNews: "查看品牌最新動態",
       learnBrand: "了解品牌",
       newsTitle: "餐桌上的近況",
+      newsIntro: "新菜、活動與門市公告，歡迎前往最新消息查看各品牌近況。",
       storyIntro: "從有湯的義麵、現炸的日式豬排，到一家人都能自在享用的日常餐桌。",
       storyTitle: "從今天想吃的味道開始",
     },
@@ -122,10 +184,10 @@ const pageStrings = {
     officialChannel: "前往品牌官方管道",
     previousBrand: "上一個品牌",
     privacy: [
-      ["本站目前提供的功能", "本站提供公司、品牌、門市及公開消息資訊，不設會員系統、聯絡表單、線上訂位、購物車或付款功能。"],
-      ["主機與技術紀錄", "網站由 Render 提供靜態網頁服務。為傳送頁面、維持服務與資安防護，主機服務可能處理必要技術資料。"],
-      ["外部連結與即時內容", "品牌消息與人才招募頁可能連往 Meta、1111、104 或其他官方平台，並依各服務的隱私權政策處理資料。"],
-      ["內容更新", "本說明會依網站功能與實際使用服務調整。若未來新增表單、分析工具、訂位或付款功能，將先更新相關說明。"],
+      ["隱私與資料使用", "瀏覽本網站不需要註冊帳號，也不會要求您提供姓名、電話或付款資料。"],
+      ["網站服務與安全", "為確保網站正常運作與安全，服務供應商可能記錄必要的基本連線資訊。"],
+      ["第三方服務", "查看 Facebook 最新消息、地圖或招募資訊時，將使用相應平台的服務，並適用其隱私權政策。"],
+      ["隱私權說明更新", "若網站功能或服務有所調整，我們會同步更新本說明。"],
     ],
     resultsCount: (count) => `共 ${count} 間門市`,
     storeCount: (count) => `${count} 間門市`,
@@ -163,21 +225,23 @@ const pageStrings = {
     carousel: "Restaurant brand highlights",
     carouselChoose: "Choose a hero image",
     carouselSlide: (index) => `Show hero image ${index}`,
+    facebookFeedNote: "See the latest events, dishes and restaurant announcements from each brand.",
+    facebookLatest: "LATEST",
     contact: {
       brandBody: "Explore each restaurant brand and its official menu.",
       brandTitle: "Brands and menus",
-      companyBody: "The corporate phone, email and partnership contact will be published once confirmed.",
-      companyTitle: "Corporate and partnerships",
+      companyBody: "Explore restaurant openings, role details and application information.",
+      companyTitle: "Careers",
       imageAlt: "The entrance to a Zhimayouzi restaurant",
       pageTitle: "How can we help?",
-      pending: "Details in preparation",
       storeBody: "For reservations, hours and meal questions, contact the restaurant directly.",
       storeTitle: "Restaurants and reservations",
     },
     home: {
-      allNews: "View all updates",
+      allNews: "View the latest brand updates",
       learnBrand: "Explore the brand",
       newsTitle: "What’s happening at our tables",
+      newsIntro: "Discover new dishes, events and restaurant announcements from each brand.",
       storyIntro: "From soup pasta and made-to-order tonkatsu to an easy family meal.",
       storyTitle: "Start with the flavour you want today",
     },
@@ -190,10 +254,10 @@ const pageStrings = {
     officialChannel: "Visit the official brand channel",
     previousBrand: "Previous brand",
     privacy: [
-      ["What this site provides", "This site provides public company, brand, restaurant and update information. It has no member accounts, contact form, online reservation, cart or payment function."],
-      ["Hosting and technical records", "The static website is hosted by Render. The hosting service may process essential technical data to deliver pages, maintain the service and protect its security."],
-      ["External links and live content", "Brand updates and recruitment pages may link to Meta, 1111, 104 or other official platforms, which process data under their own privacy policies."],
-      ["Updates to this notice", "This notice will change with the site’s actual features and services. It will be updated before forms, analytics, booking or payment functions are introduced."],
+      ["Privacy and data use", "You can browse this website without creating an account or providing your name, phone number or payment details."],
+      ["Website service and security", "Service providers may record essential connection information to keep the website available and secure."],
+      ["Third-party services", "When you view Facebook updates, maps or recruitment information, the relevant platform’s service and privacy policy apply."],
+      ["Updates to this notice", "We will update this notice whenever the website’s features or services change."],
     ],
     resultsCount: (count) => `${count} locations`,
     storeCount: (count) => `${count} locations`,
@@ -275,36 +339,58 @@ function HomeCarousel({ locale, strings }) {
   );
 }
 
+function BrandRailItem({ brand, duplicate = false, isCompany = false }) {
+  if (isCompany) {
+    return (
+      <div className="lux-brand-tile lux-brand-tile--company">
+        <img alt={duplicate ? "" : "國宸餐飲"} src="/assets/brand-media/guochen-logo-mark.png" />
+        <span>國宸餐飲</span>
+      </div>
+    );
+  }
+
+  const className = `lux-brand-tile lux-brand-tile--${brand.id}`;
+  const logo = <img alt={duplicate ? "" : brand.name} src={brand.media.logo} />;
+
+  return brand.website ? (
+    <a className={className} href={brand.website} rel="noreferrer" tabIndex={duplicate ? -1 : undefined} target="_blank">
+      {logo}
+    </a>
+  ) : (
+    <Link className={className} tabIndex={duplicate ? -1 : undefined} to={`/brands/${brand.id}`}>
+      {logo}
+    </Link>
+  );
+}
+
 function BrandRail({ brands, strings }) {
-  const trackRef = useRef(null);
-  const scrollBrands = (direction) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const tile = track.querySelector(".lux-brand-tile");
-    const amount = tile?.getBoundingClientRect().width ?? track.clientWidth * 0.8;
-    track.scrollBy({ behavior: "smooth", left: direction * amount });
-  };
+  const brandMap = new Map(brands.map((brand) => [brand.id, brand]));
+  const sequence = [
+    { id: "company-1", isCompany: true },
+    { id: "youzi-pasta", brand: brandMap.get("youzi-pasta") },
+    { id: "company-2", isCompany: true },
+    { id: "zhimayouzi", brand: brandMap.get("zhimayouzi") },
+    { id: "company-3", isCompany: true },
+    { id: "youhaoduozhi", brand: brandMap.get("youhaoduozhi") },
+    { id: "company-4", isCompany: true },
+  ];
 
   return (
     <section aria-label={strings.brandRail} className="lux-brand-rail">
-      <button aria-label={strings.previousBrand} className="lux-rail-arrow lux-rail-arrow--left" onClick={() => scrollBrands(-1)} type="button"><Arrow left /></button>
-      <div className="lux-brand-rail__track" ref={trackRef}>
-        {brands.map((brand) => {
-          const className = `lux-brand-tile lux-brand-tile--${brand.id}`;
-          const logo = <img alt={brand.name} src={brand.media.logo} />;
-
-          return brand.website ? (
-            <a className={className} href={brand.website} key={brand.id} rel="noreferrer" target="_blank">
-              {logo}
-            </a>
-          ) : (
-            <Link className={className} key={brand.id} to={`/brands/${brand.id}`}>
-              {logo}
-            </Link>
-          );
-        })}
+      <div className="lux-brand-marquee__track">
+        {[0, 1].map((copyIndex) => (
+          <div aria-hidden={copyIndex === 1 ? "true" : undefined} className="lux-brand-marquee__group" key={copyIndex}>
+            {sequence.map((item) => (
+              <BrandRailItem
+                brand={item.brand}
+                duplicate={copyIndex === 1}
+                isCompany={item.isCompany}
+                key={`${copyIndex}-${item.id}`}
+              />
+            ))}
+          </div>
+        ))}
       </div>
-      <button aria-label={strings.nextBrand} className="lux-rail-arrow lux-rail-arrow--right" onClick={() => scrollBrands(1)} type="button"><Arrow /></button>
     </section>
   );
 }
@@ -318,24 +404,67 @@ function SectionTitle({ children, intro = null }) {
   );
 }
 
-function NewsRows({ limit, updates }) {
-  const shown = typeof limit === "number" ? updates.slice(0, limit) : updates;
+function getFacebookPluginUrl(pageUrl) {
+  const params = new URLSearchParams({
+    adapt_container_width: "true",
+    height: "650",
+    hide_cover: "false",
+    href: pageUrl,
+    show_facepile: "false",
+    small_header: "true",
+    tabs: "timeline",
+    width: "500",
+  });
+  return `https://www.facebook.com/plugins/page.php?${params.toString()}`;
+}
+
+function getFacebookFeeds(brands, locations) {
+  return brands.flatMap((brand) => {
+    const facebookLinks = brand.socialLinks.filter((link) => link.platform === "facebook");
+    return facebookLinks.map((link) => {
+      const linkedLocations = locations.filter((location) => location.facebook === link.url);
+      const label = facebookLinks.length > 1 && linkedLocations.length === 1
+        ? linkedLocations[0].displayName
+        : brand.name;
+      return {
+        id: `${brand.id}-${link.id}`,
+        label,
+        pluginUrl: getFacebookPluginUrl(link.url),
+        url: link.url,
+      };
+    });
+  });
+}
+
+function FacebookLiveFeeds({ brands, locations, officialFacebookLabel, strings }) {
+  const feeds = getFacebookFeeds(brands, locations);
   return (
-    <div className="lux-news-rows">
-      {shown.map((update) => (
-        <a className="lux-news-row" href={update.source.url} key={update.id} rel="noreferrer" target="_blank">
-          <time dateTime={update.date}>{update.displayDate}</time>
-          <span className="lux-news-row__category">{update.category}</span>
-          <strong>{update.title}</strong>
-          <Arrow />
-        </a>
-      ))}
-    </div>
+    <section className="lux-facebook-feeds lux-container lux-page-section" id="official-updates">
+      <SectionTitle intro={strings.facebookFeedNote}>{strings.newsTitle}</SectionTitle>
+      <div aria-label={strings.newsTitle} className="lux-facebook-feeds__grid">
+        {feeds.map((feed) => (
+          <article className="lux-facebook-card" key={feed.id}>
+            <header>
+              <div><span>FACEBOOK</span><h2>{feed.label}</h2></div>
+              <i aria-hidden="true">{strings.facebookLatest}</i>
+            </header>
+            <iframe
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              src={feed.pluginUrl}
+              title={`${officialFacebookLabel}：${feed.label}`}
+            />
+            <TextLink external to={feed.url}>{officialFacebookLabel}</TextLink>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
 export function HomePage({ content }) {
-  const { brands, locale, updates } = content;
+  const { brands, locale } = content;
   const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
@@ -353,8 +482,7 @@ export function HomePage({ content }) {
         </div>
       </section>
       <section className="lux-home-news lux-container">
-        <SectionTitle>{strings.home.newsTitle}</SectionTitle>
-        <NewsRows limit={3} updates={updates} />
+        <SectionTitle intro={strings.home.newsIntro}>{strings.home.newsTitle}</SectionTitle>
         <TextLink to="/news">{strings.home.allNews}</TextLink>
       </section>
     </main>
@@ -376,7 +504,7 @@ function PageHero({ background, body, eyebrow, label, number, title, variant }) 
         <small>{eyebrow}</small>
         {body ? <span>{body}</span> : null}
       </div>
-      <div aria-hidden="true" className="lux-page-hero__number">{number}</div>
+      {number ? <div aria-hidden="true" className="lux-page-hero__number">{number}</div> : null}
     </section>
   );
 }
@@ -386,7 +514,7 @@ export function AboutPage({ content }) {
   const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero background={pageVisuals.about} body={copy.pages.about.body} eyebrow={copy.pages.about.eyebrow} label="ABOUT US" number="01" title={copy.pages.about.title} variant="about" />
+      <PageHero background={pageVisuals.about} body={copy.pages.about.body} eyebrow={copy.pages.about.eyebrow} label="ABOUT US" title={copy.pages.about.title} variant="about" />
       <section className="lux-about lux-container lux-page-section">
         <div className="lux-about__lead">
           <SectionTitle>{strings.about.leadTitle}</SectionTitle>
@@ -526,29 +654,17 @@ export function LocationsPage({ content }) {
 }
 
 export function NewsPage({ content }) {
-  const { copy, locale, updates } = content;
+  const { brands, copy, locale, locations } = content;
   const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero background={pageVisuals.news} body={copy.pages.news.body} eyebrow={copy.pages.news.eyebrow} label="NEWS" number="03" title={copy.pages.news.title} variant="news" />
-      <section className="lux-news-page lux-container lux-page-section">
-        <SectionTitle intro={strings.newsIntro}>{strings.newsTitle}</SectionTitle>
-        <div className="lux-news-cards">
-          {updates.map((update) => (
-            <article className="lux-news-card" key={update.id}>
-              <a href={update.source.url} rel="noreferrer" target="_blank">
-                <figure><img alt="" loading="lazy" src={update.media} /></figure>
-                <div>
-                  <span>{update.category}</span>
-                  <h2>{update.title}</h2>
-                  <time dateTime={update.date}>{update.displayDate}</time>
-                  <b>{strings.newsAction} <Arrow /></b>
-                </div>
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+      <FacebookLiveFeeds
+        brands={brands}
+        locations={locations}
+        officialFacebookLabel={copy.ui.officialFacebook}
+        strings={strings}
+      />
     </main>
   );
 }
@@ -603,11 +719,11 @@ export function ContactPage({ content }) {
               <span><strong>{contact.brandTitle}</strong><small>{contact.brandBody}</small></span>
               <Arrow />
             </Link>
-            <div>
+            <Link to="/careers">
               <em>03</em>
               <span><strong>{contact.companyTitle}</strong><small>{contact.companyBody}</small></span>
-              <b>{contact.pending}</b>
-            </div>
+              <Arrow />
+            </Link>
           </div>
         </div>
         <span aria-hidden="true" className="lux-contact-hero__number">06</span>

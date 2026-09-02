@@ -79,8 +79,8 @@ export const brands = Object.freeze([
       homeHero: "/assets/brand-media/homepage-display-image-yoozipasta-v2.webp",
       homeHeroWidth: 1317,
       homeHeroHeight: 1179,
-      hero: "/assets/brand-media/yoozi-photography-0438.jpg",
-      feature: "/assets/brand-media/yoozi-photography-0459.jpg",
+      hero: "/assets/brand-media/yoozi-photography-0431.jpg",
+      feature: "/assets/brand-media/yoozi-photography-0447.jpg",
       card: "/assets/brand-media/yoozi-photography-0466.jpg",
       store: "/assets/brand-media/hero-youzi-tomato-pasta.jpg",
       availability: "ready",
@@ -104,10 +104,10 @@ export const brands = Object.freeze([
       homeHero: "/assets/brand-media/homepage-display-image-zhimayouzi-v2.webp",
       homeHeroWidth: 1497,
       homeHeroHeight: 1247,
-      showcase: "/assets/brand-media/zhi-photography-1353.jpg",
-      hero: "/assets/brand-media/zhi-photography-1353.jpg",
-      feature: "/assets/brand-media/zhi-photography-1397.jpg",
-      card: "/assets/brand-media/zhi-photography-1400.jpg",
+      showcase: "/assets/brand-media/zhi-photography-1397.jpg",
+      hero: "/assets/brand-media/zhi-photography-1397.jpg",
+      feature: "/assets/brand-media/zhi-photography-1411.jpg",
+      card: "/assets/brand-media/zhi-photography-1435.jpg",
       store: "/assets/brand-media/zhi-shared-table.jpg",
       availability: "ready",
     },
@@ -155,23 +155,23 @@ export const menuProfiles = Object.freeze([
       Object.freeze({ id: "desserts-drinks", title: "甜點與飲品" }),
     ]),
     image: Object.freeze({
-      src: "/assets/brand-media/yoozi-photography-0438.jpg",
-      width: 1837,
-      height: 1240,
-      alt: "有籽義麵的湯麵、咖哩與甜點餐桌",
+      src: "/assets/brand-media/yoozi-photography-0435.jpg",
+      width: 1191,
+      height: 1067,
+      alt: "有籽義麵青醬鮮蝦湯麵與香蒜麵包",
     }),
     images: Object.freeze([
       Object.freeze({
-        src: "/assets/brand-media/yoozi-photography-0438.jpg",
-        width: 1837,
-        height: 1240,
-        alt: "有籽義麵的湯麵、咖哩與甜點餐桌",
+        src: "/assets/brand-media/yoozi-photography-0435.jpg",
+        width: 1191,
+        height: 1067,
+        alt: "有籽義麵青醬鮮蝦湯麵與香蒜麵包",
       }),
       Object.freeze({
-        src: "/assets/brand-media/yoozi-photography-0459.jpg",
-        width: 1599,
-        height: 1140,
-        alt: "有籽義麵的雙人義式湯麵餐桌",
+        src: "/assets/brand-media/yoozi-photography-0448.jpg",
+        width: 1586,
+        height: 1232,
+        alt: "有籽義麵紅醬鮮蝦與雞肉湯麵",
       }),
       Object.freeze({
         src: "/assets/brand-media/yoozi-photography-0466.jpg",
@@ -191,9 +191,9 @@ export const menuProfiles = Object.freeze([
     id: "zhimayouzi",
     brandId: "zhimayouzi",
     lead:
-      "餐點現點現做，官方菜單依季節限定、精選套餐、基本套餐，以及單品料理與外帶便當整理。",
+      "餐點現點現做，從季節限定、精選與經典套餐，到單品料理與外帶便當都能依喜好選擇。",
     menuLead:
-      "餐點現點現做，官方菜單依季節限定、精選套餐、基本套餐，以及單品料理與外帶便當整理。",
+      "餐點現點現做，從季節限定、精選與經典套餐，到單品料理與外帶便當都能依喜好選擇。",
     menuGroups: Object.freeze([
       Object.freeze({ id: "set-menus", title: "套餐", categoryIds: ["seasonal", "selected", "classic"] }),
       Object.freeze({ id: "a-la-carte-takeaway", title: "單點與外帶", categoryIds: ["a-la-carte-takeaway"] }),
@@ -209,29 +209,29 @@ export const menuProfiles = Object.freeze([
       Object.freeze({ id: "a-la-carte-takeaway", title: "單品料理／外帶便當" }),
     ]),
     image: Object.freeze({
-      src: "/assets/brand-media/zhi-photography-1353.jpg",
-      width: 1883,
-      height: 1256,
-      alt: "芝麻有籽的日式豬排與炸蝦套餐",
+      src: "/assets/brand-media/zhi-photography-1498.jpg",
+      width: 1527,
+      height: 1246,
+      alt: "芝麻有籽炸蝦與豬排拼盤",
     }),
     images: Object.freeze([
       Object.freeze({
-        src: "/assets/brand-media/zhi-photography-1353.jpg",
-        width: 1883,
-        height: 1256,
-        alt: "芝麻有籽的日式豬排與炸蝦套餐",
-      }),
-      Object.freeze({
-        src: "/assets/brand-media/zhi-photography-1397.jpg",
-        width: 1867,
+        src: "/assets/brand-media/zhi-photography-1498.jpg",
+        width: 1527,
         height: 1246,
-        alt: "芝麻有籽的酥炸豬排與炸蝦拼盤",
+        alt: "芝麻有籽炸蝦與豬排拼盤",
       }),
       Object.freeze({
-        src: "/assets/brand-media/zhi-photography-1400.jpg",
-        width: 1867,
-        height: 1245,
-        alt: "芝麻有籽現炸豬排切面",
+        src: "/assets/brand-media/zhi-photography-1511.jpg",
+        width: 1446,
+        height: 1202,
+        alt: "芝麻有籽炸蝦豬排與高麗菜拼盤",
+      }),
+      Object.freeze({
+        src: "/assets/brand-media/zhi-photography-1435.jpg",
+        width: 1894,
+        height: 1263,
+        alt: "芝麻有籽豬排咖哩套餐",
       }),
     ]),
     cta: Object.freeze({
@@ -245,9 +245,9 @@ export const menuProfiles = Object.freeze([
     id: "youhaoduozhi",
     brandId: "youhaoduozhi",
     lead:
-      "從咖哩豬排、暖心烏龍麵到韓式炸雞、麻糬燒與冰淇淋；完整供應內容請以新豐店官方 Facebook 為準。",
+      "從咖哩豬排、暖心烏龍麵到韓式炸雞、麻糬燒與冰淇淋，適合家人一起輕鬆享用。",
     menuLead:
-      "從咖哩豬排、暖心烏龍麵到韓式炸雞、麻糬燒與冰淇淋；完整供應內容請以新豐店官方 Facebook 為準。",
+      "從咖哩豬排、暖心烏龍麵到韓式炸雞、麻糬燒與冰淇淋，適合家人一起輕鬆享用。",
     menuGroups: Object.freeze([
       Object.freeze({ id: "savory", title: "鹹食", categoryIds: ["curry-tonkatsu-udon", "korean-fried-chicken"] }),
       Object.freeze({ id: "sweets", title: "點心與甜品", categoryIds: ["mochi-ice-cream"] }),
@@ -271,10 +271,10 @@ export const menuProfiles = Object.freeze([
         alt: "有好多籽搭配小黃瓜、泡菜與蛋的麵食餐點",
       }),
       Object.freeze({
-        src: "/assets/brand-media/youhaoduozhi-notice-2026-07-11.jpg",
-        width: 1080,
-        height: 1079,
-        alt: "有好多籽 2026 年 7 月 11 日營業公告",
+        src: "/assets/brand-media/youhaoduozhi-dish.jpg",
+        width: 1280,
+        height: 720,
+        alt: "有好多籽咖哩豬排飯",
       }),
       Object.freeze({
         src: "/assets/brand-media/youhaoduozhi-logo-transparent.png",
@@ -294,20 +294,20 @@ export const menuProfiles = Object.freeze([
 
 export const pageVisuals = Object.freeze({
   about: Object.freeze({
-    src: "/assets/brand-media/zhi-photography-1353.jpg",
-    width: 1883,
-    height: 1256,
-    alt: "芝麻有籽現炸豬排與炸蝦定食",
-    position: "50% 58%",
-    mobilePosition: "56% 53%",
+    src: "/assets/brand-media/yoozi-photography-0533.jpg",
+    width: 1450,
+    height: 1051,
+    alt: "有籽義麵多道料理與飲品的完整餐桌",
+    position: "50% 52%",
+    mobilePosition: "54% 52%",
   }),
   brands: Object.freeze({
-    src: "/assets/brand-media/yoozi-photography-0466.jpg",
-    width: 1810,
+    src: "/assets/brand-media/yoozi-photography-0467.jpg",
+    width: 1860,
     height: 1240,
-    alt: "有籽義麵多道餐點的俯視餐桌照",
-    position: "50% 54%",
-    mobilePosition: "56% 51%",
+    alt: "有籽義麵咖哩料理與飲品餐桌",
+    position: "50% 51%",
+    mobilePosition: "55% 52%",
   }),
   locations: Object.freeze({
     src: "/assets/brand-media/youzi-branch-wenxin-full.jpg",
@@ -318,12 +318,12 @@ export const pageVisuals = Object.freeze({
     mobilePosition: "68% 56%",
   }),
   news: Object.freeze({
-    src: "/assets/brand-media/yoozi-photography-0459.jpg",
-    width: 1599,
-    height: 1140,
-    alt: "有籽義麵雙人義式湯麵餐桌",
-    position: "50% 52%",
-    mobilePosition: "53% 51%",
+    src: "/assets/brand-media/yoozi-photography-0511.jpg",
+    width: 1346,
+    height: 1107,
+    alt: "有籽義麵三款繽紛飲品",
+    position: "50% 50%",
+    mobilePosition: "51% 50%",
   }),
   careers: Object.freeze({
     src: "/assets/brand-media/zhi-frying-detail.jpg",
@@ -567,11 +567,11 @@ const rawCopyByLocale = {
     },
     nav: {
       home: "首頁",
-      about: "品牌故事",
-      brands: "菜單介紹",
+      about: "關於國宸",
+      brands: "旗下品牌",
       locations: "門市據點",
       news: "最新消息",
-      careers: "加入我們",
+      careers: "人才招募",
       contact: "聯絡我們",
       privacy: "隱私權說明",
     },
@@ -662,14 +662,14 @@ const rawCopyByLocale = {
         eyebrow: "聯絡我們",
         title: "訂位、餐點與營業問題，直接聯絡門市最快。",
         body:
-          "門市頁提供各店地址與電話；菜單、連假營業及臨時異動，可由品牌官網或官方 Facebook 查詢。公司正式聯絡資料確認後再另行公布。",
+          "訂位、營業時間與餐點問題，可直接致電各門市；品牌菜單、最新消息與人才招募，也能從下方快速前往。",
         action: "前往門市據點",
       },
       privacy: {
         eyebrow: "隱私權說明",
-        title: "本網站目前提供品牌與門市資訊，不設會員或表單。",
+        title: "我們重視您的瀏覽隱私。",
         body:
-          "本站目前沒有會員、聯絡表單、線上訂位或付款功能。首頁與最新消息頁會載入 Facebook 官方動態，人才招募頁會載入 1111 官方職缺同步內容；瀏覽器因此會直接連線至 Meta 與 1111。",
+          "您可以安心瀏覽品牌與門市資訊；使用外部地圖、Facebook 或招募服務時，將適用相應平台的隱私權政策。",
         action: "回到首頁",
       },
       notFound: {
@@ -694,16 +694,16 @@ const rawCopyByLocale = {
         category: "日式豬排",
         summary: "日式豬排餐點現點現做，另有單品與外帶便當。",
         description:
-          "芝麻有籽提供季節限定、精選與基本套餐，也有單品及外帶便當。餐點現點現做，官方菜單建議預留 10 至 30 分鐘。",
+          "芝麻有籽提供季節限定、精選與經典套餐，也有單品及外帶便當。餐點皆為現點現做，實際候餐時間請依門市現場為準。",
         features: ["現點現做", "豬排套餐與單品", "外帶便當"],
         mediaAlt: "芝麻有籽的日式豬排套餐",
       },
       youhaoduozhi: {
         name: "有好多籽",
         category: "親子友善餐廳",
-        summary: "從鹹食到甜點都能選，官方介紹標示為親子友善。",
+        summary: "從暖心鹹食到趣味甜點，讓大人與孩子都能自在享用。",
         description:
-          "從酥脆咖哩豬排、暖心烏龍麵到韓式炸雞、沐吉麻糬燒與冰淇淋；親子友善。",
+          "從酥脆咖哩豬排、暖心烏龍麵到韓式炸雞、沐吉麻糬燒與冰淇淋，提供適合親子共享的輕鬆餐桌。",
         features: ["咖哩豬排與烏龍麵", "韓式炸雞", "麻糬燒與冰淇淋"],
         mediaAlt: "有好多籽搭配小黃瓜、泡菜與蛋的麵食餐點",
       },
@@ -742,7 +742,7 @@ const rawCopyByLocale = {
         category: "人才招募",
         title: "家岑譽餐飲體系招募門市夥伴",
         summary:
-          "1111 官方職缺同步頁目前列出有籽義麵、芝麻有籽與芝麻柚子的正職及兼職；有好多籽則可查看 104 與官方 Facebook，應徵前請確認最新內容。",
+          "我們正在尋找喜歡餐飲、重視團隊合作的門市夥伴，歡迎查看各品牌正職與兼職機會。",
         linkLabel: "查看家岑譽全部職缺",
       },
     },
@@ -752,7 +752,7 @@ const rawCopyByLocale = {
     meta: {
       title: "國宸餐飲 | Restaurant brands and locations",
       description:
-        "Explore Yoozi Pasta, Zhimayouzi and 有好多籽, with verified menus, addresses, phone numbers, opening information and brand updates.",
+        "Explore Yoozi Pasta, Zhimayouzi and 有好多籽, with official menus, addresses, phone numbers, opening information and brand updates.",
     },
     nav: {
       home: "Home",
@@ -846,14 +846,14 @@ const rawCopyByLocale = {
         eyebrow: "Contact",
         title: "For reservations, dishes and opening questions, contact the restaurant directly.",
         body:
-          "The locations page lists each restaurant’s address and phone number. Use the official website or Facebook for menus, holiday opening and temporary changes. Corporate contact details will be added once confirmed.",
+          "For reservations, opening hours and menu questions, call the restaurant directly. You can also use the links below to explore brands, updates and careers.",
         action: "Go to locations",
       },
       privacy: {
         eyebrow: "Privacy",
-        title: "This website currently provides brand and location information without accounts or forms.",
+        title: "We value your privacy while you browse.",
         body:
-          "This site has no accounts, contact form, online booking or payment. The home and news pages load official Facebook timelines, while the careers page loads 1111 Job Bank’s live listings, so your browser connects directly to Meta and 1111.",
+          "You can browse our brands and locations with confidence. When you use external maps, Facebook or recruitment services, the relevant platform’s privacy policy applies.",
         action: "Back to home",
       },
       notFound: {
@@ -878,7 +878,7 @@ const rawCopyByLocale = {
         category: "Japanese tonkatsu",
         summary: "Made-to-order Japanese tonkatsu, à la carte dishes and takeaway bentos.",
         description:
-          "Zhimayouzi offers seasonal, selected and classic set meals, plus à la carte dishes and takeaway bentos. Food is cooked to order; the official menu advises allowing 10 to 30 minutes.",
+          "Zhimayouzi offers seasonal, selected and classic set meals, plus à la carte dishes and takeaway bentos. Every dish is cooked to order; actual waiting time may vary by restaurant.",
         features: ["Made to order", "Tonkatsu sets and à la carte", "Takeaway bentos"],
         mediaAlt: "A Japanese tonkatsu set from Zhimayouzi",
       },
@@ -887,7 +887,7 @@ const rawCopyByLocale = {
         category: "Family-friendly restaurant",
         summary: "A family-friendly choice with savoury dishes, snacks and desserts.",
         description:
-          "Its official introduction features crisp curry tonkatsu, warming udon, Korean fried chicken, 沐吉麻糬燒 and ice cream, and describes the restaurant as family-friendly.",
+          "From crisp curry tonkatsu and warming udon to Korean fried chicken, mochi treats and ice cream, the menu is made for relaxed family dining.",
         features: ["Curry tonkatsu and udon", "Korean fried chicken", "Mochi treats and ice cream"],
         mediaAlt: "A noodle dish with cucumber, kimchi and egg from 有好多籽",
       },
@@ -926,7 +926,7 @@ const rawCopyByLocale = {
         category: "Recruitment",
         title: "Restaurant recruitment across the 家岑譽餐飲 group",
         summary:
-          "1111’s official live listings currently include full- and part-time roles for Yoozi Pasta, Zhimayouzi and 芝麻柚子. For 有好多籽, use 104 or its official Facebook and confirm the latest details before applying.",
+          "We are looking for restaurant colleagues who care about good food and teamwork. Explore full- and part-time opportunities across our brands.",
         linkLabel: "View all 家岑譽 openings",
       },
     },

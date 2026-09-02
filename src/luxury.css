@@ -219,26 +219,45 @@ button { border: 0; background: none; color: inherit; }
 .lux-utility-rail svg { width: 21px; height: 21px; flex: 0 0 auto; }
 .lux-utility-rail span { font-size: 12px; line-height: 1.15; letter-spacing: .16em; writing-mode: vertical-rl; }
 
-.lux-brand-rail { position: relative; min-height: 148px; display: flex; align-items: stretch; border-bottom: 1px solid var(--lux-line); background: #fff; }
-.lux-brand-rail__track {
-  width: min(1160px, calc(100% - 150px));
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: none;
+.lux-brand-rail { position: relative; min-height: 148px; overflow: hidden; border-bottom: 1px solid var(--lux-line); background: #fff; }
+.lux-brand-marquee__track {
+  width: max-content;
+  display: flex;
+  will-change: transform;
+  animation: lux-brand-marquee-right 48s linear infinite;
 }
-.lux-brand-rail__track::-webkit-scrollbar { display: none; }
-.lux-brand-tile { min-height: 148px; display: grid; place-items: center; padding: 26px 54px; border-left: 1px solid var(--lux-line); scroll-snap-align: center; }
-.lux-brand-tile:last-child { border-right: 1px solid var(--lux-line); }
-.lux-brand-tile img { width: auto; max-width: 230px; height: 82px; object-fit: contain; transition: transform .25s ease, opacity .25s ease; }
-.lux-brand-tile--youhaoduozhi img { height: 96px; }
-.lux-brand-tile:hover img { transform: scale(1.035); opacity: .78; }
-.lux-rail-arrow { position: absolute; z-index: 2; top: 50%; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #ffc20e; color: #fff; transform: translateY(-50%); cursor: pointer; }
-.lux-rail-arrow svg { width: 21px; height: 21px; }
-.lux-rail-arrow--left { left: 18px; }
-.lux-rail-arrow--right { right: 18px; }
+.lux-brand-marquee__group { display: flex; flex: 0 0 auto; }
+.lux-brand-rail:hover .lux-brand-marquee__track,
+.lux-brand-rail:focus-within .lux-brand-marquee__track { animation-play-state: paused; }
+.lux-brand-tile {
+  position: relative;
+  width: clamp(230px, 20vw, 330px);
+  min-height: 148px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 24px 42px;
+}
+.lux-brand-tile::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(202,163,84,.9) 16%, rgba(202,163,84,.9) 84%, transparent 100%);
+}
+.lux-brand-tile img { width: auto; max-width: 220px; height: 78px; object-fit: contain; transition: transform .25s ease, opacity .25s ease; }
+.lux-brand-tile--company { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.lux-brand-tile--company img { width: 64px; height: 64px; }
+.lux-brand-tile--company span { font-family: "Noto Serif TC", serif; font-size: 22px; font-weight: 600; letter-spacing: .13em; white-space: nowrap; }
+.lux-brand-tile--youhaoduozhi img { height: 88px; }
+a.lux-brand-tile:hover img { transform: scale(1.035); opacity: .78; }
+
+@keyframes lux-brand-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 
 .lux-section-title { max-width: 720px; margin: 0 auto clamp(48px, 6vw, 78px); text-align: center; }
 .lux-section-title h2 { font-family: "Noto Serif TC", serif; font-size: clamp(30px, 3vw, 46px); font-weight: 400; line-height: 1.35; letter-spacing: .12em; }
@@ -424,6 +443,25 @@ button { border: 0; background: none; color: inherit; }
 .lux-news-card b { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 28px; color: var(--lux-red); font-size: 13px; }
 .lux-news-card b svg { width: 18px; height: 18px; }
 
+.lux-facebook-feeds { background: #fff; }
+.lux-facebook-feeds__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+.lux-facebook-card {
+  position: relative;
+  min-width: 0;
+  padding: 28px;
+  overflow: hidden;
+  background: #f8f7f3;
+  box-shadow: inset 0 0 0 1px rgba(36,33,30,.08), 0 14px 36px rgba(36,33,30,.055);
+}
+.lux-facebook-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--lux-gold-soft); }
+.lux-facebook-card header { min-height: 72px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 0 2px 20px; }
+.lux-facebook-card header span { color: var(--lux-gold-soft); font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+.lux-facebook-card h2 { margin-top: 7px; font-family: "Noto Serif TC", serif; font-size: 21px; font-weight: 500; line-height: 1.45; letter-spacing: .06em; }
+.lux-facebook-card header i { display: inline-flex; align-items: center; gap: 7px; color: var(--lux-red); font-size: 10px; font-style: normal; font-weight: 700; letter-spacing: .16em; }
+.lux-facebook-card header i::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(183,43,36,.08); }
+.lux-facebook-card iframe { width: 100%; height: 650px; display: block; border: 0; background: #fff; }
+.lux-facebook-card > .lux-link { margin-top: 22px; }
+
 .lux-careers__lead { max-width: 760px; }
 .lux-careers__lead .lux-section-title { margin: 0 0 28px; text-align: left; }
 .lux-careers__lead .lux-section-title h2::after { margin-left: 0; }
@@ -563,23 +601,14 @@ button { border: 0; background: none; color: inherit; }
   .lux-nav__language .lux-language-switcher summary i { margin-left: auto; }
   .lux-nav__language .lux-language-switcher__menu { position: static; width: 100%; margin-top: 8px; box-shadow: none; }
   .lux-home-hero { height: calc(100svh - 212px); min-height: 430px; }
-  .lux-brand-rail { min-height: 140px; overflow: hidden; }
-  .lux-brand-rail__track {
-    width: 100%;
-    margin: 0;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(42vw, 360px);
-    padding-inline: 54px;
-    scroll-padding-inline: 54px;
-    scroll-snap-type: x mandatory;
-  }
-  .lux-brand-tile { min-height: 140px; padding: 22px 38px; }
-  .lux-brand-tile img { height: 68px; max-width: 190px; }
-  .lux-brand-tile--youhaoduozhi img { height: 78px; }
-  .lux-rail-arrow { width: 38px; height: 38px; }
-  .lux-rail-arrow--left { left: 10px; }
-  .lux-rail-arrow--right { right: 10px; }
+  .lux-brand-rail { min-height: 136px; }
+  .lux-brand-tile { width: min(42vw, 310px); min-height: 136px; padding: 20px 30px; }
+  .lux-brand-tile::before { top: 21px; bottom: 21px; }
+  .lux-brand-tile img { height: 66px; max-width: 188px; }
+  .lux-brand-tile--company { gap: 13px; }
+  .lux-brand-tile--company img { width: 54px; height: 54px; }
+  .lux-brand-tile--company span { font-size: 19px; }
+  .lux-brand-tile--youhaoduozhi img { height: 76px; }
   .lux-home-story__item,
   .lux-home-story__item:nth-child(even) { grid-template-columns: 1fr; min-height: 0; }
   .lux-home-story__item:nth-child(even) figure { order: 0; }
@@ -632,6 +661,7 @@ button { border: 0; background: none; color: inherit; }
   .lux-news-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .lux-news-card:last-child:nth-child(odd) a { display: grid; grid-template-columns: 1.08fr .92fr; }
   .lux-news-card:last-child:nth-child(odd) figure { height: 100%; min-height: 320px; }
+  .lux-facebook-feeds__grid { grid-template-columns: 1fr; }
   .lux-contact-hero { height: calc(100svh - 72px); min-height: 650px; grid-template-columns: minmax(390px, .95fr) minmax(0, 1.05fr); }
   .lux-contact-hero__copy { padding: 46px 38px 32px; }
   .lux-contact-hero__copy h1 { font-size: clamp(34px, 5vw, 48px); }
@@ -657,14 +687,14 @@ button { border: 0; background: none; color: inherit; }
   .lux-home-hero__slides img { object-position: var(--slide-mobile-position, var(--slide-position, 58% 50%)); }
   .lux-carousel-dots { bottom: 16px; gap: 8px; }
   .lux-carousel-dots button { width: 9px; height: 9px; }
-  .lux-brand-rail { min-height: 134px; }
-  .lux-brand-rail__track { grid-auto-columns: min(74vw, 300px); padding-inline: 46px; scroll-padding-inline: 46px; }
-  .lux-brand-tile { min-height: 134px; padding-inline: 28px; }
-  .lux-brand-tile img { height: 62px; max-width: 180px; }
-  .lux-brand-tile--youhaoduozhi img { height: 72px; }
-  .lux-rail-arrow { width: 34px; height: 34px; }
-  .lux-rail-arrow--left { left: 8px; }
-  .lux-rail-arrow--right { right: 8px; }
+  .lux-brand-rail { min-height: 116px; }
+  .lux-brand-tile { width: min(64vw, 242px); min-height: 116px; padding: 17px 22px; }
+  .lux-brand-tile::before { top: 18px; bottom: 18px; }
+  .lux-brand-tile img { height: 56px; max-width: 166px; }
+  .lux-brand-tile--company { gap: 11px; }
+  .lux-brand-tile--company img { width: 45px; height: 45px; }
+  .lux-brand-tile--company span { font-size: 17px; letter-spacing: .1em; }
+  .lux-brand-tile--youhaoduozhi img { height: 64px; }
   .lux-section-title { margin-bottom: 44px; }
   .lux-section-title h2 { letter-spacing: .06em; }
   .lux-section-title p { font-size: 14px; line-height: 1.85; }
@@ -739,6 +769,12 @@ button { border: 0; background: none; color: inherit; }
   .lux-news-card:last-child:nth-child(odd) figure { height: 260px; min-height: 0; }
   .lux-news-card figure { height: 260px; }
   .lux-news-card > a > div { min-height: 250px; padding: 28px 24px; }
+  .lux-facebook-feeds { width: 100%; padding-inline: 16px; }
+  .lux-facebook-feeds__grid { gap: 20px; }
+  .lux-facebook-card { padding: 20px; }
+  .lux-facebook-card header { min-height: 66px; padding-bottom: 16px; }
+  .lux-facebook-card h2 { font-size: 18px; }
+  .lux-facebook-card iframe { height: 610px; }
   .lux-careers__lead { text-align: center; }
   .lux-careers__lead .lux-section-title { text-align: center; }
   .lux-careers__lead .lux-section-title h2::after { margin-left: auto; }
@@ -788,4 +824,8 @@ button { border: 0; background: none; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .lux-brand-rail { overflow-x: auto; scrollbar-width: none; }
+  .lux-brand-rail::-webkit-scrollbar { display: none; }
+  .lux-brand-marquee__track { animation: none !important; transform: none; }
+  .lux-brand-marquee__group[aria-hidden="true"] { display: none; }
 }
