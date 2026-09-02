@@ -234,11 +234,9 @@ button { border: 0; background: none; color: inherit; }
   width: max-content;
   display: flex;
   will-change: transform;
-  animation: lux-brand-marquee-right 48s linear infinite;
+  animation: lux-brand-marquee-right 36s linear infinite;
 }
 .lux-brand-marquee__group { display: flex; flex: 0 0 auto; }
-.lux-brand-rail:hover .lux-brand-marquee__track,
-.lux-brand-rail:focus-within .lux-brand-marquee__track { animation-play-state: paused; }
 .lux-brand-tile {
   position: relative;
   width: clamp(230px, 20vw, 330px);
