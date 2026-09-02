@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { BrandMark } from "../components/BrandMark";
 import { RedesignMap } from "../components/RedesignMap";
@@ -294,6 +294,7 @@ function getPageStrings(locale) {
 
 function HomeCarousel({ locale, strings }) {
   const [active, setActive] = useState(0);
+  const pointerStartRef = useRef(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => setActive((value) => (value + 1) % homeSlides.length), 6500);
@@ -306,8 +307,49 @@ function HomeCarousel({ locale, strings }) {
     nextImage.src = nextSlide.src;
   }, [active]);
 
+  const handlePointerDown = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.target instanceof Element && event.target.closest("button, a")) return;
+
+    pointerStartRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+
+  const clearPointerStart = (event) => {
+    pointerStartRef.current = null;
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const handlePointerUp = (event) => {
+    const start = pointerStartRef.current;
+    clearPointerStart(event);
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    setActive((value) => (
+      deltaX < 0
+        ? (value + 1) % homeSlides.length
+        : (value - 1 + homeSlides.length) % homeSlides.length
+    ));
+  };
+
   return (
-    <section aria-label={strings.carousel} className="lux-home-hero">
+    <section
+      aria-label={strings.carousel}
+      className="lux-home-hero"
+      onPointerCancel={clearPointerStart}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+    >
       <div className="lux-home-hero__slides">
         {homeSlides.map((slide, index) => (
           <img
