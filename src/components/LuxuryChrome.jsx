@@ -1,32 +1,102 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { BrandMark } from "./BrandMark";
 import { MenuIcon } from "./Icons";
 
-const primaryIds = ["about", "brands", "news", "locations", "careers"];
-const headerLabels = {
-  about: "關於國宸",
-  brands: "旗下品牌",
-  careers: "人才招募",
-  locations: "門市據點",
-  news: "最新消息",
+const primaryIds = ["about", "brands", "news", "locations", "careers", "contact"];
+const chromeCopy = {
+  "zh-TW": {
+    brandHome: "國宸餐飲首頁",
+    footerNav: "頁尾導覽",
+    footerNote: "品牌與門市資訊以各官方管道最新公告為準",
+    nav: "主要導覽",
+    navLabels: {
+      about: "關於國宸",
+      brands: "旗下品牌",
+      careers: "人才招募",
+      contact: "聯絡我們",
+      locations: "門市據點",
+      news: "最新消息",
+    },
+    quickLinks: "快速入口",
+    quickMenu: "品牌菜單",
+    quickNews: "最新消息",
+    quickStores: "找門市",
+    tagline: "吃頓好的，日子就有滋有味。",
+  },
+  en: {
+    brandHome: "國宸餐飲 home",
+    footerNav: "Footer navigation",
+    footerNote: "Check each brand’s official channel for the latest information.",
+    nav: "Main navigation",
+    navLabels: {
+      about: "About",
+      brands: "Our Brands",
+      careers: "Careers",
+      contact: "Contact",
+      locations: "Locations",
+      news: "Updates",
+    },
+    quickLinks: "Quick links",
+    quickMenu: "Brand menus",
+    quickNews: "Updates",
+    quickStores: "Find a location",
+    tagline: "Good food makes every day more satisfying.",
+  },
 };
 
-function FacebookIcon() {
+function GlobeIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.7-.1-1.5-.2-2.3-.2-2.3 0-3.9 1.4-3.9 4v2.5H8.2V13h2.6v8h2.9Z" fill="currentColor" />
+      <circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.5 12h17M12 3c2.3 2.5 3.5 5.5 3.5 9S14.3 18.5 12 21M12 3C9.7 5.5 8.5 8.5 8.5 12s1.2 6.5 3.5 9" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
     </svg>
   );
 }
 
-function InstagramIcon() {
+function LanguageSwitcher({ locale, onLocaleChange, ui }) {
+  const detailsRef = useRef(null);
+  const options = [
+    { code: "zh-TW", label: "繁體中文", shortLabel: "繁中" },
+    { code: "en", label: "English", shortLabel: "EN" },
+  ];
+  const active = options.find((option) => option.code === locale) ?? options[0];
+
+  useEffect(() => {
+    const closeOnOutsidePress = (event) => {
+      if (!detailsRef.current?.contains(event.target)) detailsRef.current?.removeAttribute("open");
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
+  }, []);
+
+  const selectLocale = (nextLocale) => {
+    detailsRef.current?.removeAttribute("open");
+    onLocaleChange(nextLocale);
+  };
+
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <rect fill="none" height="16" rx="4" stroke="currentColor" strokeWidth="1.8" width="16" x="4" y="4" />
-      <circle cx="12" cy="12" fill="none" r="3.5" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="17.4" cy="6.8" fill="currentColor" r="1" />
-    </svg>
+    <details className="lux-language-switcher" ref={detailsRef}>
+      <summary aria-label={ui.changeLanguage}>
+        <GlobeIcon />
+        <span>{active.shortLabel}</span>
+        <i aria-hidden="true" />
+      </summary>
+      <div className="lux-language-switcher__menu">
+        {options.map((option) => (
+          <button
+            aria-pressed={locale === option.code}
+            key={option.code}
+            lang={option.code === "zh-TW" ? "zh-Hant-TW" : "en"}
+            onClick={() => selectLocale(option.code)}
+            type="button"
+          >
+            <span>{option.label}</span>
+            <small>{option.shortLabel}</small>
+          </button>
+        ))}
+      </div>
+    </details>
   );
 }
 
@@ -55,22 +125,22 @@ function NewsIcon() {
   );
 }
 
-export function UtilityRail() {
+export function UtilityRail({ locale }) {
+  const labels = chromeCopy[locale] ?? chromeCopy["zh-TW"];
   return (
-    <nav aria-label="快速入口" className="lux-utility-rail">
-      <Link to="/locations"><PinIcon /><span>找門市</span></Link>
-      <Link to="/brands"><MenuBookIcon /><span>品牌菜單</span></Link>
-      <Link to="/news"><NewsIcon /><span>最新消息</span></Link>
+    <nav aria-label={labels.quickLinks} className="lux-utility-rail">
+      <Link to="/locations"><PinIcon /><span>{labels.quickStores}</span></Link>
+      <Link to="/brands"><MenuBookIcon /><span>{labels.quickMenu}</span></Link>
+      <Link to="/news"><NewsIcon /><span>{labels.quickNews}</span></Link>
     </nav>
   );
 }
 
-export function LuxuryHeader({ brands, companyName, nav, ui }) {
+export function LuxuryHeader({ companyName, locale, nav, onLocaleChange, ui }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const links = primaryIds.map((id) => nav.find((item) => item.id === id)).filter(Boolean);
-  const facebookUrl = brands.flatMap((brand) => brand.socialLinks).find((item) => item.platform === "facebook")?.url;
-  const instagramUrl = brands.flatMap((brand) => brand.socialLinks).find((item) => item.platform === "instagram")?.url;
+  const labels = chromeCopy[locale] ?? chromeCopy["zh-TW"];
 
   useEffect(() => {
     document.body.classList.toggle("lux-nav-open", open);
@@ -80,24 +150,24 @@ export function LuxuryHeader({ brands, companyName, nav, ui }) {
   return (
     <header className="lux-header">
       <div className="lux-header__inner">
-        <Link aria-label={`${companyName}首頁`} className="lux-wordmark" onClick={() => setOpen(false)} to="/">
+        <Link aria-label={labels.brandHome} className="lux-wordmark" onClick={() => setOpen(false)} to="/">
           <BrandMark />
           <span>{companyName}</span>
         </Link>
 
-        <nav aria-label="主要導覽" className={`lux-nav${open ? " is-open" : ""}`} id={menuId}>
+        <nav aria-label={labels.nav} className={`lux-nav${open ? " is-open" : ""}`} id={menuId}>
           {links.map((item) => (
             <NavLink className={({ isActive }) => (isActive ? "is-active" : "")} key={item.id} onClick={() => setOpen(false)} to={item.href}>
-              {headerLabels[item.id] ?? item.label}
+              {labels.navLabels[item.id] ?? item.label}
             </NavLink>
           ))}
-          <Link className="lux-nav__contact" onClick={() => setOpen(false)} to="/locations">聯絡我們</Link>
+          <div className="lux-nav__language">
+            <LanguageSwitcher locale={locale} onLocaleChange={(nextLocale) => { onLocaleChange(nextLocale); setOpen(false); }} ui={ui} />
+          </div>
         </nav>
 
         <div className="lux-header__tools">
-          <span className="lux-language">Language <i aria-hidden="true" /></span>
-          {facebookUrl ? <a aria-label="Facebook" className="lux-social lux-social--facebook" href={facebookUrl} rel="noreferrer" target="_blank"><FacebookIcon /></a> : null}
-          {instagramUrl ? <a aria-label="Instagram" className="lux-social lux-social--instagram" href={instagramUrl} rel="noreferrer" target="_blank"><InstagramIcon /></a> : null}
+          <LanguageSwitcher locale={locale} onLocaleChange={onLocaleChange} ui={ui} />
         </div>
 
         <button
@@ -115,8 +185,9 @@ export function LuxuryHeader({ brands, companyName, nav, ui }) {
   );
 }
 
-export function LuxuryFooter({ brands, companyName, copy, nav }) {
+export function LuxuryFooter({ brands, companyName, copy, locale, nav }) {
   const links = primaryIds.map((id) => nav.find((item) => item.id === id)).filter(Boolean);
+  const labels = chromeCopy[locale] ?? chromeCopy["zh-TW"];
   return (
     <footer className="lux-footer">
       <div className="lux-container lux-footer__main">
@@ -125,10 +196,10 @@ export function LuxuryFooter({ brands, companyName, copy, nav }) {
             <BrandMark />
             <span>{companyName}</span>
           </Link>
-          <p className="lux-footer__tagline">吃頓好的，日子就有滋有味。</p>
+          <p className="lux-footer__tagline">{labels.tagline}</p>
         </div>
-        <nav aria-label="頁尾導覽" className="lux-footer__nav">
-          {links.map((item) => <Link key={item.id} to={item.href}>{item.label}</Link>)}
+        <nav aria-label={labels.footerNav} className="lux-footer__nav">
+          {links.map((item) => <Link key={item.id} to={item.href}>{labels.navLabels[item.id] ?? item.label}</Link>)}
           <Link to="/privacy">{copy.nav.privacy}</Link>
         </nav>
       </div>
@@ -137,7 +208,7 @@ export function LuxuryFooter({ brands, companyName, copy, nav }) {
       </div>
       <div className="lux-container lux-footer__bottom">
         <span>© {new Date().getFullYear()} {companyName}</span>
-        <span>品牌與門市資訊以各官方管道最新公告為準</span>
+        <span>{labels.footerNote}</span>
       </div>
     </footer>
   );

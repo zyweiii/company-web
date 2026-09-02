@@ -11,21 +11,24 @@ const markerCoordinates = Object.freeze({
 
 const targetCounties = new Set(["桃園市", "新竹縣", "新竹市"]);
 
-export function RedesignMap({ activeBrand = "all", brands, compact = false, locations }) {
+export function RedesignMap({ activeBrand = "all", brands, compact = false, locale = "zh-TW", locations }) {
   const visibleLocations = activeBrand === "all"
     ? locations
     : locations.filter((location) => location.brandId === activeBrand);
+  const mapLabel = locale === "en"
+    ? "Map of Taiwan showing six restaurant locations in Hsinchu and Taoyuan"
+    : "台灣地圖，標示新竹與桃園的六處營運門市";
 
   return (
     <figure className={`rd-map${compact ? " rd-map--compact" : ""}`}>
       <svg
-        aria-label="台灣地圖，標示新竹與桃園的六處營運門市"
+        aria-label={mapLabel}
         className="rd-map__svg"
         preserveAspectRatio="xMidYMid meet"
         role="img"
         viewBox="45 24 370 590"
       >
-        <title>台灣地圖，標示新竹與桃園的六處營運門市</title>
+        <title>{mapLabel}</title>
         <g aria-hidden="true" className="rd-map__counties">
           {taiwanCountyPaths.map((county) => (
             <path
@@ -38,9 +41,9 @@ export function RedesignMap({ activeBrand = "all", brands, compact = false, loca
 
         <g aria-hidden="true" className="rd-map__place-labels">
           <path d="M277 85h29" />
-          <text x="311" y="89">桃園</text>
+          <text x="311" y="89">{locale === "en" ? "Taoyuan" : "桃園"}</text>
           <path d="M205 132h-28" />
-          <text textAnchor="end" x="171" y="136">新竹</text>
+          <text textAnchor="end" x="171" y="136">{locale === "en" ? "Hsinchu" : "新竹"}</text>
         </g>
 
         <g className="rd-map__markers">

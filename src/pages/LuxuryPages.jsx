@@ -23,6 +23,7 @@ function TextLink({ children, external = false, to }) {
 const homeSlides = [
   {
     alt: "芝麻有籽日式豬排餐桌",
+    altEn: "A Japanese tonkatsu table at Zhimayouzi",
     fallback: "/assets/brand-media/zhimayouzi-brand-showcase.jpg",
     height: 1256,
     mobilePosition: "53% 50%",
@@ -32,6 +33,7 @@ const homeSlides = [
   },
   {
     alt: "有籽義麵義式湯麵",
+    altEn: "Italian-style soup pasta at Yoozi Pasta",
     fallback: "/assets/brand-media/youzi-soup-pasta-2200.jpg",
     height: 1240,
     mobilePosition: "44% 50%",
@@ -41,6 +43,7 @@ const homeSlides = [
   },
   {
     alt: "芝麻有籽現炸豬排套餐",
+    altEn: "A made-to-order tonkatsu set at Zhimayouzi",
     fallback: "/assets/brand-media/zhi-tonkatsu-2-1800.jpg",
     height: 1245,
     mobilePosition: "55% 50%",
@@ -50,6 +53,7 @@ const homeSlides = [
   },
   {
     alt: "有籽義麵雙人餐桌",
+    altEn: "A table for two at Yoozi Pasta",
     fallback: "/assets/brand-media/youzi-shared-yellow-table.jpg",
     height: 1140,
     mobilePosition: "53% 50%",
@@ -59,7 +63,172 @@ const homeSlides = [
   },
 ];
 
-function HomeCarousel() {
+const pageStrings = {
+  "zh-TW": {
+    about: {
+      editorialBody1: "從食材挑選、現點製作，到每一次端盤與招呼，我們相信餐飲真正留下來的，是讓人想再回來的熟悉感。",
+      editorialBody2: "因此每一個品牌保有自己的味道，同時共享國宸對品質、服務與安心用餐的要求。",
+      editorialTitle: "不只端出一道料理，也把日常的心意端上桌。",
+      imageAlt: "國宸餐飲旗下品牌的共享餐桌",
+      leadBody: "國宸餐飲從不同的飲食文化出發，把真材實料、現點製作與舒服的用餐日常，放進每一個品牌。",
+      leadTitle: "把每一餐，好好完成。",
+    },
+    allBrands: "全部品牌",
+    backHome: "回到首頁",
+    brandDescription: "品牌介紹",
+    brandFeatures: "餐點特色",
+    brandMenu: "官方菜單",
+    brandRail: "旗下品牌",
+    brandsIntro: "完整餐點與供應狀況，請以品牌官方菜單或最新公告為準。",
+    brandsTitle: "旗下品牌",
+    careers: {
+      lead: "和我們一起，把每一餐做好。",
+      liveJobs: "目前開放職缺",
+      liveJobsAction: "前往 1111 查看全部職缺",
+      liveJobsFrame: "家岑譽餐飲目前職缺",
+      values: [
+        ["彼此支持", "在清楚的分工裡互相補位，讓每位夥伴都能放心學習、穩定成長。"],
+        ["用心成長", "從食材、料理到服務現場持續累積，把每天的小進步變成團隊的專業。"],
+        ["做好味道", "尊重品牌的個性，也共同守住品質，讓客人每次回來都有熟悉的好味道。"],
+      ],
+    },
+    carousel: "品牌餐點主視覺",
+    carouselChoose: "選擇主視覺",
+    carouselSlide: (index) => `顯示第 ${index} 張主視覺`,
+    contact: {
+      brandBody: "查看旗下品牌介紹與官方菜單入口。",
+      brandTitle: "品牌與菜單",
+      companyBody: "公司電話、信箱與合作窗口確認後，會在此公開。",
+      companyTitle: "公司與合作事項",
+      imageAlt: "芝麻有籽門市入口",
+      pageTitle: "想找哪一個窗口？",
+      pending: "資料準備中",
+      storeBody: "訂位、營業時間與餐點問題，請直接聯絡門市。",
+      storeTitle: "門市與訂位",
+    },
+    home: {
+      allNews: "查看全部消息",
+      learnBrand: "了解品牌",
+      newsTitle: "餐桌上的近況",
+      storyIntro: "從有湯的義麵、現炸的日式豬排，到一家人都能自在享用的日常餐桌。",
+      storyTitle: "從今天想吃的味道開始",
+    },
+    locationsFilter: "品牌篩選",
+    nextBrand: "下一個品牌",
+    newsAction: "閱讀官方消息",
+    newsIntro: "門市臨時營業調整與供應內容，請再以品牌官方最新貼文為準。",
+    newsTitle: "最新消息",
+    openMap: "開啟地圖",
+    officialChannel: "前往品牌官方管道",
+    previousBrand: "上一個品牌",
+    privacy: [
+      ["本站目前提供的功能", "本站提供公司、品牌、門市及公開消息資訊，不設會員系統、聯絡表單、線上訂位、購物車或付款功能。"],
+      ["主機與技術紀錄", "網站由 Render 提供靜態網頁服務。為傳送頁面、維持服務與資安防護，主機服務可能處理必要技術資料。"],
+      ["外部連結與即時內容", "品牌消息與人才招募頁可能連往 Meta、1111、104 或其他官方平台，並依各服務的隱私權政策處理資料。"],
+      ["內容更新", "本說明會依網站功能與實際使用服務調整。若未來新增表單、分析工具、訂位或付款功能，將先更新相關說明。"],
+    ],
+    resultsCount: (count) => `共 ${count} 間門市`,
+    storeCount: (count) => `${count} 間門市`,
+    storeList: "門市一覽",
+    mealDirection: "餐點方向",
+  },
+  en: {
+    about: {
+      editorialBody1: "From ingredient selection and made-to-order cooking to every plate and welcome, we believe the part of dining that lasts is the feeling that makes people want to return.",
+      editorialBody2: "Each brand keeps its own character while sharing the same care for quality, service and a comfortable meal.",
+      editorialTitle: "We serve more than a dish—we bring everyday care to the table.",
+      imageAlt: "A shared table across the 國宸餐飲 restaurant brands",
+      leadBody: "國宸餐飲 brings together different food cultures, honest ingredients, made-to-order cooking and comfortable everyday dining across every brand.",
+      leadTitle: "Make every meal well.",
+    },
+    allBrands: "All brands",
+    backHome: "Back to home",
+    brandDescription: "Brand story",
+    brandFeatures: "What we serve",
+    brandMenu: "Official menu",
+    brandRail: "Our brands",
+    brandsIntro: "For the complete menu and current availability, check each brand’s official menu or latest notice.",
+    brandsTitle: "Our brands",
+    careers: {
+      lead: "Make every meal well, together.",
+      liveJobs: "Current openings",
+      liveJobsAction: "View all openings on 1111",
+      liveJobsFrame: "Current restaurant openings at 家岑譽餐飲",
+      values: [
+        ["Support each other", "Clear roles and helpful teamwork give every colleague room to learn and grow with confidence."],
+        ["Keep growing", "We build our craft every day, from ingredients and cooking to the guest experience."],
+        ["Protect the flavour", "We respect each brand’s character while holding a shared standard of quality."],
+      ],
+    },
+    carousel: "Restaurant brand highlights",
+    carouselChoose: "Choose a hero image",
+    carouselSlide: (index) => `Show hero image ${index}`,
+    contact: {
+      brandBody: "Explore each restaurant brand and its official menu.",
+      brandTitle: "Brands and menus",
+      companyBody: "The corporate phone, email and partnership contact will be published once confirmed.",
+      companyTitle: "Corporate and partnerships",
+      imageAlt: "The entrance to a Zhimayouzi restaurant",
+      pageTitle: "How can we help?",
+      pending: "Details in preparation",
+      storeBody: "For reservations, hours and meal questions, contact the restaurant directly.",
+      storeTitle: "Restaurants and reservations",
+    },
+    home: {
+      allNews: "View all updates",
+      learnBrand: "Explore the brand",
+      newsTitle: "What’s happening at our tables",
+      storyIntro: "From soup pasta and made-to-order tonkatsu to an easy family meal.",
+      storyTitle: "Start with the flavour you want today",
+    },
+    locationsFilter: "Filter by brand",
+    nextBrand: "Next brand",
+    newsAction: "Read the official update",
+    newsIntro: "For temporary opening changes and current availability, check the brand’s latest official post.",
+    newsTitle: "Latest updates",
+    openMap: "Open map",
+    officialChannel: "Visit the official brand channel",
+    previousBrand: "Previous brand",
+    privacy: [
+      ["What this site provides", "This site provides public company, brand, restaurant and update information. It has no member accounts, contact form, online reservation, cart or payment function."],
+      ["Hosting and technical records", "The static website is hosted by Render. The hosting service may process essential technical data to deliver pages, maintain the service and protect its security."],
+      ["External links and live content", "Brand updates and recruitment pages may link to Meta, 1111, 104 or other official platforms, which process data under their own privacy policies."],
+      ["Updates to this notice", "This notice will change with the site’s actual features and services. It will be updated before forms, analytics, booking or payment functions are introduced."],
+    ],
+    resultsCount: (count) => `${count} locations`,
+    storeCount: (count) => `${count} locations`,
+    storeList: "Locations",
+    mealDirection: "Menu highlights",
+  },
+};
+
+const englishCategoryLabels = {
+  "a-la-carte-takeaway": "À la carte and takeaway",
+  classic: "Classic sets",
+  curry: "Curry",
+  "curry-tonkatsu-udon": "Curry tonkatsu and udon",
+  "desserts-drinks": "Desserts and drinks",
+  "korean-fried-chicken": "Korean fried chicken",
+  "mochi-ice-cream": "Mochi treats and ice cream",
+  seasonal: "Seasonal selections",
+  selected: "Selected sets",
+  "soup-pasta": "Soup pasta",
+};
+
+const englishAreaLabels = {
+  "youhaoduozhi-xinfeng": "Hsinchu County · Xinfeng",
+  "youzi-changchun": "Hsinchu City · East District",
+  "youzi-wenxin": "Hsinchu County · Zhubei",
+  "youzi-yangmei": "Taoyuan · Yangmei",
+  "zhimayouzi-taoyuan": "Taoyuan · Taoyuan District",
+  "zhimayouzi-zhubei": "Hsinchu County · Zhubei",
+};
+
+function getPageStrings(locale) {
+  return pageStrings[locale] ?? pageStrings["zh-TW"];
+}
+
+function HomeCarousel({ locale, strings }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -74,11 +243,11 @@ function HomeCarousel() {
   }, [active]);
 
   return (
-    <section aria-label="品牌餐點主視覺" className="lux-home-hero">
+    <section aria-label={strings.carousel} className="lux-home-hero">
       <div className="lux-home-hero__slides">
         {homeSlides.map((slide, index) => (
           <img
-            alt={index === active ? slide.alt : ""}
+            alt={index === active ? (locale === "en" ? slide.altEn : slide.alt) : ""}
             aria-hidden={index === active ? undefined : "true"}
             className={index === active ? "is-active" : ""}
             decoding="async"
@@ -97,16 +266,16 @@ function HomeCarousel() {
           />
         ))}
       </div>
-      <div aria-label="選擇主視覺" className="lux-carousel-dots" role="group">
+      <div aria-label={strings.carouselChoose} className="lux-carousel-dots" role="group">
         {homeSlides.map((slide, index) => (
-          <button aria-label={`顯示第 ${index + 1} 張主視覺`} aria-pressed={active === index} key={slide.src} onClick={() => setActive(index)} type="button" />
+          <button aria-label={strings.carouselSlide(index + 1)} aria-pressed={active === index} key={slide.src} onClick={() => setActive(index)} type="button" />
         ))}
       </div>
     </section>
   );
 }
 
-function BrandRail({ brands }) {
+function BrandRail({ brands, strings }) {
   const trackRef = useRef(null);
   const scrollBrands = (direction) => {
     const track = trackRef.current;
@@ -117,8 +286,8 @@ function BrandRail({ brands }) {
   };
 
   return (
-    <section aria-label="旗下品牌" className="lux-brand-rail">
-      <button aria-label="上一個品牌" className="lux-rail-arrow lux-rail-arrow--left" onClick={() => scrollBrands(-1)} type="button"><Arrow left /></button>
+    <section aria-label={strings.brandRail} className="lux-brand-rail">
+      <button aria-label={strings.previousBrand} className="lux-rail-arrow lux-rail-arrow--left" onClick={() => scrollBrands(-1)} type="button"><Arrow left /></button>
       <div className="lux-brand-rail__track" ref={trackRef}>
         {brands.map((brand) => {
           const className = `lux-brand-tile lux-brand-tile--${brand.id}`;
@@ -135,7 +304,7 @@ function BrandRail({ brands }) {
           );
         })}
       </div>
-      <button aria-label="下一個品牌" className="lux-rail-arrow lux-rail-arrow--right" onClick={() => scrollBrands(1)} type="button"><Arrow /></button>
+      <button aria-label={strings.nextBrand} className="lux-rail-arrow lux-rail-arrow--right" onClick={() => scrollBrands(1)} type="button"><Arrow /></button>
     </section>
   );
 }
@@ -166,26 +335,27 @@ function NewsRows({ limit, updates }) {
 }
 
 export function HomePage({ content }) {
-  const { brands, updates } = content;
+  const { brands, locale, updates } = content;
+  const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
-      <HomeCarousel />
-      <BrandRail brands={brands} />
+      <HomeCarousel locale={locale} strings={strings} />
+      <BrandRail brands={brands} strings={strings} />
       <section className="lux-home-story lux-container">
-        <SectionTitle intro="從有湯的義麵、現炸的日式豬排，到一家人都能自在享用的日常餐桌。">從今天想吃的味道開始</SectionTitle>
+        <SectionTitle intro={strings.home.storyIntro}>{strings.home.storyTitle}</SectionTitle>
         <div className="lux-home-story__grid">
           {brands.map((brand) => (
             <Link className="lux-home-story__item" key={brand.id} to={`/brands/${brand.id}`}>
               <figure><img alt={brand.mediaAlt} loading="lazy" src={brand.media.feature ?? brand.media.hero} /></figure>
-              <div><span>{brand.category}</span><h3>{brand.name}</h3><p>{brand.summary}</p><b>了解品牌 <Arrow /></b></div>
+              <div><span>{brand.category}</span><h3>{brand.name}</h3><p>{brand.summary}</p><b>{strings.home.learnBrand} <Arrow /></b></div>
             </Link>
           ))}
         </div>
       </section>
       <section className="lux-home-news lux-container">
-        <SectionTitle>餐桌上的近況</SectionTitle>
+        <SectionTitle>{strings.home.newsTitle}</SectionTitle>
         <NewsRows limit={3} updates={updates} />
-        <TextLink to="/news">查看全部消息</TextLink>
+        <TextLink to="/news">{strings.home.allNews}</TextLink>
       </section>
     </main>
   );
@@ -212,22 +382,23 @@ function PageHero({ background, body, eyebrow, label, number, title, variant }) 
 }
 
 export function AboutPage({ content }) {
-  const { brands, copy, metrics } = content;
+  const { brands, copy, locale, metrics } = content;
+  const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero background={pageVisuals.about} body={copy.pages.about.body} eyebrow={copy.pages.about.eyebrow} label="ABOUT US" number="01" title={copy.pages.about.title} variant="about" />
       <section className="lux-about lux-container lux-page-section">
         <div className="lux-about__lead">
-          <SectionTitle>把每一餐，好好完成。</SectionTitle>
-          <p>國宸餐飲從不同的飲食文化出發，把真材實料、現點製作與舒服的用餐日常，放進每一個品牌。</p>
+          <SectionTitle>{strings.about.leadTitle}</SectionTitle>
+          <p>{strings.about.leadBody}</p>
         </div>
         <div className="lux-about__editorial">
-          <figure><img alt="國宸餐飲旗下品牌的共享餐桌" loading="lazy" src="/assets/brand-media/youzi-menu-spread.jpg" /></figure>
+          <figure><img alt={strings.about.imageAlt} loading="lazy" src="/assets/brand-media/youzi-menu-spread.jpg" /></figure>
           <div>
             <p>OUR TABLE</p>
-            <h2>不只端出一道料理，也把日常的心意端上桌。</h2>
-            <span>從食材挑選、現點製作，到每一次端盤與招呼，我們相信餐飲真正留下來的，是讓人想再回來的熟悉感。</span>
-            <span>因此每一個品牌保有自己的味道，同時共享國宸對品質、服務與安心用餐的要求。</span>
+            <h2>{strings.about.editorialTitle}</h2>
+            <span>{strings.about.editorialBody1}</span>
+            <span>{strings.about.editorialBody2}</span>
           </div>
         </div>
         <dl className="lux-metrics">
@@ -239,7 +410,7 @@ export function AboutPage({ content }) {
           {brands.map((brand, index) => (
             <article key={brand.id}>
               <span>0{index + 1}</span><p>{brand.category}</p><h3>{brand.name}</h3><p>{brand.description}</p>
-              <TextLink to={`/brands/${brand.id}`}>了解品牌</TextLink>
+              <TextLink to={`/brands/${brand.id}`}>{strings.home.learnBrand}</TextLink>
             </article>
           ))}
         </div>
@@ -248,7 +419,7 @@ export function AboutPage({ content }) {
   );
 }
 
-function BrandCatalogCard({ brand, index, locations, profile }) {
+function BrandCatalogCard({ brand, index, locale, locations, profile, strings }) {
   const officialUrl = brand.menuUrl ?? brand.website ?? brand.socialLinks[0]?.url;
   return (
     <article className={`lux-brand-card lux-brand-card--${index + 1}`}>
@@ -259,11 +430,11 @@ function BrandCatalogCard({ brand, index, locations, profile }) {
         <p>{brand.category}</p>
         <img alt={brand.name} className="lux-brand-card__logo" src={brand.media.logo} />
         <h2>{brand.name}</h2>
-        <span>{profile.lead}</span>
-        <small>{locations.filter((item) => item.brandId === brand.id).length} 間門市</small>
+        <span>{locale === "en" ? brand.description : profile.lead}</span>
+        <small>{strings.storeCount(locations.filter((item) => item.brandId === brand.id).length)}</small>
         <div className="lux-action-row">
-          <TextLink to={`/brands/${brand.id}`}>品牌介紹</TextLink>
-          <TextLink external to={officialUrl}>官方菜單</TextLink>
+          <TextLink to={`/brands/${brand.id}`}>{strings.brandDescription}</TextLink>
+          <TextLink external to={officialUrl}>{strings.brandMenu}</TextLink>
         </div>
       </div>
     </article>
@@ -271,15 +442,16 @@ function BrandCatalogCard({ brand, index, locations, profile }) {
 }
 
 export function BrandsPage({ content }) {
-  const { brands, copy, locations } = content;
+  const { brands, copy, locale, locations } = content;
+  const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero background={pageVisuals.brands} body={copy.pages.brands.body} eyebrow={copy.pages.brands.eyebrow} label="OUR BRANDS" number="02" title={copy.pages.brands.title} variant="brands" />
       <section className="lux-brand-index lux-page-section">
-        <SectionTitle intro="完整餐點與供應狀況，請以品牌官方菜單或最新公告為準。">旗下品牌</SectionTitle>
+        <SectionTitle intro={strings.brandsIntro}>{strings.brandsTitle}</SectionTitle>
         <div className="lux-brand-catalog">
           {brands.map((brand, index) => (
-            <BrandCatalogCard brand={brand} index={index} key={brand.id} locations={locations} profile={menuProfiles.find((item) => item.brandId === brand.id)} />
+            <BrandCatalogCard brand={brand} index={index} key={brand.id} locale={locale} locations={locations} profile={menuProfiles.find((item) => item.brandId === brand.id)} strings={strings} />
           ))}
         </div>
       </section>
@@ -289,7 +461,8 @@ export function BrandsPage({ content }) {
 
 export function BrandDetailPage({ content }) {
   const { brandId } = useParams();
-  const { brands, locations } = content;
+  const { brands, locale, locations } = content;
+  const strings = getPageStrings(locale);
   const brand = brands.find((item) => item.id === brandId);
   if (!brand) return <NotFoundPage content={content} />;
   const profile = menuProfiles.find((item) => item.brandId === brand.id);
@@ -301,50 +474,51 @@ export function BrandDetailPage({ content }) {
       <section className="lux-brand-detail lux-container lux-page-section">
         <div className="lux-brand-detail__intro">
           <img alt={brand.name} src={brand.media.logo} />
-          <div><SectionTitle>餐點特色</SectionTitle><p>{brand.description}</p><TextLink external to={officialUrl}>前往品牌官方管道</TextLink></div>
+          <div><SectionTitle>{strings.brandFeatures}</SectionTitle><p>{brand.description}</p><TextLink external to={officialUrl}>{strings.officialChannel}</TextLink></div>
         </div>
         <div className="lux-brand-gallery">
           {profile.images.map((image) => <figure key={image.src}><img alt={image.alt} loading="lazy" src={image.src} /></figure>)}
         </div>
         <div className="lux-brand-detail__bottom">
-          <div><h2>餐點方向</h2><ul>{profile.categories.map((item) => <li key={item.id}>{item.title}</li>)}</ul></div>
-          <div><h2>門市一覽</h2>{stores.map((store) => <Link key={store.id} to={`/locations#${store.id}`}><span>{store.displayName}</span><Arrow /></Link>)}</div>
+          <div><h2>{strings.mealDirection}</h2><ul>{profile.categories.map((item) => <li key={item.id}>{locale === "en" ? (englishCategoryLabels[item.id] ?? item.title) : item.title}</li>)}</ul></div>
+          <div><h2>{strings.storeList}</h2>{stores.map((store) => <Link key={store.id} to={`/locations#${store.id}`}><span>{store.displayName}</span><Arrow /></Link>)}</div>
         </div>
       </section>
     </main>
   );
 }
 
-function LocationRow({ copy, location }) {
+function LocationRow({ copy, locale, location, strings }) {
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`;
   return (
     <article className="lux-location-row" id={location.id}>
-      <div><span>{location.city}・{location.district}</span><h3>{location.displayName}</h3></div>
+      <div><span>{locale === "en" ? englishAreaLabels[location.id] : `${location.city}・${location.district}`}</span><h3>{location.displayName}</h3></div>
       <dl>
         <div><dt>{copy.ui.address}</dt><dd>{location.address}</dd></div>
         <div><dt>{copy.ui.phone}</dt><dd><a href={location.phoneHref}>{location.phone}</a></dd></div>
         <div><dt>{copy.ui.hours}</dt><dd>{location.formattedHours.map((line) => <span key={line}>{line}</span>)}</dd></div>
       </dl>
-      <a className="lux-location-row__map" href={mapUrl} rel="noreferrer" target="_blank">開啟地圖 <Arrow /></a>
+      <a className="lux-location-row__map" href={mapUrl} rel="noreferrer" target="_blank">{strings.openMap} <Arrow /></a>
     </article>
   );
 }
 
 export function LocationsPage({ content }) {
-  const { brands, copy, locations } = content;
+  const { brands, copy, locale, locations } = content;
+  const strings = getPageStrings(locale);
   const [active, setActive] = useState("all");
   const filtered = useMemo(() => active === "all" ? locations : locations.filter((item) => item.brandId === active), [active, locations]);
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero background={pageVisuals.locations} body={copy.pages.locations.body} eyebrow={copy.pages.locations.eyebrow} label="LOCATIONS" number="04" title={copy.pages.locations.title} variant="locations" />
       <section className="lux-locations lux-container lux-page-section">
-        <div aria-label="品牌篩選" className="lux-filter" role="group">
-          <button aria-pressed={active === "all"} onClick={() => setActive("all")} type="button">全部品牌</button>
+        <div aria-label={strings.locationsFilter} className="lux-filter" role="group">
+          <button aria-pressed={active === "all"} onClick={() => setActive("all")} type="button">{strings.allBrands}</button>
           {brands.map((brand) => <button aria-pressed={active === brand.id} key={brand.id} onClick={() => setActive(brand.id)} type="button">{brand.name}</button>)}
         </div>
         <div className="lux-locations__layout">
-          <div className="lux-locations__map"><RedesignMap activeBrand={active} brands={brands} locations={locations} /></div>
-          <div className="lux-locations__list"><p className="lux-results-count">共 {filtered.length} 間門市</p>{filtered.map((item) => <LocationRow copy={copy} key={item.id} location={item} />)}</div>
+          <div className="lux-locations__map"><RedesignMap activeBrand={active} brands={brands} locale={locale} locations={locations} /></div>
+          <div className="lux-locations__list"><p className="lux-results-count">{strings.resultsCount(filtered.length)}</p>{filtered.map((item) => <LocationRow copy={copy} key={item.id} locale={locale} location={item} strings={strings} />)}</div>
         </div>
       </section>
     </main>
@@ -352,12 +526,13 @@ export function LocationsPage({ content }) {
 }
 
 export function NewsPage({ content }) {
-  const { copy, updates } = content;
+  const { copy, locale, updates } = content;
+  const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero background={pageVisuals.news} body={copy.pages.news.body} eyebrow={copy.pages.news.eyebrow} label="NEWS" number="03" title={copy.pages.news.title} variant="news" />
       <section className="lux-news-page lux-container lux-page-section">
-        <SectionTitle intro="門市臨時營業調整與供應內容，請再以品牌官方最新貼文為準。">最新消息</SectionTitle>
+        <SectionTitle intro={strings.newsIntro}>{strings.newsTitle}</SectionTitle>
         <div className="lux-news-cards">
           {updates.map((update) => (
             <article className="lux-news-card" key={update.id}>
@@ -367,7 +542,7 @@ export function NewsPage({ content }) {
                   <span>{update.category}</span>
                   <h2>{update.title}</h2>
                   <time dateTime={update.date}>{update.displayDate}</time>
-                  <b>閱讀官方消息 <Arrow /></b>
+                  <b>{strings.newsAction} <Arrow /></b>
                 </div>
               </a>
             </article>
@@ -379,55 +554,88 @@ export function NewsPage({ content }) {
 }
 
 export function CareersPage({ content }) {
-  const { copy, recruitmentSources, updates } = content;
+  const { copy, locale, recruitmentSources, updates } = content;
+  const strings = getPageStrings(locale);
   const recruitment = updates.find((item) => item.type === "recruitment");
   const live = recruitmentSources.find((item) => item.embedUrl);
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero background={pageVisuals.careers} body={copy.pages.careers.body} eyebrow={copy.pages.careers.eyebrow} label="CAREERS" number="05" title={copy.pages.careers.title} variant="careers" />
       <section className="lux-careers lux-container lux-page-section">
-        <div className="lux-careers__lead"><SectionTitle>和我們一起，把每一餐做好。</SectionTitle><p>{recruitment.summary}</p></div>
+        <div className="lux-careers__lead"><SectionTitle>{strings.careers.lead}</SectionTitle><p>{recruitment.summary}</p></div>
         <div className="lux-career-values">
-          <article><span>01</span><h2>彼此支持</h2><p>在清楚的分工裡互相補位，讓每位夥伴都能放心學習、穩定成長。</p></article>
-          <article><span>02</span><h2>用心成長</h2><p>從食材、料理到服務現場持續累積，把每天的小進步變成團隊的專業。</p></article>
-          <article><span>03</span><h2>做好味道</h2><p>尊重品牌的個性，也共同守住品質，讓客人每次回來都有熟悉的好味道。</p></article>
+          {strings.careers.values.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h2>{title}</h2><p>{body}</p></article>)}
         </div>
         <div className="lux-career-platforms">
           {recruitmentSources.map((source) => (
             <a href={source.url} key={source.id} rel="noreferrer" target="_blank"><span>{source.platform}</span><strong>{source.employer}</strong><Arrow /></a>
           ))}
         </div>
-        {live ? <div className="lux-career-frame"><div><h2>目前開放職缺</h2><TextLink external to={live.url}>前往 1111 查看全部職缺</TextLink></div><iframe loading="lazy" referrerPolicy="strict-origin-when-cross-origin" src={live.embedUrl} title="家岑譽餐飲目前職缺" /></div> : null}
+        {live ? <div className="lux-career-frame"><div><h2>{strings.careers.liveJobs}</h2><TextLink external to={live.url}>{strings.careers.liveJobsAction}</TextLink></div><iframe loading="lazy" referrerPolicy="strict-origin-when-cross-origin" src={live.embedUrl} title={strings.careers.liveJobsFrame} /></div> : null}
       </section>
     </main>
   );
 }
 
-const privacySections = [
-  ["本站目前提供的功能", "本站提供公司、品牌、門市及公開消息資訊，不設會員系統、聯絡表單、線上訂位、購物車或付款功能。"],
-  ["主機與技術紀錄", "網站由 Render 提供靜態網頁服務。為傳送頁面、維持服務與資安防護，主機服務可能處理必要技術資料。"],
-  ["外部連結與即時內容", "品牌消息與人才招募頁可能連往 Meta、1111、104 或其他官方平台，並依各服務的隱私權政策處理資料。"],
-  ["內容更新", "本說明會依網站功能與實際使用服務調整。若未來新增表單、分析工具、訂位或付款功能，將先更新相關說明。"],
-];
+export function ContactPage({ content }) {
+  const { copy, locale } = content;
+  const strings = getPageStrings(locale);
+  const contact = strings.contact;
+
+  return (
+    <main id="main-content" tabIndex={-1}>
+      <section className="lux-contact-hero">
+        <figure className="lux-contact-hero__media">
+          <img alt={contact.imageAlt} fetchPriority="high" height="1572" src="/assets/brand-media/zhi-store.jpeg" width="1180" />
+        </figure>
+        <div className="lux-contact-hero__copy">
+          <p className="lux-contact-hero__label">CONTACT</p>
+          <h1>{contact.pageTitle}</h1>
+          <span>{copy.pages.contact.body}</span>
+          <div className="lux-contact-hero__routes">
+            <Link to="/locations">
+              <em>01</em>
+              <span><strong>{contact.storeTitle}</strong><small>{contact.storeBody}</small></span>
+              <Arrow />
+            </Link>
+            <Link to="/brands">
+              <em>02</em>
+              <span><strong>{contact.brandTitle}</strong><small>{contact.brandBody}</small></span>
+              <Arrow />
+            </Link>
+            <div>
+              <em>03</em>
+              <span><strong>{contact.companyTitle}</strong><small>{contact.companyBody}</small></span>
+              <b>{contact.pending}</b>
+            </div>
+          </div>
+        </div>
+        <span aria-hidden="true" className="lux-contact-hero__number">06</span>
+      </section>
+    </main>
+  );
+}
 
 export function PrivacyPage({ content }) {
-  const { copy } = content;
+  const { copy, locale } = content;
+  const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="lux-plain-hero"><BrandMark /><p>{copy.pages.privacy.eyebrow}</p><h1>{copy.pages.privacy.title}</h1></section>
       <article className="lux-legal lux-container lux-page-section">
-        {privacySections.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}
-        <TextLink to="/">回到首頁</TextLink>
+        {strings.privacy.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}
+        <TextLink to="/">{strings.backHome}</TextLink>
       </article>
     </main>
   );
 }
 
 export function NotFoundPage({ content }) {
-  const { copy } = content;
+  const { copy, locale } = content;
+  const strings = getPageStrings(locale);
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="lux-plain-hero lux-plain-hero--404"><BrandMark /><p>404</p><h1>{copy.pages.notFound.title}</h1><span>{copy.pages.notFound.body}</span><TextLink to="/">回到首頁</TextLink></section>
+      <section className="lux-plain-hero lux-plain-hero--404"><BrandMark /><p>404</p><h1>{copy.pages.notFound.title}</h1><span>{copy.pages.notFound.body}</span><TextLink to="/">{strings.backHome}</TextLink></section>
     </main>
   );
 }

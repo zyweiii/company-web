@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { LuxuryFooter, LuxuryHeader, UtilityRail } from "./components/LuxuryChrome";
 import { RouteEffects } from "./components/Motion";
@@ -17,6 +17,7 @@ import {
   BrandDetailPage,
   BrandsPage,
   CareersPage,
+  ContactPage,
   HomePage,
   LocationsPage,
   NewsPage,
@@ -24,8 +25,18 @@ import {
   PrivacyPage,
 } from "./pages/LuxuryPages";
 
+const LOCALE_STORAGE_KEY = "guochen-locale-v1";
+
+function getInitialLocale() {
+  try {
+    return window.localStorage.getItem(LOCALE_STORAGE_KEY) === "en" ? "en" : "zh-TW";
+  } catch {
+    return "zh-TW";
+  }
+}
+
 function App() {
-  const locale = "zh-TW";
+  const [locale, setLocale] = useState(getInitialLocale);
   const location = useLocation();
   const copy = getCopy(locale);
   const nav = getLocalizedNavigation(locale);
@@ -47,7 +58,13 @@ function App() {
   );
 
   useEffect(() => {
-    document.documentElement.lang = "zh-Hant";
+    document.documentElement.lang = locale === "en" ? "en" : "zh-Hant-TW";
+
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // The selected locale still applies for this visit when storage is unavailable.
+    }
 
     let metaDescription = document.querySelector('meta[name="description"]');
     if (!metaDescription) {
@@ -56,7 +73,7 @@ function App() {
       document.head.appendChild(metaDescription);
     }
     metaDescription.setAttribute("content", copy.meta.description);
-  }, [copy.meta.description]);
+  }, [copy.meta.description, locale]);
 
   useEffect(() => {
     if (!location.hash) return undefined;
@@ -86,13 +103,13 @@ function App() {
       <RouteEffects focusOnNavigate getTitle={getTitle} pathname={location.pathname} />
       <a className="rd-skip-link" href="#main-content">{copy.ui.skipToContent}</a>
       <LuxuryHeader
-        brands={brands}
         companyName={company.displayName}
         locale={locale}
         nav={nav}
+        onLocaleChange={setLocale}
         ui={copy.ui}
       />
-      <UtilityRail />
+      <UtilityRail locale={locale} />
       <Routes>
         <Route element={<HomePage content={content} />} path="/" />
         <Route element={<AboutPage content={content} />} path="/about" />
@@ -102,11 +119,11 @@ function App() {
         <Route element={<LocationsPage content={content} />} path="/locations" />
         <Route element={<NewsPage content={content} />} path="/news" />
         <Route element={<CareersPage content={content} />} path="/careers" />
-        <Route element={<Navigate replace to="/locations" />} path="/contact" />
+        <Route element={<ContactPage content={content} />} path="/contact" />
         <Route element={<PrivacyPage content={content} />} path="/privacy" />
         <Route element={<NotFoundPage content={content} />} path="*" />
       </Routes>
-      <LuxuryFooter brands={brands} companyName={company.displayName} copy={copy} nav={nav} />
+      <LuxuryFooter brands={brands} companyName={company.displayName} copy={copy} locale={locale} nav={nav} />
     </>
   );
 }
